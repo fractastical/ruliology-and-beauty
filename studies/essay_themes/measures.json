@@ -1,0 +1,259 @@
+{
+ "n_choices": 3460,
+ "n_raters": 147,
+ "measures": {
+  "visual_impact": {
+   "label": "essay's visual impact (wide + incompressible)",
+   "pick_share": 0.5629,
+   "ci95": [
+    0.5363,
+    0.5892
+   ],
+   "random_band95": [
+    0.4804,
+    0.5208
+   ],
+   "p_vs_random": 0.0,
+   "by_study": {
+    "v2": {
+     "pick_share": 0.595,
+     "ci95": [
+      0.548,
+      0.639
+     ]
+    },
+    "v3": {
+     "pick_share": 0.591,
+     "ci95": [
+      0.532,
+      0.647
+     ]
+    },
+    "v4": {
+     "pick_share": 0.523,
+     "ci95": [
+      0.489,
+      0.556
+     ]
+    }
+   }
+  },
+  "log_width": {
+   "label": "wider",
+   "pick_share": 0.5608,
+   "ci95": [
+    0.5353,
+    0.5859
+   ],
+   "random_band95": [
+    0.4738,
+    0.5196
+   ],
+   "p_vs_random": 0.0,
+   "by_study": {
+    "v2": {
+     "pick_share": 0.582,
+     "ci95": [
+      0.539,
+      0.625
+     ]
+    },
+    "v3": {
+     "pick_share": 0.683,
+     "ci95": [
+      0.62,
+      0.74
+     ]
+    },
+    "v4": {
+     "pick_share": 0.521,
+     "ci95": [
+      0.491,
+      0.552
+     ]
+    }
+   }
+  },
+  "log_compressed": {
+   "label": "larger compressed size",
+   "pick_share": 0.5494,
+   "ci95": [
+    0.5238,
+    0.5747
+   ],
+   "random_band95": [
+    0.4822,
+    0.5174
+   ],
+   "p_vs_random": 0.0,
+   "by_study": {
+    "v2": {
+     "pick_share": 0.6,
+     "ci95": [
+      0.55,
+      0.647
+     ]
+    },
+    "v3": {
+     "pick_share": 0.544,
+     "ci95": [
+      0.501,
+      0.586
+     ]
+    },
+    "v4": {
+     "pick_share": 0.52,
+     "ci95": [
+      0.485,
+      0.554
+     ]
+    }
+   }
+  },
+  "boundary_fd": {
+   "label": "rougher boundary (fractal dimension)",
+   "pick_share": 0.4603,
+   "ci95": [
+    0.4304,
+    0.4905
+   ],
+   "random_band95": [
+    0.4856,
+    0.5146
+   ],
+   "p_vs_random": 0.0,
+   "by_study": {
+    "v2": {
+     "pick_share": 0.405,
+     "ci95": [
+      0.311,
+      0.506
+     ]
+    },
+    "v3": {
+     "pick_share": 0.473,
+     "ci95": [
+      0.446,
+      0.499
+     ]
+    },
+    "v4": {
+     "pick_share": 0.49,
+     "ci95": [
+      0.469,
+      0.511
+     ]
+    }
+   }
+  },
+  "heteroplexy": {
+   "label": "more change of structure across scales (our heteroplexy proxy)",
+   "pick_share": 0.4545,
+   "ci95": [
+    0.4368,
+    0.4723
+   ],
+   "random_band95": [
+    0.4856,
+    0.5142
+   ],
+   "p_vs_random": 0.0,
+   "by_study": {
+    "v2": {
+     "pick_share": 0.455,
+     "ci95": [
+      0.422,
+      0.488
+     ]
+    },
+    "v3": {
+     "pick_share": 0.445,
+     "ci95": [
+      0.417,
+      0.473
+     ]
+    },
+    "v4": {
+     "pick_share": 0.471,
+     "ci95": [
+      0.445,
+      0.498
+     ]
+    }
+   }
+  }
+ },
+ "evolved_vs_control_smd": {
+  "v3: champion - unselected": {
+   "visual_impact": -0.08,
+   "log_width": -0.01,
+   "log_compressed": -0.13,
+   "boundary_fd": 0.06,
+   "heteroplexy": -0.2
+  },
+  "v4: champion - unselected": {
+   "visual_impact": 0.18,
+   "log_width": 0.25,
+   "log_compressed": 0.09,
+   "boundary_fd": -0.11,
+   "heteroplexy": -0.3
+  },
+  "v2: sym_long - class3": {
+   "visual_impact": -5.03,
+   "log_width": -5.68,
+   "log_compressed": -2.76,
+   "boundary_fd": 3.05,
+   "heteroplexy": -1.17
+  }
+ },
+ "boundary_fd_by_study": {
+  "v2": {
+   "median": 1.111,
+   "iqr": [
+    1.059,
+    1.182
+   ]
+  },
+  "v3": {
+   "median": 1.155,
+   "iqr": [
+    1.124,
+    1.192
+   ]
+  },
+  "v4": {
+   "median": 1.112,
+   "iqr": [
+    1.073,
+    1.139
+   ]
+  }
+ },
+ "spearman_with_earlier_traits_v2v3": {
+  "visual_impact": {
+   "complexity": -0.16,
+   "texture_fineness": -0.08,
+   "outline_jaggedness": -0.54
+  },
+  "log_width": {
+   "complexity": -0.46,
+   "texture_fineness": -0.35,
+   "outline_jaggedness": -0.66
+  },
+  "log_compressed": {
+   "complexity": 0.04,
+   "texture_fineness": 0.05,
+   "outline_jaggedness": -0.38
+  },
+  "boundary_fd": {
+   "complexity": 0.06,
+   "texture_fineness": 0.04,
+   "outline_jaggedness": 0.38
+  },
+  "heteroplexy": {
+   "complexity": 0.65,
+   "texture_fineness": 0.77,
+   "outline_jaggedness": 0.39
+  }
+ }
+}

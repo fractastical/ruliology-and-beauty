@@ -5,12 +5,12 @@ publisher, repository or index records. None was read in full; claims in the pap
 
 | Key | Citation | Record used | What the paper uses it for |
 |---|---|---|---|
-| jacobsen2002 | Perceptual and Motor Skills 95:755-766 | home.uni-leipzig.de biocog abstract | symmetry strongest correlate of beauty; individuals preferring asymmetry |
+| jacobsen2002 | Perceptual and Motor Skills 95:755-766 | home.uni-leipzig.de biocog abstract | symmetry strongest correlate of beauty, complexity second; individuals preferring asymmetry |
 | tinio2009 | Acta Psychologica 130:241-250 | researchwith.montclair.edu | symmetry stable under familiarisation, complexity shifts |
-| gartus2013 | i-Perception 4:361-364 | aesthetics.univie.ac.at | slightly broken symmetry less liked |
-| makin2012 | Emotion 12(5):1021-1030, doi 10.1037/a0026924 | iris.uniroma1.it; PMC3962427 | implicit (IAT) preference, fluency |
+| gartus2013 | i-Perception 4:361-364 | aesthetics.univie.ac.at | slightly broken symmetry less liked, although breaking it increased complexity |
+| makin2012 | Emotion 12(5):1021-1030, doi 10.1037/a0026924 | iris.uniroma1.it; PMC3962427 | implicit (IAT) preference; authors' fluency interpretation (paper: 'consistent with', not tested) |
 | pecchinenda2014 | PLoS ONE 9(3):e92685 | PMC3962427 | affective priming, condition-dependent |
-| leder2019 | Empirical Studies of the Arts 37(1):104-114, doi 10.1177/0276237418777941 | digitalcommons.montclair.edu | experts prefer asymmetric, simple |
+| leder2019 | Empirical Studies of the Arts 37(1):104-114, doi 10.1177/0276237418777941 | digitalcommons.montclair.edu | experts rated asymmetric, simple stimuli most beautiful |
 | weichselbaum2018 | i-Perception 9, doi 10.1177/2041669518761464 | PMC5937629 | expertise does not change implicit preference |
 | bertamini2019 | PeerJ 7:e7078, doi 10.7717/peerj.7078 | peerj.com/articles/7078 | symmetrised shapes/faces preferred, landscapes not |
 | enquist1994 | Nature 372:169-172, doi 10.1038/372169a0 | nature.com/articles/372169a0 | preference as by-product of recognition |

@@ -43,7 +43,7 @@ for lab, m, lo, hi in rows:
     yt.append(-y); yl.append(lab); y += 1
 ax.axvline(0.5, color="#333", lw=1); ax.axvspan(0.4, 0.6, color="#eeeeee", zorder=0)
 ax.set_yticks(yt, yl, fontsize=9); ax.set_xlim(0.3, 1.0); ax.set_ylim(-y + 0.4, 0.9)
-ax.set_xlabel("Share of choices going to the first-named form\n(dot = mean, line = 95% CI; grey band = 40-60%)", fontsize=9)
+ax.set_xlabel("Contrast rows: observed share of choices for the first-named form. Trait rows: modelled share per 1 SD (see caption)\n(dot = estimate, line = 95% CI; grey band = 40-60%)", fontsize=9)
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.tick_params(axis="y", length=0)
 fig.tight_layout(); out = R / "figures/rulioorganism_all_factors.png"; fig.savefig(out, dpi=200); print(out)

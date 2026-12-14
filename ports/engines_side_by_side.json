@@ -1,0 +1,59 @@
+{
+ "genome": "020202020104134410240133031311142104210242024211202304002040133130442040022",
+ "cap": 400,
+ "date": "2026-12-14",
+ "engines": {
+  "rust": {
+   "shape": [
+    271,
+    73
+   ],
+   "live_cells": 6932,
+   "sha256": "0f32651a3dc2b448",
+   "seconds": 0.0
+  },
+  "lean": {
+   "shape": [
+    271,
+    73
+   ],
+   "live_cells": 6932,
+   "sha256": "0f32651a3dc2b448",
+   "seconds": 12.6
+  },
+  "python": {
+   "shape": [
+    271,
+    73
+   ],
+   "live_cells": 6932,
+   "sha256": "0f32651a3dc2b448",
+   "seconds": 1.2
+  },
+  "indep": {
+   "shape": [
+    271,
+    73
+   ],
+   "live_cells": 6932,
+   "sha256": "0f32651a3dc2b448",
+   "seconds": 0.0
+  },
+  "wolfram": {
+   "shape": [
+    271,
+    73
+   ],
+   "live_cells": 6932,
+   "sha256": "0f32651a3dc2b448",
+   "seconds": 82.3
+  }
+ },
+ "identical_to_rust": {
+  "rust": true,
+  "lean": true,
+  "python": true,
+  "indep": true,
+  "wolfram": true
+ }
+}

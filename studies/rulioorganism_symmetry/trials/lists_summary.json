@@ -1,0 +1,30 @@
+[
+ {
+  "list": 0,
+  "trials": 24,
+  "sym_left": 10,
+  "dataset_sha256": "a47a2e1c429948ea5cc9aa25a5d7803e00e1cb4e22331ad8b5ebca02db34b0a2",
+  "dataset_mb": 1.29
+ },
+ {
+  "list": 1,
+  "trials": 24,
+  "sym_left": 10,
+  "dataset_sha256": "af4679808753dae3f92ab751a10d629753fd31b08a639e74f1c61001bb87835d",
+  "dataset_mb": 1.24
+ },
+ {
+  "list": 2,
+  "trials": 24,
+  "sym_left": 10,
+  "dataset_sha256": "b69feca7127b06cbcb0873ca74d54bfd4f266a9025a06cab24808a74abbcdacf",
+  "dataset_mb": 1.27
+ },
+ {
+  "list": 3,
+  "trials": 24,
+  "sym_left": 10,
+  "dataset_sha256": "f2d599ba4dd15c10655fffa2fbcc338f186648f25d4c7461c03b4f9b818b03bf",
+  "dataset_mb": 1.29
+ }
+]

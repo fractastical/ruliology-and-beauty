@@ -1,0 +1,13 @@
+ok    splitmix64 stream
+ok    75 orbits, 0..74
+ok    orbit table is reflection symmetric
+ok    null rule lives one step
+ok    evolve 3 60 80: genome
+ok    evolve 3 60 80: fitness and breakthroughs
+ok    develop L=271: lifetime, width, grid size, live cells
+ok    develop L=271: grid hash
+ok    plate of L=271 is 512 x 512 with the same live cells
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+$Aborted
+
+rc=255

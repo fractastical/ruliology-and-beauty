@@ -1,0 +1,39 @@
+{
+ "wolfram": {
+  "height": 580.0,
+  "width": 161.0,
+  "log_aspect": 1.2816,
+  "fill": 0.3409,
+  "colour_entropy": 1.8238,
+  "complexity": 0.1375,
+  "texture_fineness": 0.2437,
+  "outline_jaggedness": 0.0139,
+  "holes_per_1000": 19.2868,
+  "mirror_symmetry": 1.0
+ },
+ "champions_n": 79,
+ "champion_median": {
+  "height": 976.0,
+  "width": 103.0,
+  "log_aspect": 2.0468,
+  "fill": 0.3008,
+  "colour_entropy": 1.9643,
+  "complexity": 0.158,
+  "texture_fineness": 0.317,
+  "outline_jaggedness": 0.0133,
+  "holes_per_1000": 34.9851,
+  "mirror_symmetry": 1.0
+ },
+ "wolfram_percentile_among_champions": {
+  "height": 17.7,
+  "width": 75.9,
+  "log_aspect": 2.5,
+  "fill": 70.9,
+  "colour_entropy": 5.1,
+  "complexity": 24.1,
+  "texture_fineness": 7.6,
+  "outline_jaggedness": 53.2,
+  "holes_per_1000": 5.1,
+  "mirror_symmetry": 0.0
+ }
+}

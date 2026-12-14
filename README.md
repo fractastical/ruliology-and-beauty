@@ -1,0 +1,52 @@
+# Ruliology and Beauty
+
+**In forced-choice tests, people strongly preferred the symmetric ones; evolution added little we could detect.**
+
+Joel Dietz, Project Delphi. Draft, December 2026.
+
+- Paper: [`rulioorganism_aesthetics.pdf`](rulioorganism_aesthetics.pdf) (source: `rulioorganism_aesthetics.tex`)
+- 70-second summary video: [`videos/rulioorganism_summary.mp4`](videos/rulioorganism_summary.mp4)
+
+Wolfram evolves simple five-colour cellular automata for long but finite life and calls the results
+*rulioorganisms*. Nothing in the evolution refers to beauty. We asked what makes people prefer some of these
+forms, in five forced-choice studies on Prolific (225 raters recruited, 202 analysed).
+
+| Contrast | Share choosing the first form |
+|---|---|
+| Evolved vs. matched unevolved, grey crops (n=101) | 53.5% |
+| Evolved vs. lifetime-matched unevolved, colour (n=36, exploratory) | 47% |
+| Wolfram-like picks vs. random champions (n=36, exploratory) | 54% |
+| Image traits (holes, outline, texture, complexity, colour, shape) | within a few points of 50%, pooled |
+| Symmetric vs. upright asymmetric organisms (n=19) | 90% |
+| Same organism, symmetric vs. edited to break or create symmetry (n=18) | 92.5% |
+
+Read the paper for the caveats: small samples, plans committed to a repository but not filed with a public
+registry, a symmetry plan amended twice (once after seeing data), and edits in the last test that change
+more than symmetry.
+
+## What is here
+
+| Path | Contents |
+|---|---|
+| `studies/rulioorganism_2afc/`, `rulioorganism_2afc_v2/` | the two early pilots |
+| `studies/rulioorganism_2afc_v3/` | the matched study: `PREREGISTRATION.md`, `LAUNCH.md`, stimuli, trial lists, `data/` |
+| `studies/rulioorganism_v4_pilot/` | the colour, whole-life pilot |
+| `studies/rulioorganism_symmetry/` | the symmetry study: plan with Amendments 1-3; stage 1, `stage2_upright/`, `stage3_mirror/` |
+| `studies/beauty_features/` | exploratory trait analysis |
+| `studies/wolfram_figures/` | the rule decoded from one essay figure (the essay's images are not included) |
+| `studies/deployed_dataset_check.json` | images participants saw vs. committed datasets, all 13 lists |
+| `scripts/` | every analysis, stimulus, figure and video script |
+| `ports/` | Rust, Wolfram Language and viewer ports, and cross-checks, including `engines_side_by_side.*` (five engines, one organism, identical cell for cell) |
+| `morphoeval/lean/` | the Lean 4 model and lemmas |
+| `reviews/rulioorganism_aesthetics/` | seven rounds of adversarial review by other language models, and what changed |
+| `figures/`, `data/` | paper figures and pilot data |
+
+**Data privacy.** Response files use pseudonyms. Prolific participant IDs, raw exports and Wolfram's essay
+images are not in this repository. The 24-character hex IDs in `LAUNCH.md` files are Prolific *study* IDs.
+
+**Reproducing.** Scripts declare their Python dependencies inline; run them from the repository root with
+`uv run scripts/<name>.py`. Some cross-checks need sibling checkouts (the Lean project, and
+[shimmeringvoid/ruliobiology](https://github.com/shimmeringvoid/ruliobiology)), as each script's header says.
+
+This repository is a snapshot of the paper's materials, made without the history of the private project
+repository it came from.

@@ -1,0 +1,29 @@
+{
+ "make_symmetric": {
+  "pairs": 20,
+  "smd_sym_minus_asym": {
+   "height": 0.0,
+   "width": -0.34,
+   "ink_cells": 0.0,
+   "ink_share": 0.7
+  },
+  "mirror_mean": {
+   "symmetric": 1.0,
+   "asymmetric": 0.584
+  }
+ },
+ "break_symmetry": {
+  "pairs": 20,
+  "smd_sym_minus_asym": {
+   "height": -0.19,
+   "width": 0.0,
+   "ink_cells": 0.0,
+   "ink_share": 0.38
+  },
+  "mirror_mean": {
+   "symmetric": 1.0,
+   "asymmetric": 0.604
+  }
+ },
+ "plate_set_sha256": "a5b2eb5990d6b4d5640cff1470fde10da4cfeb0cb14f49cf4bd3eaaf7104282a"
+}

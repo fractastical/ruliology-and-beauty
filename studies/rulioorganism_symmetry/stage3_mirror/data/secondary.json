@@ -1,0 +1,37 @@
+{
+ "make_symmetric": {
+  "n": 18,
+  "mean": 0.95,
+  "ci95": [
+   0.8981,
+   1.0019
+  ],
+  "p": 1.2696966782455165e-12
+ },
+ "break_symmetry": {
+  "n": 18,
+  "mean": 0.9,
+  "ci95": [
+   0.8005,
+   0.9995
+  ],
+  "p": 1.62220890411558e-07
+ },
+ "edited_image_chosen": {
+  "n": 18,
+  "mean": 0.525,
+  "ci95": [
+   0.4857,
+   0.5643
+  ],
+  "p": 0.19736043245190144
+ },
+ "pairs_symmetric_majority": {
+  "break_symmetry": "20/20",
+  "make_symmetric": "20/20"
+ },
+ "lowest_pair_share": {
+  "break_symmetry": 0.778,
+  "make_symmetric": 0.778
+ }
+}

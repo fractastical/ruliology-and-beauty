@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-10",
+ "checks": {
+  "A lean evolve (stdout identical)": {
+   "checked": 5,
+   "mismatches": 0,
+   "detail": [],
+   "note": "seeds [1, 2, 3, 7, 11], 300 mutations, cap 400"
+  },
+  "B lean develop (all stages)": {
+   "checked": 5,
+   "mismatches": 0,
+   "detail": [],
+   "note": "345 stages compared"
+  },
+  "C pilot sym_long records": {
+   "checked": 79,
+   "mismatches": 0,
+   "detail": [],
+   "note": "2000 mutations, cap 1500; genome and lifetime"
+  },
+  "D python evolve_asymmetric": {
+   "checked": 20,
+   "mismatches": 0,
+   "detail": [],
+   "note": "table, fitness and breakthroughs"
+  },
+  "E study plates (pixels identical)": {
+   "checked": 80,
+   "mismatches": 0,
+   "detail": [],
+   "note": "512x512 RGB; not rebuilt: 40 scrambled, 20 class3 (NumPy RNG)"
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,16 @@
+{
+ "asymmetric_available": 1688,
+ "pairs": 40,
+ "smd_asym_minus_sym": {
+  "L": 0.04,
+  "W": -0.2,
+  "ink": -0.08,
+  "mirror": -9.94
+ },
+ "max_lifetime_ratio_off_by": 0.142,
+ "mirror_mean": {
+  "symmetric": 1.0,
+  "asymmetric": 0.578
+ },
+ "plate_set_sha256": "f995c938d86752cdf930864338e157155e03ba13cb85ccc6225dd1dd071cf8c2"
+}

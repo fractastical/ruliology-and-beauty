@@ -1,0 +1,77 @@
+{
+ "stage1": {
+  "n": 8,
+  "mean": 0.9187
+ },
+ "stage2": {
+  "n": 19,
+  "mean": 0.8974
+ },
+ "stage2_minus_stage1": {
+  "diff": -0.0214,
+  "welch_t": -0.277,
+  "p": 0.7854
+ },
+ "pooled": {
+  "n": 27,
+  "mean": 0.9037,
+  "ci95": [
+   0.8273,
+   0.9801
+  ],
+  "p": 3.684459995844744e-11
+ },
+ "pairs_rated": 40,
+ "pairs_symmetric_won": 40,
+ "pairs_tied": 0,
+ "width_check_spearman": {
+  "rho": 0.242,
+  "p": 0.133
+ },
+ "drift_check_spearman": {
+  "rho": 0.03,
+  "p": 0.856
+ },
+ "lowest_pairs": [
+  {
+   "asym": "upright_16",
+   "mean": 0.667,
+   "count": 9,
+   "W_ratio": 1.021,
+   "asym_drift_widths": 0.458,
+   "L_ratio": 0.901
+  },
+  {
+   "asym": "upright_34",
+   "mean": 0.7,
+   "count": 10,
+   "W_ratio": 0.857,
+   "asym_drift_widths": 0.476,
+   "L_ratio": 1.094
+  },
+  {
+   "asym": "upright_00",
+   "mean": 0.778,
+   "count": 9,
+   "W_ratio": 0.936,
+   "asym_drift_widths": 0.382,
+   "L_ratio": 1.031
+  },
+  {
+   "asym": "upright_31",
+   "mean": 0.778,
+   "count": 9,
+   "W_ratio": 0.805,
+   "asym_drift_widths": 0.35,
+   "L_ratio": 0.95
+  },
+  {
+   "asym": "upright_30",
+   "mean": 0.778,
+   "count": 9,
+   "W_ratio": 0.803,
+   "asym_drift_widths": 0.34,
+   "L_ratio": 1.211
+  }
+ ]
+}

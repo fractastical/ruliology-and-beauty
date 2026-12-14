@@ -1,0 +1,81 @@
+plate,group,source,lifetime,width,ink,mirror,drift_widths,scale_px_per_cell
+sym_08,symmetric,sweep seed 11,421,47,0.261,1.0,0.0,2.138
+sym_03,symmetric,sweep seed 4,1010,117,0.2119,1.0,0.0,0.891
+sym_18,symmetric,sweep seed 24,1299,107,0.3839,1.0,0.0,0.693
+sym_10,symmetric,sweep seed 13,1254,91,0.2783,1.0,0.0,0.718
+sym_40,symmetric,sweep seed 53,467,67,0.2935,1.0,0.0,1.927
+sym_68,symmetric,sweep seed 85,1261,87,0.371,1.0,0.0,0.714
+sym_25,symmetric,sweep seed 34,1062,97,0.2911,1.0,0.0,0.847
+sym_38,symmetric,sweep seed 51,965,89,0.4866,1.0,0.0,0.933
+sym_51,symmetric,sweep seed 66,683,71,0.2773,1.0,0.0,1.318
+sym_15,symmetric,sweep seed 19,1314,137,0.307,1.0,0.0,0.685
+sym_71,symmetric,sweep seed 89,1330,103,0.289,1.0,0.0,0.677
+sym_27,symmetric,sweep seed 38,329,53,0.2889,1.0,0.0,2.736
+sym_46,symmetric,sweep seed 59,1280,115,0.2745,1.0,0.0,0.703
+sym_23,symmetric,sweep seed 31,514,55,0.2936,1.0,0.0,1.751
+sym_13,symmetric,sweep seed 16,844,109,0.3149,1.0,0.0,1.066
+sym_56,symmetric,sweep seed 71,1063,95,0.2998,1.0,0.0,0.847
+sym_44,symmetric,sweep seed 57,456,47,0.441,1.0,0.0,1.974
+sym_26,symmetric,sweep seed 37,348,49,0.3576,1.0,0.0,2.586
+sym_61,symmetric,sweep seed 77,517,97,0.3144,1.0,0.0,1.741
+sym_47,symmetric,sweep seed 62,308,43,0.3805,1.0,0.0,2.922
+sym_30,symmetric,sweep seed 41,301,81,0.2713,1.0,0.0,2.99
+sym_09,symmetric,sweep seed 12,584,89,0.3042,1.0,0.0,1.541
+sym_36,symmetric,sweep seed 48,643,75,0.3229,1.0,0.0,1.4
+sym_69,symmetric,sweep seed 87,591,139,0.1828,1.0,0.0,1.523
+sym_39,symmetric,sweep seed 52,1152,111,0.2873,1.0,0.0,0.781
+sym_14,symmetric,sweep seed 18,1315,97,0.3116,1.0,0.0,0.684
+sym_57,symmetric,sweep seed 72,757,67,0.3136,1.0,0.0,1.189
+sym_12,symmetric,sweep seed 15,1301,143,0.2633,1.0,0.0,0.692
+sym_78,symmetric,sweep seed 97,621,61,0.4127,1.0,0.0,1.449
+sym_35,symmetric,sweep seed 47,428,53,0.41,1.0,0.0,2.103
+sym_42,symmetric,sweep seed 55,1005,117,0.3584,1.0,0.0,0.896
+sym_50,symmetric,sweep seed 65,1299,149,0.2252,1.0,0.0,0.693
+sym_32,symmetric,sweep seed 43,1164,95,0.3192,1.0,0.0,0.773
+sym_06,symmetric,sweep seed 9,732,99,0.3298,1.0,0.0,1.23
+sym_43,symmetric,sweep seed 56,762,91,0.3727,1.0,0.0,1.181
+sym_65,symmetric,sweep seed 82,789,103,0.2947,1.0,0.0,1.141
+sym_76,symmetric,sweep seed 94,1399,225,0.2126,1.0,0.0,0.643
+sym_59,symmetric,sweep seed 74,813,85,0.3742,1.0,0.0,1.107
+sym_17,symmetric,sweep seed 23,880,109,0.3407,1.0,0.0,1.023
+sym_04,symmetric,sweep seed 6,1482,93,0.3361,1.0,0.0,0.607
+upright_00,upright_asymmetric,asymmetric evolve seed 101271,434,44,0.2679,0.579,0.382,2.074
+upright_01,upright_asymmetric,asymmetric evolve seed 101112,1104,114,0.221,0.614,0.137,0.815
+upright_02,upright_asymmetric,asymmetric evolve seed 100877,1230,102,0.3664,0.489,0.15,0.732
+upright_03,upright_asymmetric,asymmetric evolve seed 100733,1456,86,0.2678,0.59,0.329,0.618
+upright_04,upright_asymmetric,asymmetric evolve seed 100592,476,67,0.2665,0.597,0.085,1.891
+upright_05,upright_asymmetric,asymmetric evolve seed 100583,1287,87,0.344,0.504,0.351,0.699
+upright_06,upright_asymmetric,asymmetric evolve seed 100208,1154,91,0.2683,0.608,0.432,0.78
+upright_07,upright_asymmetric,asymmetric evolve seed 101596,1187,86,0.4954,0.392,0.144,0.758
+upright_08,upright_asymmetric,asymmetric evolve seed 100989,718,65,0.2555,0.617,0.245,1.253
+upright_09,upright_asymmetric,asymmetric evolve seed 100056,1407,119,0.299,0.561,0.473,0.64
+upright_10,upright_asymmetric,asymmetric evolve seed 102045,1288,102,0.2597,0.6,0.469,0.699
+upright_11,upright_asymmetric,asymmetric evolve seed 100775,322,46,0.3084,0.529,0.281,2.795
+upright_12,upright_asymmetric,asymmetric evolve seed 101049,1328,108,0.244,0.61,0.155,0.678
+upright_13,upright_asymmetric,asymmetric evolve seed 101239,604,49,0.3098,0.55,0.45,1.49
+upright_14,upright_asymmetric,asymmetric evolve seed 101354,802,100,0.2859,0.56,0.305,1.122
+upright_15,upright_asymmetric,asymmetric evolve seed 101755,1010,84,0.2728,0.601,0.446,0.891
+upright_16,upright_asymmetric,asymmetric evolve seed 100879,411,48,0.4058,0.45,0.458,2.19
+upright_17,upright_asymmetric,asymmetric evolve seed 102564,342,41,0.3369,0.561,0.018,2.632
+upright_18,upright_asymmetric,asymmetric evolve seed 102326,448,93,0.2794,0.576,0.199,2.009
+upright_19,upright_asymmetric,asymmetric evolve seed 100159,410,39,0.3702,0.483,0.063,2.195
+upright_20,upright_asymmetric,asymmetric evolve seed 102217,306,66,0.2887,0.592,0.251,2.941
+upright_21,upright_asymmetric,asymmetric evolve seed 102192,742,76,0.2968,0.577,0.222,1.213
+upright_22,upright_asymmetric,asymmetric evolve seed 101072,513,66,0.2992,0.545,0.27,1.754
+upright_23,upright_asymmetric,asymmetric evolve seed 102797,684,114,0.1988,0.665,0.02,1.316
+upright_24,upright_asymmetric,asymmetric evolve seed 102669,1201,99,0.2496,0.592,0.293,0.749
+upright_25,upright_asymmetric,asymmetric evolve seed 101381,1494,91,0.2724,0.599,0.043,0.602
+upright_26,upright_asymmetric,asymmetric evolve seed 101178,695,54,0.2958,0.59,0.462,1.295
+upright_27,upright_asymmetric,asymmetric evolve seed 100268,1369,111,0.2613,0.608,0.05,0.657
+upright_28,upright_asymmetric,asymmetric evolve seed 100162,684,56,0.3701,0.505,0.046,1.316
+upright_29,upright_asymmetric,asymmetric evolve seed 100270,594,55,0.3869,0.494,0.418,1.515
+upright_30,upright_asymmetric,asymmetric evolve seed 101408,1217,94,0.3475,0.519,0.34,0.74
+upright_31,upright_asymmetric,asymmetric evolve seed 101517,1234,120,0.197,0.671,0.35,0.729
+upright_32,upright_asymmetric,asymmetric evolve seed 102338,1221,78,0.2833,0.58,0.025,0.737
+upright_33,upright_asymmetric,asymmetric evolve seed 100216,853,87,0.2862,0.57,0.256,1.055
+upright_34,upright_asymmetric,asymmetric evolve seed 102215,834,78,0.328,0.508,0.476,1.079
+upright_35,upright_asymmetric,asymmetric evolve seed 100213,839,81,0.2637,0.614,0.267,1.073
+upright_36,upright_asymmetric,asymmetric evolve seed 102197,1438,167,0.2176,0.646,0.389,0.626
+upright_37,upright_asymmetric,asymmetric evolve seed 100221,864,67,0.3405,0.509,0.277,1.042
+upright_38,upright_asymmetric,asymmetric evolve seed 102502,1013,97,0.2926,0.554,0.388,0.888
+upright_39,upright_asymmetric,asymmetric evolve seed 102548,1461,71,0.3096,0.555,0.304,0.616

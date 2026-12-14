@@ -1,0 +1,21 @@
+[package]
+name = "rulio"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of the rulioorganism engine (Ruliobiology.lean) and its 1-cell-per-pixel plate renderer"
+license = "MIT"
+
+# No dependencies on purpose: the engine and the PNG writer are both in this crate, so the
+# port can be read end to end and built anywhere cargo runs.
+[dependencies]
+
+[lib]
+name = "rulio"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rulio"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3

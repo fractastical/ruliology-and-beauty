@@ -1,0 +1,140 @@
+{
+ "n_raters": 40,
+ "n_included": 36,
+ "exclusions": {
+  "ex_catch": 0,
+  "ex_retest": 4,
+  "ex_speed": 0,
+  "ex_side": 0
+ },
+ "median_total_s": 185.25,
+ "included": {
+  "evolution": {
+   "n": 36,
+   "mean": 0.4694,
+   "sd": 0.1431,
+   "ci95": [
+    0.421,
+    0.5179
+   ],
+   "dz": -0.214,
+   "above": 10,
+   "at": 11,
+   "below": 15,
+   "p_descriptive": 0.20846131347159372
+  },
+  "curation": {
+   "n": 36,
+   "mean": 0.5417,
+   "sd": 0.168,
+   "ci95": [
+    0.4848,
+    0.5985
+   ],
+   "dz": 0.248,
+   "above": 21,
+   "at": 7,
+   "below": 8,
+   "p_descriptive": 0.14561383429834737
+  },
+  "by_list": {
+   "0": {
+    "n": 10,
+    "evolution": 0.44,
+    "curation": 0.57
+   },
+   "1": {
+    "n": 8,
+    "evolution": 0.4875,
+    "curation": 0.4625
+   },
+   "2": {
+    "n": 9,
+    "evolution": 0.4444,
+    "curation": 0.5889
+   },
+   "3": {
+    "n": 9,
+    "evolution": 0.5111,
+    "curation": 0.5333
+   }
+  },
+  "evolution_items": {
+   "n_items": 40,
+   "items_above_half": 18,
+   "items_below_half": 20,
+   "item_share_mean": 0.4708
+  },
+  "curation_items": {
+   "n_items": 20,
+   "items_above_half": 12,
+   "items_below_half": 8,
+   "item_share_mean": 0.5395
+  }
+ },
+ "all_raters": {
+  "evolution": {
+   "n": 40,
+   "mean": 0.4625,
+   "sd": 0.1427,
+   "ci95": [
+    0.4169,
+    0.5081
+   ],
+   "dz": -0.263,
+   "above": 11,
+   "at": 11,
+   "below": 18,
+   "p_descriptive": 0.10443813901960576
+  },
+  "curation": {
+   "n": 40,
+   "mean": 0.54,
+   "sd": 0.163,
+   "ci95": [
+    0.4879,
+    0.5921
+   ],
+   "dz": 0.245,
+   "above": 22,
+   "at": 9,
+   "below": 9,
+   "p_descriptive": 0.12869705259356712
+  },
+  "by_list": {
+   "0": {
+    "n": 10,
+    "evolution": 0.44,
+    "curation": 0.57
+   },
+   "1": {
+    "n": 10,
+    "evolution": 0.46,
+    "curation": 0.49
+   },
+   "2": {
+    "n": 10,
+    "evolution": 0.43,
+    "curation": 0.58
+   },
+   "3": {
+    "n": 10,
+    "evolution": 0.52,
+    "curation": 0.52
+   }
+  },
+  "evolution_items": {
+   "n_items": 40,
+   "items_above_half": 16,
+   "items_below_half": 20,
+   "item_share_mean": 0.4625
+  },
+  "curation_items": {
+   "n_items": 20,
+   "items_above_half": 10,
+   "items_below_half": 7,
+   "item_share_mean": 0.54
+  }
+ },
+ "decision_rule": "curation and display become primary (share < 0.53)"
+}

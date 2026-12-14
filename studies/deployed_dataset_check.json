@@ -1,0 +1,80 @@
+{
+ "symmetry stage 1 list 0": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "a47a2e1c429948ea5cc9aa25a5d7803e00e1cb4e22331ad8b5ebca02db34b0a2"
+ },
+ "symmetry stage 2 list 0": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "3c17b96f60526488e66e697a163df0c5e90ec3a68a7e9eac804ab9fc9548f65b"
+ },
+ "symmetry stage 3 list 0": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "7654c415ef32b8578c705310b8cb1cfc26c45c21a8f421f6b40d5a3d05172a25"
+ },
+ "symmetry stage 3 list 1": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "db7fa22f8b9c8186b699a8d83fe6f94bf597e425855ed8b03ce129a7980dec69"
+ },
+ "symmetry stage 2 list 1": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "1e35990127dcb80f3728d3d3769f2cba57eb5ff647061992f101c1765a225736"
+ },
+ "v4 pilot list 0": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "8d1a5fb9b2a2079e00ea8676a1055c01c02099f009a1ae9ccba93f083e7a2083"
+ },
+ "v3 matched list 0": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "489836b2526ffe9b4295d6ee5f204b2cdc1e6e3afa3001d4a181f2dbf31c58db"
+ },
+ "v4 pilot list 1": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "dfb473e524d164dfbd7195469155455213753dae69c05e1f55b01f12fdefbf0f"
+ },
+ "v3 matched list 1": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "e86a44d3f085901947b87edc2a109a819f9e0470dbaa74462fdafc3f57835803"
+ },
+ "v4 pilot list 2": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "44dbd2ee66874e89ad814be2abfad12cc43970c563e2fc38dd209a58c992d593"
+ },
+ "v3 matched list 2": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "4540f253d4158646a1ac15a2669a2598d6dec47bcb95022357b160d2618a4cf6"
+ },
+ "v4 pilot list 3": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "bd84eb414958b3c51dfe3dc0c0d01f565fe10cffa7ff14b4a49c1e1807d8bc69"
+ },
+ "v3 matched list 3": {
+  "trials_in_repo": 24,
+  "trials_in_export": 24,
+  "identical": 24,
+  "dataset_sha256": "bb58fbc19f0fd9003ef76b3474b7eed0506ad27fb009a82ce05436fdfc34b68a"
+ }
+}

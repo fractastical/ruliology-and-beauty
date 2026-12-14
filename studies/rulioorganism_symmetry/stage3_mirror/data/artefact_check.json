@@ -1,0 +1,26 @@
+{
+ "asym_shift": {
+  "n": 20,
+  "median": 0.019,
+  "max": 0.339,
+  "n_over_0.1_height": 5
+ },
+ "sym_champ": {
+  "n": 20,
+  "median": 0.021,
+  "max": 0.366,
+  "n_over_0.1_height": 5
+ },
+ "asym_orig": {
+  "n": 20,
+  "median": 0.01,
+  "max": 0.283,
+  "n_over_0.1_height": 5
+ },
+ "sym_mirror": {
+  "n": 20,
+  "median": 0.009,
+  "max": 0.283,
+  "n_over_0.1_height": 3
+ }
+}

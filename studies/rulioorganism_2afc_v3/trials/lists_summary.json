@@ -1,0 +1,42 @@
+[
+ {
+  "list": 0,
+  "trials": 24,
+  "champion_left": {
+   "primary": 5,
+   "secondary": 5
+  },
+  "dataset_sha256": "489836b2526ffe9b",
+  "dataset_mb": 0.6
+ },
+ {
+  "list": 1,
+  "trials": 24,
+  "champion_left": {
+   "primary": 5,
+   "secondary": 5
+  },
+  "dataset_sha256": "e86a44d3f0859019",
+  "dataset_mb": 0.6
+ },
+ {
+  "list": 2,
+  "trials": 24,
+  "champion_left": {
+   "primary": 5,
+   "secondary": 5
+  },
+  "dataset_sha256": "4540f253d4158646",
+  "dataset_mb": 0.56
+ },
+ {
+  "list": 3,
+  "trials": 24,
+  "champion_left": {
+   "primary": 5,
+   "secondary": 5
+  },
+  "dataset_sha256": "bb58fbc19f0fd900",
+  "dataset_mb": 0.55
+ }
+]

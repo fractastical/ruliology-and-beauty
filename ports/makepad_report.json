@@ -1,0 +1,183 @@
+{
+ "views": [
+  {
+   "view": "seed3_mono_nearest_c1_dpi1",
+   "seed": 3,
+   "palette": "mono",
+   "filter": "nearest",
+   "px_per_cell": 1,
+   "display_scale": 1,
+   "grab_px": [
+    1100,
+    700
+   ],
+   "plate_px": 512,
+   "expected_plate_px": 512,
+   "identical_to_rust_plate": true,
+   "pixels_differing": 0,
+   "pixels_total": 262144,
+   "largest_channel_difference": 0,
+   "distinct_colours_in_plate": 5,
+   "study_plate": "sym_long_02",
+   "identical_to_study_plate": true
+  },
+  {
+   "view": "seed3_mono_linear_c1_dpi1",
+   "seed": 3,
+   "palette": "mono",
+   "filter": "linear",
+   "px_per_cell": 1,
+   "display_scale": 1,
+   "grab_px": [
+    1100,
+    700
+   ],
+   "plate_px": 512,
+   "expected_plate_px": 512,
+   "identical_to_rust_plate": true,
+   "pixels_differing": 0,
+   "pixels_total": 262144,
+   "largest_channel_difference": 0,
+   "distinct_colours_in_plate": 5,
+   "study_plate": "sym_long_02",
+   "identical_to_study_plate": true
+  },
+  {
+   "view": "seed3_mono_nearest_c2_dpi2",
+   "seed": 3,
+   "palette": "mono",
+   "filter": "nearest",
+   "px_per_cell": 2,
+   "display_scale": 2,
+   "grab_px": [
+    2200,
+    1400
+   ],
+   "plate_px": 1024,
+   "expected_plate_px": 1024,
+   "identical_to_rust_plate": true,
+   "pixels_differing": 0,
+   "pixels_total": 1048576,
+   "largest_channel_difference": 0,
+   "distinct_colours_in_plate": 5
+  },
+  {
+   "view": "seed3_mono_linear_c2_dpi2",
+   "seed": 3,
+   "palette": "mono",
+   "filter": "linear",
+   "px_per_cell": 2,
+   "display_scale": 2,
+   "grab_px": [
+    2200,
+    1400
+   ],
+   "plate_px": 1024,
+   "expected_plate_px": 1024,
+   "identical_to_rust_plate": false,
+   "pixels_differing": 112038,
+   "pixels_total": 1048576,
+   "largest_channel_difference": 98,
+   "distinct_colours_in_plate": 169
+  },
+  {
+   "view": "seed3_mono_nearest_c3_dpi3",
+   "seed": 3,
+   "palette": "mono",
+   "filter": "nearest",
+   "px_per_cell": 3,
+   "display_scale": 3,
+   "grab_px": [
+    3300,
+    2100
+   ],
+   "plate_px": 1536,
+   "expected_plate_px": 1536,
+   "identical_to_rust_plate": true,
+   "pixels_differing": 0,
+   "pixels_total": 2359296,
+   "largest_channel_difference": 0,
+   "distinct_colours_in_plate": 5
+  },
+  {
+   "view": "seed3_mono_linear_c3_dpi3",
+   "seed": 3,
+   "palette": "mono",
+   "filter": "linear",
+   "px_per_cell": 3,
+   "display_scale": 3,
+   "grab_px": [
+    3300,
+    2100
+   ],
+   "plate_px": 1536,
+   "expected_plate_px": 1536,
+   "identical_to_rust_plate": false,
+   "pixels_differing": 205248,
+   "pixels_total": 2359296,
+   "largest_channel_difference": 125,
+   "distinct_colours_in_plate": 138
+  },
+  {
+   "view": "seed3_earth_nearest_c1_dpi1",
+   "seed": 3,
+   "palette": "earth",
+   "filter": "nearest",
+   "px_per_cell": 1,
+   "display_scale": 1,
+   "grab_px": [
+    1100,
+    700
+   ],
+   "plate_px": 512,
+   "expected_plate_px": 512,
+   "identical_to_rust_plate": true,
+   "pixels_differing": 0,
+   "pixels_total": 262144,
+   "largest_channel_difference": 0,
+   "distinct_colours_in_plate": 5
+  },
+  {
+   "view": "seed1_mono_nearest_c1_dpi2",
+   "seed": 1,
+   "palette": "mono",
+   "filter": "nearest",
+   "px_per_cell": 1,
+   "display_scale": 2,
+   "grab_px": [
+    2200,
+    1400
+   ],
+   "plate_px": 512,
+   "expected_plate_px": 512,
+   "identical_to_rust_plate": true,
+   "pixels_differing": 0,
+   "pixels_total": 262144,
+   "largest_channel_difference": 0,
+   "distinct_colours_in_plate": 5,
+   "study_plate": "sym_long_00",
+   "identical_to_study_plate": true
+  },
+  {
+   "view": "seed9_mono_nearest_c1_dpi1",
+   "seed": 9,
+   "palette": "mono",
+   "filter": "nearest",
+   "px_per_cell": 1,
+   "display_scale": 1,
+   "grab_px": [
+    1100,
+    700
+   ],
+   "plate_px": 512,
+   "expected_plate_px": 512,
+   "identical_to_rust_plate": true,
+   "pixels_differing": 0,
+   "pixels_total": 262144,
+   "largest_channel_difference": 0,
+   "distinct_colours_in_plate": 5,
+   "study_plate": "sym_long_05",
+   "identical_to_study_plate": true
+  }
+ ]
+}

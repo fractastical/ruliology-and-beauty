@@ -1,0 +1,91 @@
+{
+ "pairs_rated": 20,
+ "median_drift_widths_rated": 0.779,
+ "median_drift_widths_all40": 0.9,
+ "spearman_drift_vs_share": {
+  "rho": -0.393,
+  "p": 0.087
+ },
+ "per_pair": {
+  "asym_00": {
+   "drift": 1.462,
+   "share": 0.875
+  },
+  "asym_01": {
+   "drift": 0.15,
+   "share": 1.0
+  },
+  "asym_04": {
+   "drift": 1.634,
+   "share": 0.875
+  },
+  "asym_06": {
+   "drift": 1.621,
+   "share": 0.875
+  },
+  "asym_07": {
+   "drift": 0.382,
+   "share": 0.875
+  },
+  "asym_08": {
+   "drift": 0.388,
+   "share": 1.0
+  },
+  "asym_09": {
+   "drift": 0.851,
+   "share": 0.875
+  },
+  "asym_10": {
+   "drift": 0.708,
+   "share": 1.0
+  },
+  "asym_13": {
+   "drift": 0.61,
+   "share": 1.0
+  },
+  "asym_14": {
+   "drift": 0.949,
+   "share": 0.625
+  },
+  "asym_16": {
+   "drift": 1.114,
+   "share": 1.0
+  },
+  "asym_17": {
+   "drift": 0.283,
+   "share": 0.875
+  },
+  "asym_19": {
+   "drift": 1.333,
+   "share": 0.875
+  },
+  "asym_20": {
+   "drift": 3.723,
+   "share": 0.875
+  },
+  "asym_26": {
+   "drift": 0.256,
+   "share": 1.0
+  },
+  "asym_31": {
+   "drift": 0.34,
+   "share": 0.875
+  },
+  "asym_32": {
+   "drift": 0.274,
+   "share": 1.0
+  },
+  "asym_36": {
+   "drift": 0.703,
+   "share": 1.0
+  },
+  "asym_37": {
+   "drift": 2.07,
+   "share": 0.875
+  },
+  "asym_38": {
+   "drift": 1.923,
+   "share": 1.0
+  }
+ }
+}

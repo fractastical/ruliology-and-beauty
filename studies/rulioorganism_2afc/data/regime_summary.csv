@@ -1,0 +1,6 @@
+regime,wins,comparisons,win_rate,bt_strength
+scrambled,163,220,0.741,4.006
+sym_long,214,290,0.738,3.47
+class3,181,320,0.566,1.294
+asym_long,79,280,0.282,0.358
+short_lived,33,230,0.143,0.155

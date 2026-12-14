@@ -1,0 +1,73 @@
+{
+ "status": "descriptive check-run analysis (n=10); not a hypothesis test",
+ "H1_champion_vs_own_scramble": {
+  "trials": "matched first showings only",
+  "champion_choices": 313,
+  "n_choices": 400,
+  "n_participants": 10,
+  "n_organisms": 40,
+  "mean_p_champion": 0.782,
+  "ci95_participant_bootstrap": [
+   0.573,
+   0.942
+  ],
+  "by_participant_t": 2.83,
+  "by_participant_p": 0.019696505438238004,
+  "by_participant_wilcoxon_p": 0.013671875,
+  "organisms_chosen_more_often_than_not": 40,
+  "participants_above_half": 8,
+  "by_participant_p_below_05": true,
+  "sign_test_p": 0.109375
+ },
+ "H2_sym_long_minus_class3": {
+  "log_bt_diff": 1.421,
+  "ci95": [
+   0.507,
+   2.965
+  ],
+  "ci_excludes_zero": true
+ },
+ "H3_sym_long_minus_asym_long": {
+  "log_bt_diff": 3.129,
+  "ci95": [
+   1.597,
+   5.95
+  ],
+  "ci_excludes_zero": true
+ },
+ "H4_preference_types": {
+  "n_participants": 10,
+  "champion": {
+   "count": 8,
+   "proportion": 0.8,
+   "wilson95": [
+    0.49,
+    0.943
+   ]
+  },
+  "scramble": {
+   "count": 2,
+   "proportion": 0.2,
+   "wilson95": [
+    0.057,
+    0.51
+   ]
+  },
+  "indifferent": {
+   "count": 0,
+   "proportion": 0.0,
+   "wilson95": [
+    0.0,
+    0.278
+   ]
+  }
+ },
+ "bt_log_strengths_cross_block": {
+  "sym_long": 1.477,
+  "scrambled": 0.12,
+  "asym_long": -1.653,
+  "class3": 0.056
+ },
+ "n_included": 10,
+ "n_total": 10
+}

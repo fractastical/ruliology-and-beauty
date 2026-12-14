@@ -1,0 +1,4 @@
+plate_set_sha256 ea66de2a9d9ba5d44a8dc42e878a9f664beb746aeede486133b678f02d98fdfe
+pilot_json_sha256 966824e7a4404669939758e4bb450d028bb744ceca7e2972eb56287ee8158556
+rng_seed 20261207
+plates 100 trials_per_participant 90 participants 10

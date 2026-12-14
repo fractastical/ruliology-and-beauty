@@ -1,0 +1,64 @@
+{
+ "n_raters": 20,
+ "n_included": 18,
+ "exclusions": {
+  "ex_catch": 1,
+  "ex_retest": 1,
+  "ex_speed": 0,
+  "ex_side": 0
+ },
+ "median_total_s": 132.95,
+ "primary": {
+  "n": 18,
+  "mean": 0.925,
+  "sd": 0.1385,
+  "ci95": [
+   0.8561,
+   0.9939
+  ],
+  "t": 13.016,
+  "df": 17,
+  "p": 2.8746322284710255e-10,
+  "dz": 3.068,
+  "above": 18,
+  "at": 0,
+  "below": 0,
+  "wilcoxon_p": 0.00011451565475857997,
+  "sign_p": 7.62939453125e-06,
+  "verdict": "H1 supported"
+ },
+ "all_raters": {
+  "n": 20,
+  "mean": 0.8975,
+  "sd": 0.1758,
+  "ci95": [
+   0.8152,
+   0.9798
+  ],
+  "t": 10.11,
+  "df": 19,
+  "p": 4.408096228215361e-09,
+  "dz": 2.261,
+  "above": 19,
+  "at": 0,
+  "below": 1,
+  "wilcoxon_p": 7.92667095476731e-05,
+  "sign_p": 4.00543212890625e-05,
+  "verdict": "H1 supported"
+ },
+ "by_list": {
+  "0": {
+   "n": 9,
+   "mean": 0.9444
+  },
+  "1": {
+   "n": 9,
+   "mean": 0.9056
+  }
+ },
+ "per_pair": {
+  "n": 40,
+  "above_half": 40,
+  "below_half": 0
+ }
+}

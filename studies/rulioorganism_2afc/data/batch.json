@@ -1,0 +1,12 @@
+{
+  "batch_id": "01a24de5-855f-779c-a325-c6c58bc244a3",
+  "name": "Rulioorganism 2AFC beauty soft-launch (100 plates, 90 trials)",
+  "exported_at": "2026-12-07T10:46:12.595Z",
+  "instructions": [
+    {
+      "id": "01a24de5-88fd-7325-87d8-64b563f4610f",
+      "description": "Which image is more visually beautiful?",
+      "type": "multiple_choice"
+    }
+  ]
+}

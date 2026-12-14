@@ -1,0 +1,171 @@
+{
+ "n_choices": 3460,
+ "n_raters": 147,
+ "by_study": {
+  "v3": 2020,
+  "v2": 720,
+  "v4": 720
+ },
+ "null_sims": 1000,
+ "traits": {
+  "log_aspect": {
+   "label": "taller / narrower",
+   "pick_share": 0.4749,
+   "ci95": [
+    0.4488,
+    0.5012
+   ],
+   "random_band95": [
+    0.4797,
+    0.5226
+   ],
+   "p_vs_random": 0.022,
+   "by_study": {
+    "v2": 0.527,
+    "v3": 0.317,
+    "v4": 0.463
+   }
+  },
+  "fill": {
+   "label": "more filled in",
+   "pick_share": 0.4988,
+   "ci95": [
+    0.4715,
+    0.5261
+   ],
+   "random_band95": [
+    0.4784,
+    0.5245
+   ],
+   "p_vs_random": 0.91,
+   "by_study": {
+    "v2": 0.535,
+    "v3": 0.601,
+    "v4": 0.455
+   }
+  },
+  "colour_entropy": {
+   "label": "more mixed colours",
+   "pick_share": 0.5191,
+   "ci95": [
+    0.5048,
+    0.5333
+   ],
+   "random_band95": [
+    0.485,
+    0.5161
+   ],
+   "p_vs_random": 0.012,
+   "by_study": {
+    "v2": 0.535,
+    "v3": 0.494,
+    "v4": 0.526
+   }
+  },
+  "complexity": {
+   "label": "more complex (less compressible)",
+   "pick_share": 0.4757,
+   "ci95": [
+    0.4483,
+    0.5033
+   ],
+   "random_band95": [
+    0.4836,
+    0.5154
+   ],
+   "p_vs_random": 0.006,
+   "by_study": {
+    "v2": 0.392,
+    "v3": 0.504,
+    "v4": 0.493
+   }
+  },
+  "texture_fineness": {
+   "label": "finer, busier texture",
+   "pick_share": 0.4807,
+   "ci95": [
+    0.4573,
+    0.5042
+   ],
+   "random_band95": [
+    0.483,
+    0.5181
+   ],
+   "p_vs_random": 0.034,
+   "by_study": {
+    "v2": 0.457,
+    "v3": 0.489,
+    "v4": 0.49
+   }
+  },
+  "outline_jaggedness": {
+   "label": "more ragged outline",
+   "pick_share": 0.4552,
+   "ci95": [
+    0.4313,
+    0.4792
+   ],
+   "random_band95": [
+    0.4826,
+    0.5173
+   ],
+   "p_vs_random": 0.0,
+   "by_study": {
+    "v2": 0.349,
+    "v3": 0.472,
+    "v4": 0.498
+   }
+  },
+  "holes_per_1000": {
+   "label": "more holes / speckle",
+   "pick_share": 0.4808,
+   "ci95": [
+    0.4668,
+    0.4947
+   ],
+   "random_band95": [
+    0.4868,
+    0.512
+   ],
+   "p_vs_random": 0.004,
+   "by_study": {
+    "v2": 0.483,
+    "v3": 0.474,
+    "v4": 0.487
+   }
+  },
+  "mirror_symmetry": {
+   "label": "more mirror-symmetric",
+   "pick_share": 0.6261,
+   "ci95": [
+    0.5288,
+    0.7142
+   ],
+   "random_band95": [
+    0.4765,
+    0.5227
+   ],
+   "p_vs_random": 0.0,
+   "by_study": {
+    "v2": 0.626
+   }
+  }
+ },
+ "examples": {
+  "top5_mean": 0.817,
+  "bottom5_mean": 0.198,
+  "random_top5_mean_95": [
+   0.745,
+   0.886
+  ],
+  "random_bottom5_mean_95": [
+   0.112,
+   0.254
+  ],
+  "spread_sd": 0.178,
+  "random_spread_sd_95": [
+   0.129,
+   0.168
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "batch_id": "01a2603b-db8e-70e2-a82b-9ecaee5b5f89",
+  "name": "Rulioorganism 2AFC v2 check (140 plates, 80 trials, matched row-span scramble)",
+  "exported_at": "2026-12-10T19:22:38.274Z",
+  "instructions": [
+    {
+      "id": "01a2603b-db90-71ce-bf5b-7cdf1791de1f",
+      "description": "Which image is more visually beautiful?",
+      "type": "multiple_choice"
+    }
+  ]
+}

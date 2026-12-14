@@ -1,0 +1,11 @@
+rater,list,n_answers,n_symmetry,sym_share,catch_ok,retests_inconsistent,median_gap_s,side_max_share,total_s,ex_catch,ex_retest,ex_speed,ex_side,include
+s_112bba8a16,0,24,20,1.0,True,0,5.8,0.5,148.1,False,False,False,False,True
+s_14e809a8e4,0,24,20,0.9,True,0,4.55,0.5,143.1,False,False,False,False,True
+s_22d29c40ef,0,24,20,0.5,True,0,8.86,0.6,237.5,False,False,False,False,True
+s_61f8f3c52d,0,24,20,0.95,True,0,9.55,0.55,256.1,False,False,False,False,True
+s_7627a64f76,0,24,20,1.0,True,0,4.28,0.5,108.4,False,False,False,False,True
+s_906dc4539e,0,24,20,1.0,True,0,4.43,0.5,103.7,False,False,False,False,True
+s_965f15da61,0,24,20,1.0,False,0,5.85,0.5,174.9,True,False,False,False,False
+s_99f5a2bd8c,0,24,20,1.0,True,0,3.95,0.5,96.1,False,False,False,False,True
+s_c8b5091bb4,0,24,20,1.0,True,0,4.73,0.5,117.1,False,False,False,False,True
+s_f85d61eb86,0,24,20,0.75,True,2,5.11,0.55,118.8,False,True,False,False,False

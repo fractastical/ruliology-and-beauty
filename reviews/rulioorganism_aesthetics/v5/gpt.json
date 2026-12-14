@@ -1,0 +1,1290 @@
+{
+  "reviewer": "gpt",
+  "model": "GPT-6.2 Sol",
+  "started_utc": "2026-12-12T09:00:00Z",
+  "finished_utc": "2026-12-12T09:09:50Z",
+  "compiled_lean": false,
+  "numbers": [
+    {
+      "paper_value": "five colours; 1,500 steps; 200 lineages; two pilots; n = 10 each; 63–7; ten pairings; 64–26; p = 0.27; 40–40; seven of eight; 4–6; 313/400; 78%; 95% CI 57–95%; two of ten; p = 0.11; 820 vs 405; 820 vs 736.5, p = 0.45",
+      "where": "TeX 31–35; rendered PDF p. 1; disclosure abstract",
+      "source_file": "rulioorganism_aesthetics.tex; rulioorganism_aesthetics.pdf; scripts/alphaxiv_rulioorganism_disclosure.json",
+      "my_value": "five colours; 1,500 steps; 200 lineages; two pilots; n = 10 each; 63–7; ten pairings; 64–26; p = 0.27; 40–40; seven of eight; 4–6; 313/400; 78%; 95% CI 57–95%; two of ten; p = 0.11; 820 vs 405; 820 vs 736.5, p = 0.45",
+      "verdict": "confirmed",
+      "note": "Text and abstract numerics agree across formats (PDF read separately); agreement is not independent confirmation of underlying facts."
+    },
+    {
+      "paper_value": "five colours",
+      "where": "TeX 31, 63, 213",
+      "source_file": "scripts/rulioorganism_aesthetics_pilot.py:81–103, 222–286; Lean 27–98",
+      "my_value": "5",
+      "verdict": "confirmed",
+      "note": "Combinatorics; expected 5."
+    },
+    {
+      "paper_value": "125 neighbourhoods",
+      "where": "TeX 31, 63, 213",
+      "source_file": "scripts/rulioorganism_aesthetics_pilot.py:81–103, 222–286; Lean 27–98",
+      "my_value": "125",
+      "verdict": "confirmed",
+      "note": "Combinatorics; expected 125."
+    },
+    {
+      "paper_value": "75 classes",
+      "where": "TeX 31, 63, 213",
+      "source_file": "scripts/rulioorganism_aesthetics_pilot.py:81–103, 222–286; Lean 27–98",
+      "my_value": "75",
+      "verdict": "confirmed",
+      "note": "Combinatorics; expected 75."
+    },
+    {
+      "paper_value": "74 symmetric mutable",
+      "where": "TeX 31, 63, 213",
+      "source_file": "scripts/rulioorganism_aesthetics_pilot.py:81–103, 222–286; Lean 27–98",
+      "my_value": "74",
+      "verdict": "confirmed",
+      "note": "Combinatorics; expected 74."
+    },
+    {
+      "paper_value": "124 asymmetric mutable",
+      "where": "TeX 31, 63, 213",
+      "source_file": "scripts/rulioorganism_aesthetics_pilot.py:81–103, 222–286; Lean 27–98",
+      "my_value": "124",
+      "verdict": "confirmed",
+      "note": "Combinatorics; expected 124."
+    },
+    {
+      "paper_value": "966824e7a4404669",
+      "where": "TeX 157",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json",
+      "my_value": "966824e7a4404669",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "100",
+      "where": "TeX 31–33, 84, 157, 213",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json metadata; sweep code 835–850",
+      "my_value": "100",
+      "verdict": "confirmed",
+      "note": "Configured and recorded; not a full sweep replay."
+    },
+    {
+      "paper_value": "100",
+      "where": "TeX 31–33, 84, 157, 213",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json metadata; sweep code 835–850",
+      "my_value": "100",
+      "verdict": "confirmed",
+      "note": "Configured and recorded; not a full sweep replay."
+    },
+    {
+      "paper_value": "2000",
+      "where": "TeX 31–33, 84, 157, 213",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json metadata; sweep code 835–850",
+      "my_value": "2000",
+      "verdict": "confirmed",
+      "note": "Configured and recorded; not a full sweep replay."
+    },
+    {
+      "paper_value": "1500",
+      "where": "TeX 31–33, 84, 157, 213",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json metadata; sweep code 835–850",
+      "my_value": "1500",
+      "verdict": "confirmed",
+      "note": "Configured and recorded; not a full sweep replay."
+    },
+    {
+      "paper_value": "200 lineages",
+      "where": "TeX 33, 84, 157",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json metadata",
+      "my_value": "200",
+      "verdict": "confirmed",
+      "note": "Full counts also in the archived per-lineage vectors of the reanalysis."
+    },
+    {
+      "paper_value": "5 seeds 1, 2, 3, 7, 11; 300 mutations; cap 400; all matched",
+      "where": "TeX 84",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json metadata.lean_verification; sweep 301–319, 837",
+      "my_value": "5 seeds 1, 2, 3, 7, 11; 300 mutations; cap 400; all matched",
+      "verdict": "could-not-check",
+      "note": "Matching reported metadata and assert code, but no raw paired trace logs and Lean deliberately not run."
+    },
+    {
+      "paper_value": "79 0.329 ± 0.184; 0.352 ± 0.196; 1.797 ± 0.059; 1.039 ± 0.089; 44.9 ± 10.6",
+      "where": "TeX 184 / PDF p. 7 Table 2: evolved_sym_long",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "79 0.329 ± 0.184; 0.352 ± 0.196; 1.797 ± 0.059; 1.039 ± 0.089; 44.9 ± 10.6",
+      "verdict": "confirmed",
+      "note": "Cellwise mean and sample SD; valid n in metric order [79, 79, 79, 79, 79]."
+    },
+    {
+      "paper_value": "57 0.190 ± 0.129; 0.345 ± 0.147; 1.698 ± 0.072; 1.042 ± 0.057; 35.3 ± 8.1",
+      "where": "TeX 185 / PDF p. 7 Table 2: evolved_asym_long",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "57 0.190 ± 0.129; 0.345 ± 0.147; 1.698 ± 0.072; 1.042 ± 0.057; 35.3 ± 8.1",
+      "verdict": "confirmed",
+      "note": "Cellwise mean and sample SD; valid n in metric order [57, 57, 57, 57, 57]."
+    },
+    {
+      "paper_value": "52 0.094 ± 0.123; 0.086 ± 0.129; 1.786 ± 0.122; 1.239 ± 0.125; 22.4 ± 9.6",
+      "where": "TeX 186 / PDF p. 7 Table 2: evolved_sym_short",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "52 0.094 ± 0.123; 0.086 ± 0.129; 1.786 ± 0.122; 1.239 ± 0.125; 22.4 ± 9.6",
+      "verdict": "confirmed",
+      "note": "Cellwise mean and sample SD; valid n in metric order [52, 52, 5, 3, 52]."
+    },
+    {
+      "paper_value": "79 0.262 ± 0.123; 0.627 ± 0.101; 1.991 ± 0.017; 0.611 ± 0.115; 20.9 ± 7.8",
+      "where": "TeX 187 / PDF p. 7 Table 2: unbounded_chaotic",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "79 0.262 ± 0.123; 0.627 ± 0.101; 1.991 ± 0.017; 0.611 ± 0.115; 20.9 ± 7.8",
+      "verdict": "confirmed",
+      "note": "Cellwise mean and sample SD; valid n in metric order [79, 79, 79, 79, 79]."
+    },
+    {
+      "paper_value": "5 DB, 3 alpha",
+      "where": "TeX 190",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records.evolved_sym_short",
+      "my_value": "[5, 3]",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "typically 1,001 vs 103 cells",
+      "where": "TeX 162",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "1001 vs 103",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "most short-lived share champion lineages",
+      "where": "TeX 161",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "47/52",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "79 micro-scrambles",
+      "where": "TeX 164",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records.scrambled_sym",
+      "my_value": "79",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Class III spread ≥0.35, width ≥80, K/n ≥0.45, entropy ≥1 bit",
+      "where": "TeX 162, 190",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records.unbounded_chaotic and sweep code:976–988",
+      "my_value": "{'derrida_damage': 0.4098, 'width': 217, 'K_per_symbol': 0.4724, 'H_shannon': 1.207}",
+      "verdict": "confirmed",
+      "note": "These are observed minima; all 79 meet all four explicit thresholds. Both human generators omit K/n and entropy screens."
+    },
+    {
+      "paper_value": "79 unscreened survivors",
+      "where": "TeX 163",
+      "source_file": "data/rulioorganism_reanalysis.json geometry_controls.alive_at_500_unscreened",
+      "my_value": "79",
+      "verdict": "could-not-check",
+      "note": "Archived aggregate only; survivor search not replayed."
+    },
+    {
+      "paper_value": "seed 3: 1,494 rows, width 267, 14 increases",
+      "where": "TeX 47, 51",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records.evolved_sym_long",
+      "my_value": "[(3, 1494, 267, 14)]",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "L=34, 1,494, 1,483; cutoff 500",
+      "where": "TeX 171",
+      "source_file": "figures/rulioorganism_aesthetics_gallery.png; data/rulioorganism_aesthetics_pilot.json",
+      "my_value": "34, 1,494, 1,483; 500 (labels/code)",
+      "verdict": "confirmed",
+      "note": "Checked panel labels and stored representative lifetimes; stated 500 is a time index, with 501 live rows including seed for survivors."
+    },
+    {
+      "paper_value": "3 strips; four 40 × 40 tiles",
+      "where": "TeX 51",
+      "source_file": "figures/wolfram_ruliobiology_lean_showcase.png",
+      "my_value": "3 strips, 4 tiles labeled 40 × 40",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "30-step single-site; 16 × 16 patch; 4-gram",
+      "where": "TeX 115–124, 207",
+      "source_file": "scripts/rulioorganism_aesthetics_pilot.py:399–469, 496–530",
+      "my_value": "30; 16 × 16; 4",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "No champion D_B in [1.3,1.5]; mean 1.80",
+      "where": "TeX 211",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "0; 1.80",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Spread 0 to 0.67",
+      "where": "TeX 207",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "0 to 0.67",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "68 of 79 >512 rows",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "68 of 79",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "symmetric [0.95,1.35]: 85%",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "85%",
+      "verdict": "confirmed",
+      "note": "Rate recomputed from 79 measurable values; no FFT replay for controls."
+    },
+    {
+      "paper_value": "symmetric [1.0,1.3]: 65%",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "65%",
+      "verdict": "confirmed",
+      "note": "Rate recomputed from 79 measurable values; no FFT replay for controls."
+    },
+    {
+      "paper_value": "asymmetric [0.95,1.35]: 96%",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "96%",
+      "verdict": "confirmed",
+      "note": "Rate recomputed from 57 measurable values; no FFT replay for controls."
+    },
+    {
+      "paper_value": "screened [0.95,1.35]: 0%",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "0%",
+      "verdict": "confirmed",
+      "note": "Rate recomputed from 79 measurable values; no FFT replay for controls."
+    },
+    {
+      "paper_value": "row-shuffle [0.95,1.35]: 95%",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_reanalysis.json per-pattern rounded slope vector",
+      "my_value": "95%",
+      "verdict": "confirmed",
+      "note": "Rate recomputed from 79 measurable values; no FFT replay for controls."
+    },
+    {
+      "paper_value": "row-shuffle [1.0,1.3]: 91%",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_reanalysis.json per-pattern rounded slope vector",
+      "my_value": "91%",
+      "verdict": "confirmed",
+      "note": "Rate recomputed from 79 measurable values; no FFT replay for controls."
+    },
+    {
+      "paper_value": "filled [0.95,1.35]: 13%",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_reanalysis.json per-pattern rounded slope vector",
+      "my_value": "13%",
+      "verdict": "confirmed",
+      "note": "Rate recomputed from 79 measurable values; no FFT replay for controls."
+    },
+    {
+      "paper_value": "unscreened [0.95,1.35]: 7%",
+      "where": "Fig. 3A, PDF p. 8",
+      "source_file": "data/rulioorganism_reanalysis.json per-pattern rounded slope vector",
+      "my_value": "7%",
+      "verdict": "confirmed",
+      "note": "Rate recomputed from 68 measurable values; no FFT replay for controls."
+    },
+    {
+      "paper_value": "All-row alpha mean 1.04",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_reanalysis.json geometry_controls.champions.alpha_uncropped_mean",
+      "my_value": "Archived aggregate only",
+      "verdict": "could-not-check",
+      "note": ""
+    },
+    {
+      "paper_value": "79 positive; sweep gain 0.329; screened 0.262, p = 0.19",
+      "where": "TeX 205",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "79; 0.329; 0.262; 0.19",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "0.329 vs unscreened 0.354, Mann–Whitney p = 0.91",
+      "where": "TeX 205",
+      "source_file": "data/rulioorganism_reanalysis.json per-pattern compression-gain vectors",
+      "my_value": "0.329 vs 0.354; p=0.91",
+      "verdict": "confirmed",
+      "note": "Recomputed means and U-test from stored rounded per-pattern values, not from grids."
+    },
+    {
+      "paper_value": "five scrambles; SD 0.006",
+      "where": "TeX 205",
+      "source_file": "scripts/rulioorganism_reanalysis.py:191–211; data/rulioorganism_reanalysis.json",
+      "my_value": "5 by code; per-scramble draws not stored",
+      "verdict": "could-not-check",
+      "note": ""
+    },
+    {
+      "paper_value": "22% for L<50 to 46% for L≥1,000",
+      "where": "TeX 209",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json",
+      "my_value": "low bin reproduced as 22%; high-bin aggregate only",
+      "verdict": "could-not-check",
+      "note": ""
+    },
+    {
+      "paper_value": "Enclosed empty cells 38%, 30%, 15%",
+      "where": "TeX 209",
+      "source_file": "data/rulioorganism_reanalysis.json geometry_controls",
+      "my_value": "Only aggregate, no per-grid hole vector in archive",
+      "verdict": "could-not-check",
+      "note": ""
+    },
+    {
+      "paper_value": "820 vs 405",
+      "where": "TeX 33, 213 / PDF pp. 1, 9",
+      "source_file": "data/rulioorganism_reanalysis.json full baseline vectors; data/rulioorganism_aesthetics_pilot.json individual champion records",
+      "my_value": "820 vs 405",
+      "verdict": "confirmed",
+      "note": "All threshold-qualified baseline lifetimes also agree with pilot records. The pilot stores only summaries for the remaining lineages."
+    },
+    {
+      "paper_value": "820 vs 736.5, p = 0.45",
+      "where": "TeX 33, 213 / PDF pp. 1, 9",
+      "source_file": "data/rulioorganism_reanalysis.json full arm vectors",
+      "my_value": "820 vs 736.5, p = 0.45",
+      "verdict": "confirmed",
+      "note": "Two-sided Mann–Whitney with midranks, tie and continuity corrections."
+    },
+    {
+      "paper_value": "413.5, p = 0.002",
+      "where": "TeX 213",
+      "source_file": "data/rulioorganism_reanalysis.json full arm vectors",
+      "my_value": "413.5, p = 0.002",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "100 continued +1,351; 34 rise, 66 tie, 0 fall",
+      "where": "TeX 213",
+      "source_file": "data/rulioorganism_reanalysis.json complete vectors and reanalysis code 105–118",
+      "my_value": "100 continued +1,351; 34 rise, 66 tie, 0 fall",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "about 27 attempts/site; 3,351 total",
+      "where": "TeX 213",
+      "source_file": "scripts/rulioorganism_reanalysis.py:105–108",
+      "my_value": "27.0270 vs 27.0242; nearest integer 3,351",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "n=10; common trial set and order",
+      "where": "TeX 219, 224",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "n=10; one identical ordered key per rater",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "80 first-showing pairs, 8 retests, 2 catches",
+      "where": "TeX 219, 224",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "{'beauty': 80, 'catch': 2, 'retest': 8}",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "all 10 pass both catches and ≥ 1/2 retest",
+      "where": "TeX 219, 224",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "10/10; catches all 2/2; retest range 4–8/8",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "100 plates (20 per type)",
+      "where": "TeX 219, 224",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "{'sym_long': 20, 'scrambled': 20, 'asym_long': 20, 'short_lived': 20, 'class3': 20}",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "520 crop; batch 01a24de5-855f-779c-a325-c6c58bc244a3",
+      "where": "TeX 224",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json; batch.json; v1 stimulus code:27–45",
+      "my_value": "max 520 rows; batch matches local export metadata",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "7 December 2026",
+      "where": "TeX 222",
+      "source_file": "studies/rulioorganism_2afc/data/batch.json and README.md",
+      "my_value": "2026-12-07",
+      "verdict": "confirmed",
+      "note": "Local README collection date agrees with export day."
+    },
+    {
+      "paper_value": "40–40; 1/8 own, 7/8 different, own 4–6",
+      "where": "TeX 33, 253",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "40–40; 1/8 own, 7/8 different, own 4–6",
+      "verdict": "confirmed",
+      "note": "Matched trial t082; use source seed, not regime alone."
+    },
+    {
+      "paper_value": "64–26; 8/2/0; 0.27; 0.54",
+      "where": "TeX 235 / PDF p. 10 Table 3: pilot 1, sym_long vs class3",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "64–26; 8/2/0; 0.27; 0.54",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.267578125, Holm p=0.535156250; left A in 2/9 first-showing pairs."
+    },
+    {
+      "paper_value": "40–40; 5/4/1; 1.00; 1.00",
+      "where": "TeX 236 / PDF p. 10 Table 3: pilot 1, sym_long vs scrambled",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "40–40; 5/4/1; 1.00; 1.00",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=1.000000000, Holm p=1.000000000; left A in 5/8 first-showing pairs."
+    },
+    {
+      "paper_value": "63–7; 9/1/0; 0.021; 0.15",
+      "where": "TeX 237 / PDF p. 10 Table 3: pilot 1, sym_long vs asym_long",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "63–7; 9/1/0; 0.021; 0.15",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.021484375, Holm p=0.150390625; left A in 4/7 first-showing pairs."
+    },
+    {
+      "paper_value": "47–3; 10/0/0; 0.002; 0.020",
+      "where": "TeX 238 / PDF p. 10 Table 3: pilot 1, sym_long vs short_lived",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "47–3; 10/0/0; 0.002; 0.020",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.001953125, Holm p=0.019531250; left A in 5/5 first-showing pairs."
+    },
+    {
+      "paper_value": "10–50; 2/8/0; 0.039; 0.20",
+      "where": "TeX 239 / PDF p. 10 Table 3: pilot 1, class3 vs scrambled",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "10–50; 2/8/0; 0.039; 0.20",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.039062500, Holm p=0.195312500; left A in 5/6 first-showing pairs."
+    },
+    {
+      "paper_value": "72–18; 9/1/0; 0.049; 0.20",
+      "where": "TeX 240 / PDF p. 10 Table 3: pilot 1, class3 vs asym_long",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "72–18; 9/1/0; 0.049; 0.20",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.048828125, Holm p=0.195312500; left A in 3/9 first-showing pairs."
+    },
+    {
+      "paper_value": "73–7; 9/1/0; 0.004; 0.031",
+      "where": "TeX 241 / PDF p. 10 Table 3: pilot 1, class3 vs short_lived",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "73–7; 9/1/0; 0.004; 0.031",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.003906250, Holm p=0.031250000; left A in 3/8 first-showing pairs."
+    },
+    {
+      "paper_value": "45–5; 9/1/0; 0.021; 0.15",
+      "where": "TeX 242 / PDF p. 10 Table 3: pilot 1, scrambled vs asym_long",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "45–5; 9/1/0; 0.021; 0.15",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.021484375, Holm p=0.150390625; left A in 2/5 first-showing pairs."
+    },
+    {
+      "paper_value": "28–2; 10/0/0; 0.002; 0.020",
+      "where": "TeX 243 / PDF p. 10 Table 3: pilot 1, scrambled vs short_lived",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "28–2; 10/0/0; 0.002; 0.020",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.001953125, Holm p=0.019531250; left A in 2/3 first-showing pairs."
+    },
+    {
+      "paper_value": "49–21; 7/3/0; 0.08; 0.25",
+      "where": "TeX 244 / PDF p. 10 Table 3: pilot 1, asym_long vs short_lived",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "49–21; 7/3/0; 0.08; 0.25",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.082031250, Holm p=0.246093750; left A in 3/7 first-showing pairs."
+    },
+    {
+      "paper_value": "n=10; common trial set and order",
+      "where": "TeX 219, 266",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "n=10; one identical ordered key per rater",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "40 matched, 32 cross, 6 repeats, 2 catches",
+      "where": "TeX 219, 266",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "{'matched': 40, 'cross': 32, 'catch': 2, 'retest': 6}",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "all 10 pass both catches and ≥ 1/2 retest",
+      "where": "TeX 219, 266",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "10/10; catches all 2/2; retest range 3–6/6",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "40 matched organisms (140 total plates in draft)",
+      "where": "TeX 219, 266",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "{'sym_long': 40, 'scrambled': 40, 'asym_long': 20, 'short_lived': 20, 'class3': 20}",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "10 December 2026",
+      "where": "TeX 264",
+      "source_file": "studies/rulioorganism_2afc_v2/data/batch.json and README.md",
+      "my_value": "2026-12-10",
+      "verdict": "confirmed",
+      "note": "Local README collection date agrees with export day."
+    },
+    {
+      "paper_value": "all 10 pass speed and side bias",
+      "where": "TeX 219",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json; participants.csv",
+      "my_value": "10/10 side; 10/10 from timing summary",
+      "verdict": "confirmed",
+      "note": "Raw timestamp export absent; thresholds applied to available summaries."
+    },
+    {
+      "paper_value": "desktop, ≥95% approval, English, normal/corrected vision, UK/US (v2); different participants",
+      "where": "TeX 33, 219, 266",
+      "source_file": "studies/rulioorganism_2afc_v2/README.md and studies/rulioorganism_2afc_v2/data/participants.csv",
+      "my_value": "Local recruitment documentation supports stated filters; participant-level screening and cross-pilot overlap cannot be verified from salted codes",
+      "verdict": "could-not-check",
+      "note": ""
+    },
+    {
+      "paper_value": "short-lived widths 9–21 (cells)",
+      "where": "TeX 247",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "9–21",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "480 max; 35/40 champions cut off",
+      "where": "TeX 266",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json; data/rulioorganism_aesthetics_pilot.json records",
+      "my_value": "480; 35/40",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "19 of 20 Class III patterns are cut off",
+      "where": "TeX 266",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json; v2 stimulus code:48–54, 120–132",
+      "my_value": "19/20 by width; 20/20 by height",
+      "verdict": "differs",
+      "note": "19/20 is confirmed for horizontal clipping only. Every surviving Class III has >480 rows and is also truncated vertically."
+    },
+    {
+      "paper_value": "30–10; 8/2/0; 0.13; 0.38",
+      "where": "TeX 235 / PDF p. 10 Table 3: pilot 2, sym_long vs class3",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "30–10; 8/2/0; 0.13; 0.38",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.125000000, Holm p=0.375000000; left A in 2/4 first-showing pairs."
+    },
+    {
+      "paper_value": "34–6; 8/0/2; 0.008; 0.055",
+      "where": "TeX 236 / PDF p. 10 Table 3: pilot 2, sym_long vs scrambled",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "34–6; 8/0/2; 0.008; 0.055",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.007812500, Holm p=0.054687500; left A in 1/4 first-showing pairs."
+    },
+    {
+      "paper_value": "38–2; 9/0/1; 0.004; 0.035",
+      "where": "TeX 237 / PDF p. 10 Table 3: pilot 2, sym_long vs asym_long",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "38–2; 9/0/1; 0.004; 0.035",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.003906250, Holm p=0.035156250; left A in 2/4 first-showing pairs."
+    },
+    {
+      "paper_value": "20–0; 10/0/0; 0.002; 0.020",
+      "where": "TeX 238 / PDF p. 10 Table 3: pilot 2, sym_long vs short_lived",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "20–0; 10/0/0; 0.002; 0.020",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.001953125, Holm p=0.019531250; left A in 1/2 first-showing pairs."
+    },
+    {
+      "paper_value": "15–25; 1/5/4; 0.19; 0.38",
+      "where": "TeX 239 / PDF p. 10 Table 3: pilot 2, class3 vs scrambled",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "15–25; 1/5/4; 0.19; 0.38",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.187500000, Holm p=0.375000000; left A in 1/4 first-showing pairs."
+    },
+    {
+      "paper_value": "36–4; 9/0/1; 0.004; 0.035",
+      "where": "TeX 240 / PDF p. 10 Table 3: pilot 2, class3 vs asym_long",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "36–4; 9/0/1; 0.004; 0.035",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.003906250, Holm p=0.035156250; left A in 2/4 first-showing pairs."
+    },
+    {
+      "paper_value": "16–4; 7/1/2; 0.070; 0.28",
+      "where": "TeX 241 / PDF p. 10 Table 3: pilot 2, class3 vs short_lived",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "16–4; 7/1/2; 0.070; 0.28",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.070312500, Holm p=0.281250000; left A in 1/2 first-showing pairs."
+    },
+    {
+      "paper_value": "32–8; 7/2/1; 0.016; 0.094",
+      "where": "TeX 242 / PDF p. 10 Table 3: pilot 2, scrambled vs asym_long",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "32–8; 7/2/1; 0.016; 0.094",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.015625000, Holm p=0.093750000; left A in 0/4 first-showing pairs."
+    },
+    {
+      "paper_value": "17–3; 7/0/3; 0.016; 0.094",
+      "where": "TeX 243 / PDF p. 10 Table 3: pilot 2, scrambled vs short_lived",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "17–3; 7/0/3; 0.016; 0.094",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.015625000, Holm p=0.093750000; left A in 2/2 first-showing pairs."
+    },
+    {
+      "paper_value": "12–8; 5/3/2; 0.73; 0.73",
+      "where": "TeX 244 / PDF p. 10 Table 3: pilot 2, asym_long vs short_lived",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv + plates_manifest.json",
+      "my_value": "12–8; 5/3/2; 0.73; 0.73",
+      "verdict": "confirmed",
+      "note": "Exact conditional signed-rank p=0.726562500, Holm p=0.726562500; left A in 0/2 first-showing pairs."
+    },
+    {
+      "paper_value": "nine champions shared",
+      "where": "TeX 283",
+      "source_file": "studies/rulioorganism_2afc/plates_manifest.json + studies/rulioorganism_2afc_v2/plates_manifest.json",
+      "my_value": "9",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "16/20 favor champion vs Class III; pooled sign p = 0.012",
+      "where": "TeX 270",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv + studies/rulioorganism_2afc_v2/data/responses.csv",
+      "my_value": "16/20, p=0.012",
+      "verdict": "confirmed",
+      "note": "Post hoc, fixed and different pair sets; not cross-stimulus replication."
+    },
+    {
+      "paper_value": "313/400; 78% per rater; 40/40 plates majority",
+      "where": "TeX 33, 268",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv + trial_key.csv",
+      "my_value": "313/400; 78%; 40/40",
+      "verdict": "confirmed",
+      "note": "78.2500% unrounded; all 40 matched pairs source-verified."
+    },
+    {
+      "paper_value": "8 of 10 at 78–100%; other 2 at 15%, 25%",
+      "where": "TeX 33, 268",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv",
+      "my_value": "[6, 10, 31, 35, 36, 37, 38, 40, 40, 40]/40 each",
+      "verdict": "confirmed",
+      "note": "First 2: 15%,25%; next 8: 77.5–100%."
+    },
+    {
+      "paper_value": "t(9)=2.83 p=0.020; signed-rank 0.014; sign p=0.11",
+      "where": "TeX 33, 268",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv",
+      "my_value": "t(9)=2.83 p=0.020; 0.014; sign 0.11",
+      "verdict": "confirmed",
+      "note": "Exact sign 0.109375."
+    },
+    {
+      "paper_value": "95% participant bootstrap CI 57–95%; crossed 58–95%",
+      "where": "TeX 33, 268",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv",
+      "my_value": "57.50%–94.50% exact resampling distribution; 57.25%–95.25% crossed",
+      "verdict": "differs",
+      "note": "Independent resampling: exact one-way percentile distribution and 15,000 crossed draws with Python random. Published NumPy archive endpoints: [0.5700000000000001, 0.9450000000000001], [0.5775, 0.9525]. Monte Carlo at a rounding boundary is not a reporting error."
+    },
+    {
+      "paper_value": "v2 summary bootstrap 57.3–94.2%",
+      "where": "TeX 307",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv; data/h_tests.json",
+      "my_value": "Archived [57.3,94.2]; exact resampling 57.50%–94.50%",
+      "verdict": "could-not-check",
+      "note": "Verified quotes archive; 2,000 NumPy-resample RNG interval not independently replayed."
+    },
+    {
+      "paper_value": "20/20 champions and 20/20 Class III mirror exactly; 20/20 micro-scramble outlines mirror",
+      "where": "TeX 262",
+      "source_file": "studies/rulioorganism_2afc/plates/*.png",
+      "my_value": "{'sym_long': [20, 20, 20, 20], 'class3': [20, 20, 20, 20], 'scrambled': [20, 20, 0, 0]}",
+      "verdict": "confirmed",
+      "note": "Each vector is [N, exact binary reflection, exact grayscale reflection, grayscale reflection with ≤1 edge column excluded]."
+    },
+    {
+      "paper_value": "150–374 moved rows; up to 60 px; every scramble has holes; median retention 80%",
+      "where": "TeX 266",
+      "source_file": "studies/rulioorganism_2afc_v2/plates/*.png",
+      "my_value": "150–374; 60 px; 40/40; median 80%",
+      "verdict": "confirmed",
+      "note": "All 40 exactly preserve rowwise grayscale counts. Flood-fill 4-connected exterior; holes actually grew in 2 and stayed unchanged in 0 pairs."
+    },
+    {
+      "paper_value": "n=50 provisional; n≥120 placeholder",
+      "where": "TeX 294",
+      "source_file": "PREREGISTRATION.md:98–120; rulioorganism_aesthetics_prolific_brief.md:11–13, 69–73, 99",
+      "my_value": "50 included (55 recruited) in draft; 120 target in planning brief",
+      "verdict": "confirmed",
+      "note": "Verified as documented targets, not a power result."
+    },
+    {
+      "paper_value": "historical repeats 81–9 vs 63–7 first showings",
+      "where": "TeX 298",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv",
+      "my_value": "(81, 9) vs (63, 7)",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "80 plates ρ=0.52; 60 symmetric plates ρ=0.35 (holes), 0.33 (row gap)",
+      "where": "TeX 262",
+      "source_file": "studies/rulioorganism_2afc/responses and rendered plates",
+      "my_value": "80 plates ρ=0.52; 60 symmetric-outline plates ρ=0.35, 0.33",
+      "verdict": "confirmed",
+      "note": "Spearman from per-plate first-showing choice fractions and displayed pixel features."
+    },
+    {
+      "paper_value": "slope ρ=−0.25",
+      "where": "TeX 203",
+      "source_file": "data/rulioorganism_reanalysis.json plate_predictors; studies/rulioorganism_2afc/plates",
+      "my_value": "Archived summary matches; independent FFT not run",
+      "verdict": "could-not-check",
+      "note": ""
+    }
+  ],
+  "lean": [
+    {
+      "name": "triples_count / orbit_count",
+      "paper_says": "there are $125$ neighbourhoods and $75$ reflection classes.",
+      "lean_says": "Lean 70–81: allTriples.length = 125 and the length of distinct canon images is 75.",
+      "verdict": "matches",
+      "note": "Fin 5 × Fin 5 × Fin 5; kernel reduction via decide +kernel. Independent count: 25 fixed triples and 50 pairs."
+    },
+    {
+      "name": "orbitIndex_surjective",
+      "paper_says": "there are $125$ neighbourhoods and $75$ reflection classes.",
+      "lean_says": "Lean 83–86: all enumerated indices lie below 75; the deduplicated orbitOf list has length 75.",
+      "verdict": "matches",
+      "note": "This supports the stated count. The separately named declaration is a cardinality result, not a standalone Function.Surjective statement; enumeration plus bound gives coverage."
+    },
+    {
+      "name": "step_reverse / step_palindrome",
+      "paper_says": "a symmetric rule maps a palindromic row to a palindromic row before trimming.",
+      "lean_says": "Lean 190–199: reversal commutes with the untrimmed step under f.Symmetric; if row.reverse = row, step output reverses to itself.",
+      "verdict": "matches",
+      "note": "No whole-development symmetry theorem or trim-preserves-palindrome theorem in this file. ruleOf_symmetric at 90–94 removes any concern of an empty hypothesis for actual genomes."
+    },
+    {
+      "name": "lightcone_seed",
+      "paper_says": "row $t$ has at most $2t+1$ cells",
+      "lean_says": "Lean 261–287: every p in develop f n (seed c) has p.cells.length ≤ 2*n+1; step width supports induction.",
+      "verdict": "matches",
+      "note": "Instantiate horizon n=t for row t if it exists. This is trimmed width, not a claim about a fixed image window or a machine-checked statement about absolute offsets."
+    },
+    {
+      "name": "step_void / ruleOf_quiescent",
+      "paper_says": "an empty row stays empty.",
+      "lean_says": "Lean 96–98, 150–167: any genome is quiescent; trim (step f (List.replicate n 0)) = [] assuming f.Quiescent.",
+      "verdict": "matches",
+      "note": "Not valid for arbitrary nonquiescent f. develop additionally stops by definition when cells=[]; the one-step statement is nonvacuous."
+    },
+    {
+      "name": "develop_congr / develop_genome_congr",
+      "paper_says": "changing entries that development never reads leaves the pattern unchanged.",
+      "lean_says": "Lean 312–351: for a given organism and horizon, agreement on windows enumerated from develop f n o suffices for identical finite trajectories, including offsets.",
+      "verdict": "narrower",
+      "note": "used includes windows in the last listed stage even when that stage is not stepped at the horizon. There is no unbounded evolution-loop theorem; the genome form is for symmetric genomes."
+    },
+    {
+      "name": "ratchet_ge",
+      "paper_says": "the acceptance function never returns a lower fitness than its input.",
+      "lean_says": "Lean 353–366: ratchet cur m ≥ cur; accept cur m has type Bool.",
+      "verdict": "matches",
+      "note": "Correct for ratchet defined using accept, not literally for accept."
+    },
+    {
+      "name": "ratchet_telescopes",
+      "paper_says": "These lemmas are about that function; no theorem connects them to a whole evolutionary run.",
+      "lean_says": "Lean 368–372: initial fitness plus two nonnegative successive increments equals the twice-updated fitness.",
+      "verdict": "matches",
+      "note": "Exactly two updates; no claim in the paper that the recurrence is linked to evolve."
+    },
+    {
+      "name": "win_interior",
+      "paper_says": "for rows of at least four cells, only the two output cells at each end of a row depend on what lies beyond it.",
+      "lean_says": "Lean 208–214: win decomposes into two possible context-dependent outputs on either side and a context-free central term.",
+      "verdict": "matches",
+      "note": "For the untrimmed one-step vector; “only” means any possible context dependence is restricted there, not that every rule has it or that a k-step excision remains equivalent."
+    },
+    {
+      "name": "proof integrity and law count",
+      "paper_says": "with no \\texttt{sorry} and no added axioms:",
+      "lean_says": "Lean source has no proof-hole commands, axiom declarations or native_decide; 78–86 use decide +kernel. Comments label five numbered laws (Law 3 covers two properties); win_interior is separate.",
+      "verdict": "matches",
+      "note": "Source-level check only, no build or #print axioms. The headline five groups plus extra lemma agrees with the file numbering and is not a count of all proved declarations."
+    },
+    {
+      "name": "five short runs (empirical regression)",
+      "paper_says": "This is a regression test on short runs.",
+      "lean_says": "The cross-check is in sweep Python:301–319, not a Lean theorem; archived count five and zero mismatches; no raw runs stored.",
+      "verdict": "matches",
+      "note": "Paper distinguishes regression agreement from a proof. No asymmetrical 2,000-mutation lineage, taste claim or statistical result is formally proved."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "area": "I",
+      "severity": "major",
+      "where": "rulioorganism_aesthetics.tex:304–307",
+      "paper_says": "No study-specific consent form was used, and no ethics review or exemption was sought for these two exploratory pilots.",
+      "checked": "Read Ethics and Consent, both study READMEs and batch metadata, planning brief:80–87 and v2 PREREGISTRATION.md:144–149. The old brief explicitly called for an information sheet, consent and an ethics determination; the v2 draft calls its existing intro text a placeholder. Batch exports document the task prompt, not information about research use, release of trial-level records or consent to publication. No separate documentation of those permissions in the snapshot. Prolific registration is not itself documented study-specific authorization. This does not establish a legal violation.",
+      "verdict": "unsupported",
+      "fix": "Obtain a determination from the appropriate institution regarding use and publication of these already-collected data and document the actual study information/authorization. If publication of trial-level records or of the results is not permitted, withhold them or replace the studies with prospectively authorized data."
+    },
+    {
+      "id": "F2",
+      "area": "F",
+      "severity": "major",
+      "where": "rulioorganism_aesthetics.tex:97, 140–150, 265–293, 301",
+      "paper_says": "The contrast that separates them is evolved symmetric patterns against \\emph{equally symmetric} ones that were not selected for lifetime.",
+      "checked": "The trial keys and actual PNGs compare unlike stimuli even when mirror symmetry is present. V2 class3_04 is a dense cropped block/wedge, whereas sym_long_02 is narrow and strongly perforated. There is also no matched termination-versus-continuation condition, and the sky-to-bottom crop hides many endings. The matched 313/400 contrast holds source rule/lifetime and row counts fixed but changes several visible traits; it does not vary evolutionary history. The 64–26 and 30–10 comparisons are weak, but even a significant result would not identify persistence. Symmetry, picture scale, density/negative space, and ease of parsing are sufficient rivals. Neither the monochrome-only trial nor the v2 check independently tests robustness across palettes. H1 is not supported on these controls; H2 cannot estimate an interaction, H3 has no held-out test, H4 has no biological/textile comparison. The draft next study cannot adjudicate the main conjecture.",
+      "verdict": "overclaim",
+      "fix": "Call the fixed-pair experiments illustrations rather than discriminating tests. Define whether the estimand is lifetime selection’s total effect or a direct effect conditional on its visual mediators; use equally rendered, independently sampled symmetric rules and independently manipulate visible endings and symmetry. Match and vary geometry as appropriate to the estimand."
+    },
+    {
+      "id": "F3",
+      "area": "I",
+      "severity": "major",
+      "where": "rulioorganism_aesthetics.tex:84, 157–165, 307",
+      "paper_says": "The original sweep script also depends on an external metrics package and contains local paths; regenerating its measurements needs both.",
+      "checked": "Inspected the pilot script:44–56, 103–115, 301–319, 890–991, 1047–1105; both stimulus generators import it. It unconditionally loads a snapshot-absent librulio_fast.dylib, imports an external metrics checkout with no frozen revision here, and invokes a Lean source at a different checkout path. The pilot JSON has no raw Lean regression traces, per-lineage histories, asymmetric LUTs, screened random genomes, or upper-bin individual trajectories. Table 2 is numerically traceable to per-item metrics; several claims about how the metrics were generated cannot be replayed from this release. The archive is explicitly not public. The PDF and disclosure agree, but a permanent PDF is not a reproducibility capsule.",
+      "verdict": "unsupported",
+      "fix": "Archive a licensed, versioned reproduction bundle with a self-contained build command, exact metrics source revision, screened genomes/trajectory records and seeds/configuration plus test logs; distinguish which results reproduce from public per-item data versus only from the authors’ historical environment."
+    },
+    {
+      "id": "F4",
+      "area": "C",
+      "severity": "major",
+      "where": "rulioorganism_aesthetics.tex:219, 251, 268–270, 277–283",
+      "paper_says": "Because raters all saw the same pairs, the rater is the unit of analysis:",
+      "checked": "Both raw CSVs join one-to-one to a single ordered schedule per cohort. Rater-level tests and Holm arithmetic are correct for the declared contrast families, but condition on the stimuli, position and order. The v1 champion vs Class III pair had champion left in only 2/9 trials; v2 scramble vs asymmetric puts the scramble right 4/4 times and asym vs short puts asymmetric right 2/2. All global side QC checks can pass while a particular contrast is confounded with side; the v2 matched contrast itself is balanced 20/20. V2 cross pairings about the same underlying source pool use only 2 or 4 pairs per contrast, and nine champions recur across pilots. Participant bootstrap/signed rank cannot turn these into new stimulus replications. The selected post-data pooled sign check is arithmetically right but does not fix those issues. The by-organism p-value in the auxiliary files and trial-level binomial p-values are not independent population inference.",
+      "verdict": "unclear",
+      "fix": "Explicitly mark the inferential population as participants shown the exact ordered, sided tasks; list side balance by contrast and effect estimates; avoid pooled or general claims, and randomize order and side within each pair/contrast across participants with independently sampled items for a future study."
+    },
+    {
+      "id": "F5",
+      "area": "C",
+      "severity": "major",
+      "where": "rulioorganism_aesthetics.tex:268, 294, 307",
+      "paper_says": "The second pilot's own summary, \\nolinkurl{studies/rulioorganism_2afc_v2/data/h_tests.json}, uses the same first-showing data and gives the same counts and tests;",
+      "checked": "The principal matched t, signed-rank and sign tests do reproduce; the archived roles are not fully aligned. scripts/rulioorganism_2afc_v2_analysis.py:44–91 and h_tests.json:15–17,65–68 additionally emit a by-organism t=21.17 and a by-organism test after selecting the eight raters on the same choices (t=32.09). PREREGISTRATION.md:51–54 and 70–74 explicitly disallow the latter and do not call the former an independent test; the README still presents the former as sensitivity. The draft says no formal filing, knows the v2 outcomes already, retains conflicting “before any v2 data” text, and says 50 is enough despite requiring a rerun. Power code:35–51 counts 460 matched+retest choices at n=10, uses a dual-test rule and counts either direction; no power support for the proposed rule or for H2/H3. BT intervals use all included cross contrasts and indirect paths; their positivity is not verification of the direct Class III contrast.",
+      "verdict": "wrong",
+      "fix": "Remove circular selected-rater and item-test output from the release (choose a genuinely crossed descriptive analysis instead), align draft, README and generated files, rerun power for the forthcoming decision rule on first showings, and predeclare the design, multiplicity across positives and fixed-stimulus estimands before fresh collection."
+    },
+    {
+      "id": "F6",
+      "area": "D",
+      "severity": "major",
+      "where": "rulioorganism_aesthetics.tex:33, 164, 253, 262",
+      "paper_says": "which differs from it only in shading;",
+      "checked": "Decoded all 20 v1 source-matched PNG pairs. All 20 binary occupancy masks are identical to the respective source after rendering, and all 20 scrambles are grayscale-asymmetric while all 20 champions are grayscale-symmetric. Only 3/20 rendered pairs retain the exact global grayscale histogram: the raw nonzero array permutation preserves it, but scripts/rulioorganism_aesthetics_prolific_stimuli.py:34–46 subsequently crops and rescales. Unique matched first showing t082 is scramble left/champion right (champion loses 4–6); histogram differences scramble minus original at levels 30/85/140/189 are −87/+53/+36/−2 pixels. Seven other cross-type pairs are different sources. The literal fixed-outline statement holds, but calling this a pure rearrangement of displayed texture or matching brightness distribution would be false. v2 README:12–16 still attributes “texture doesn’t matter” to the paper, contradicting the revised main text.",
+      "verdict": "unclear",
+      "fix": "State that shape is matched, not necessarily shade histogram or reflection symmetry of the final pixel image; qualify t082 as one fixed-side comparison. Fix the v2 README and generate future pixel-level controls after final crop/resize, optionally enforcing mirrored shade placements."
+    },
+    {
+      "id": "F7",
+      "area": "E",
+      "severity": "major",
+      "where": "rulioorganism_aesthetics.tex:159–165, 190, 207, 209",
+      "paper_says": "the first pattern with $10 \\le L < 50$ in a symmetric lineage.",
+      "checked": "The original sweep (890–965) requires width >=16 for each champion and width >=8 for short-lived patterns; it marks the bin seen before checking width, so it drops a lineage whose first qualifying breakthrough is too narrow rather than taking the next one. Pilot records contain 47 shared seeds among 52 short-lived records; successive trajectory bins are also repeated lineage measurements. The compiled Table 2 record means/SDs all match but regime filters and valid sample sizes differ. Screened Class III is selected on spread, width, K/n and entropy, so its elevated spread/compression statistics are not independent confirmation of dynamics or complexity. Table 2 ranks do not make populations comparable.",
+      "verdict": "unclear",
+      "fix": "Give exact written inclusion rules, selection flow, valid n per outcome, and acknowledge selected regimes. For lifetime trajectories quantify within-lineage changes or use lineage-clustered inference instead of independent-group comparisons."
+    },
+    {
+      "id": "F8",
+      "area": "E",
+      "severity": "major",
+      "where": "rulioorganism_aesthetics.tex:162, 199, 213",
+      "paper_says": "The number of entries alone thus does not explain the gap.",
+      "checked": "Recomputed medians and tie-corrected rank tests from complete vectors in reanalysis JSON; same asymmetric seed prefix confirms n=100 pairs, 34 rise/66 tie/0 fall. The 820 vs 736.5 U-test p≈.446 is not equivalence, or a mechanism estimate. The randomized grouping uses one separately sampled grouping per lineage, with the same class-size multiset but different placements/accessible transitions; it contrasts two whole schemes at one effort level, not all explanations other than symmetry. Equalizing expected attempts per locus is not equalizing accepted or coding mutations. Survival-cap rejection also treats death at 1501 and indefinite growth alike at a cap of 1500.",
+      "verdict": "overclaim",
+      "fix": "Report effect sizes/uncertainty and the finite cap estimand; describe the exact grouping control as informative about those schemes, not identification of a general causal decomposition. Avoid interpreting loss of significance as a negligible effect."
+    },
+    {
+      "id": "F9",
+      "area": "D",
+      "severity": "minor",
+      "where": "rulioorganism_aesthetics.tex:266",
+      "paper_says": "and shrinks enclosed holes without removing them:",
+      "checked": "From the v2 displayed PNGs, every matched pair preserves its whole per-row grayscale histogram; every scramble loses exact reflection and still has enclosed pixels. Four-neighbor boundary flood-fill gives a median remaining hole area of 80%, but area falls in 38/40 and actually increases in pairs 04 (12,941→13,520 pixels) and 17 (8,865→10,556). Edge moves 150–374 rows and as far as 60 px. The control disrupts several traits jointly; matched preference cannot assign causality to branching, shape, or gray texture separately.",
+      "verdict": "wrong",
+      "fix": "Say “usually reduced total enclosed area (38/40; median retention 80%)” and keep the explicit bundled-control caveat."
+    },
+    {
+      "id": "F10",
+      "area": "A",
+      "severity": "minor",
+      "where": "rulioorganism_aesthetics.tex:266",
+      "paper_says": "$35$ of $40$ champions and $19$ of $20$ Class~III patterns are cut off.",
+      "checked": "Cross-checked manifest dimensions, original champion heights/widths, rendered mirrors, and v2 stimulus code:48–54,120–132. 35/40 champions are indeed cropped. 19/20 Class III are cropped horizontally and exactly those 19 need one-edge-column removal for greyscale mirror symmetry; all 20 are vertically truncated since every screened Class III survives beyond the 480-row display window. Viewed class3_04: “dense square” describes its bounding extent, not the actual wedge/cut trapezoid.",
+      "verdict": "wrong",
+      "fix": "Write “35/40 champions are cropped; all Class III are truncated vertically and 19/20 also cropped horizontally.” Distinguish the window/bounding box from the occupied shape."
+    },
+    {
+      "id": "F11",
+      "area": "C",
+      "severity": "minor",
+      "where": "rulioorganism_aesthetics.tex:219, 294",
+      "paper_says": "The second pilot's draft protocol adds speed and side-bias rules; all ten passed those too.",
+      "checked": "From trial keys and responses, catch and retest passes are 10/10 per pilot (ranges 4–8/8 and 3–6/6); v2 side counts meet its proposed threshold, and participant timing summaries all meet its median-gap rule. The draft was not registered, refers to actual check-run data, and there is no dated pre-collection version fixing the timing/side thresholds. Ingest:75–93,111–122 rounds intervals before applying thresholds, and does not implement a clean incomplete/blank exclusion before indexing or treating non-left as right. Future exclusion adherence cannot be inferred from these complete files.",
+      "verdict": "unclear",
+      "fix": "Label each rule planned, documented before collection, or post hoc/sensitivity as appropriate; test raw timing and explicit incomplete/invalid-answer handling before the confirmatory study."
+    },
+    {
+      "id": "F12",
+      "area": "E",
+      "severity": "minor",
+      "where": "rulioorganism_aesthetics.tex:190, 203–211",
+      "paper_says": "a range we chose around values reported for natural scenes and art.",
+      "checked": "Raw sweep samples give 67/79 in [0.95,1.35], 51/79 in [1.0,1.3]; binary row-shuffled cases from the stored vector give 75/79 and 72/79, and asymmetric patterns 55/57 in the wider band. For unscreened survivors Fig. 3A uses only 68 of 79 with measurable alpha; 5/68, not 5/79, are in band. scripts/rulioorganism_reanalysis.py:125–138 and original sweep:356–396 use mean-centered, Hann-windowed binary amplitude, variable square padding and radial fit range; roughly similar but not strictly identical (near-zero bins clipped vs masked and size eligibility edge). No luminance photo reference is processed this way. The “roughly half-filled narrow shape” sentence is speculation, not a sampled model. Fractal dimension miss is real; Derrida code:437–471 samples one central active-cell color change, one selected row, one 30-step horizon; it is not a phase diagram. The row-gap code at 424–434 omits one-live-cell rows from the denominator, unlike the literal ratio wording and the reanalysis function.",
+      "verdict": "unclear",
+      "fix": "Specify exact algorithms and valid denominators, distinguish comparator image and fit parameters in units, cite the source of any numeric band, remove the general shape assertion or test it, and treat both proxies as descriptive."
+    },
+    {
+      "id": "F13",
+      "area": "G",
+      "severity": "minor",
+      "where": "rulioorganism_aesthetics.tex:47–55, 171, 307",
+      "paper_says": "Tall patterns show only their first rows. Class labels in the panels are informal, and ``void'' is the row-gap fraction",
+      "checked": "Looked at both figure PNGs and rendered PDF pp. 2 and 7. Figure 2 still has “Controlled Visual Comparison Across Regimes”, “Symmetric, Class IV” and “Unbounded Class III” embedded. A 500-step survivor is not proven unbounded or chaotic, selected long finite life is not a classification of Class IV, and stimuli are not visually matched. Figure 1 still labels the sample “computed and proved”; caption disclaims proof, but detached panels conflict. The bridge’s default output is docs/media, not the included figures path, and optional cross-check references a file absent here. Mentioned HD showcase is an illustrative selected example, not evidence of average appearance.",
+      "verdict": "overclaim",
+      "fix": "Regenerate standalone artwork with accurate labels (“screened survivor”, “example champion”) and a footer that separates the simulation from the proved properties."
+    },
+    {
+      "id": "F14",
+      "area": "B",
+      "severity": "minor",
+      "where": "rulioorganism_aesthetics.tex:79–82, 84",
+      "paper_says": "the acceptance function never returns a lower fitness than its input.",
+      "checked": "Lean:353–372 defines accept as Bool and ratchet as the monotone Nat update; telescope statement has just two steps. The actual evolve loop uses accept, not ratchet; no invariant linking them is supplied, as the paper partly notes. In Lean:312–349 the consulted-neighborhood definition uses all recorded rows, including the final capped stage although develop does not step beyond it. The regression script invokes an external path; without logs/toolchain the exact checked Lean revision is unverified. Read, searched and did not compile Lean.",
+      "verdict": "unclear",
+      "fix": "Name the Nat ratchet update and its two-step identity, say the finite-horizon used set includes final-stage windows, and archive the audited Lean version and build/proof logs."
+    },
+    {
+      "id": "F15",
+      "area": "C",
+      "severity": "minor",
+      "where": "rulioorganism_aesthetics.tex:236–248, 268, 298, 307",
+      "paper_says": "All results below use only the first showing of each pair",
+      "checked": "Paper Table 3 does use first showings: 63–7 is 81–9 if the two flipped retests in that pairing are included. But scripts/rulioorganism_2afc_ingest.py:132–158 still includes retests in both default pairwise_regime.csv and regime_summary.csv exports, including v2. These files are easily mistaken for the paper outputs. In particular matched and cross rows of the same type also get pooled there. Though the v1 README labels its legacy result, the difference is not consistently discoverable.",
+      "verdict": "unclear",
+      "fix": "Regenerate or explicitly rename both sets of legacy exports, make the first-showing output the default, and show reconciled counts in each README."
+    },
+    {
+      "id": "F16",
+      "area": "H",
+      "severity": "minor",
+      "where": "rulioorganism_aesthetics.tex:44–47, 90, 110–127, 203, 211",
+      "paper_says": "His essay describes how biological these forms look; it reports no human ratings.",
+      "checked": "Examined all 18 local bibliography entries, their in-text links, figures and the disclosure. No copy of the cited essays, books, or articles is present; the live sources were outside the review scope. Specific attribution of no human ratings and the justification for the exact FFT band are therefore externally could-not-check. Table 1 treats an update activity fraction as “Landauer” and normalized terminal damage as “Derrida” without primary method citations; the evidence for the 1.3–1.5 preference should be distinguished from applying it to binary occupied-mass box counts. The intro credits interactive selection but claims people pick the prettiest at every step, a stronger motive claim than necessary.",
+      "verdict": "could-not-check",
+      "fix": "Verify by DOI or archived URL and cite passages for method/scale/originality claims; review the primary damage-spreading literature, work on empirical evaluation of generative/CA art, and studies that isolate symmetry, size and complexity. State photograph amplitude versus power/convention and remove the unsupported assumption about selectors’ motive."
+    }
+  ],
+  "references": [
+    {
+      "key": "alexander2002",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Used for centres, boundaries, and voids at 90 and 119; which features and page cited are not locally substantiated."
+    },
+    {
+      "key": "berlyne1971",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Inverted-U framing at 90/111; not a universal or measured CA relationship; add a page."
+    },
+    {
+      "key": "birkhoff1933",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Order/complexity ratio at 90/111; no equivalence to the implemented surrogate asserted or demonstrated."
+    },
+    {
+      "key": "dawkins1986",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Biomorph example at 44; wording about “prettiest” is an inference; verify passage."
+    },
+    {
+      "key": "jacobsen2002",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Strongest symmetry correlate and reversed preferences at 97/277; verify those two distinct claims and scope against the paper."
+    },
+    {
+      "key": "langton1990",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Used at 90 and mapped in Table 1; supplies a theoretical antecedent, not evidence this finite-horizon measure is critical."
+    },
+    {
+      "key": "meinhardt1995",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Shell example at 288 is illustrative; no real shell image or measured morphospace is in the snapshot."
+    },
+    {
+      "key": "reber2004",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Fluency rival at 97; relevant as theory, not tested here."
+    },
+    {
+      "key": "redies2007",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Natural-scene model at 90/123; exact endpoints and the amplitude/luminance convention supporting the numerical corridor at 203 are not documented."
+    },
+    {
+      "key": "schmidhuber1997",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Low-complexity art at 90; group citation blurs low description length and compression progress."
+    },
+    {
+      "key": "schmidhuber2009",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Compression progress at 90/111; a single static shuffled-minus-original compression difference is not observer learning progress."
+    },
+    {
+      "key": "secretan2011",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Interactive Picbreeder at 44; verify the unsupported motive claim about users choosing for prettiness."
+    },
+    {
+      "key": "spehar2003",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. D_B preference 1.3–1.5 at 211; need the tested stimulus classes, method, and full caveat before transferring to binary filled-mass CA profiles."
+    },
+    {
+      "key": "taylor1999",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Pollock image fractal analysis at 90, 123; not a direct preference test or FFT-band calibration."
+    },
+    {
+      "key": "thompson1917",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Growth and form framing at 90; no claim of a matched biological model should rest on it."
+    },
+    {
+      "key": "wolfram2002",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. Computational class framing at 90 and Table 1; not evidence the screened rules actually satisfy a class definition."
+    },
+    {
+      "key": "wolfram2024",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. One explicit URL at 395 and attribution at 46; exact priority, specific rule definition and licensing not externally checked."
+    },
+    {
+      "key": "wolfram2026",
+      "verdict": "could-not-check",
+      "note": "Entry and in-text use inspected in TeX/PDF. No source copy in snapshot; live resolution not checked. One explicit URL at 402 and attribution at 46; verify date, definition/provenance and no-ratings assertion on primary source before posting."
+    }
+  ],
+  "gates": [
+    {
+      "id": "is-a-paper",
+      "verdict": "pass",
+      "reason": "The 14-page PDF has an explicit question, methods, results including negative controls, limitations, and references. The title/subtitle match the draft disclosure."
+    },
+    {
+      "id": "not-a-duplicate",
+      "verdict": "unknown",
+      "reason": "Local snapshot contains one manuscript; index absence on alphaXiv/arXiv and sibling-pipeline distinctness require outside checks not authorized in this review."
+    },
+    {
+      "id": "authors-named-and-agreed",
+      "verdict": "unknown",
+      "reason": "A single named person appears consistently in the TeX, PDF and disclosure, but upload assent and completeness of the attribution are not documented in this snapshot."
+    },
+    {
+      "id": "right-to-publish",
+      "verdict": "unknown",
+      "reason": "No ethics review or exemption sought, no study-specific consent form, and not enough local evidence of authorization to publish study data. License, potential publication conflicts, data governance and submitter authorization likewise not demonstrated."
+    },
+    {
+      "id": "results-traceable",
+      "verdict": "fail",
+      "reason": "Most core figures are numerically traceable to raw response rows or stored per-item measures, but at least one printed crop claim is incorrect, the original sweep has undocumented/unavailable executable dependencies and raw intermediate outputs, and exact primary-source spectral calibration is absent. The candidate n=50 and n>=120 are labeled planning quantities, not power findings. No fabrication conclusion from these deficiencies."
+    },
+    {
+      "id": "track-declared",
+      "verdict": "pass",
+      "reason": "AI Track explicitly stated in the brief, consistent with paper’s AI Use and disclosure fields (idea/literature/experiments mixed; analysis/writing AI), with named models and harnesses and harmonized abstract. Attribution is internally consistent, not independently authenticated. Confirm actual track selection and include the latest review contributions as appropriate at upload."
+    }
+  ],
+  "report": {
+    "summary": "The paper presents a five-state cellular-automaton lifetime search and two exploratory Prolific pilots, which show some preferences for these particular rendered pairs. The choice counts, participant tests and printed measurement-table cells largely reproduce, but the controls do not distinguish a role for finite persistence from fixed stimulus, symmetry, scale, texture or visible structure. The work is not ready for a permanent upload until data-use authorization is resolved and the reporting and reproducibility defects are corrected.",
+    "strengths": [
+      "Raw first-showing choices and trial keys make the central human counts independently auditable.",
+      "The main text acknowledges negative predictions, study size, different scramble controls, and the distinction between source theorems and sweep results."
+    ],
+    "weaknesses": [
+      "No design isolates persistence or its visible cues, including the ability to see a finite ending, and the shared fixed-sided stimulus sets do not support generalization over patterns.",
+      "No documented authorization to publish the pilot data; dependencies and raw traces do not support full external reproduction.",
+      "Draft protocol, auxiliary exports, figures, and some crop/shuffle descriptions remain contradictory or misleading."
+    ],
+    "questions": [
+      "What exact consent or authorization covers publication of already-collected ratings and their trial-level records?",
+      "Can the authors release a pinned replay bundle including the exact Lean revision/test logs, screened rules and original compressed metric implementation?",
+      "Which prespecified contrast distinguishes lifetime-driven cues from symmetry/fluency and makes an ending visible without confounding crop, scale or density?"
+    ],
+    "score_1_to_10": 5,
+    "confidence_1_to_5": 4,
+    "top_three_changes": [
+      "Resolve ethics/data-use and release rights with documentation before a permanent upload.",
+      "Make the stimulus/analysis package independently replayable and reconcile the prose, figures, archived outputs, draft tests and QC rules.",
+      "Narrow claims to the fixed, exploratory contrasts; for a theory claim, collect prospectively authorized independently randomized and geometry-matched data targeting finite endings and symmetry separately."
+    ],
+    "posting_verdict": "post-after-fixes"
+  },
+  "not_checked": [
+    "Scores are elicited referee opinions, not measured outcomes.",
+    "Read Lean and related code but did not compile it, run theorem dependency checks, or regenerate the Lean cross-check traces/showcase.",
+    "Did not rerun the original pilot sweep or full dependency-based reanalysis; used standard-library independent statistics, rendered PNGs, raw response/measurement records and available raw per-arm vectors. Numbers based on stored vectors or aggregates are identified as such.",
+    "No raw Prolific export, per-task timestamps, participant screening data, delivered browser screenshots, dated participant information sheet, data-use authorization, or cohort linkage available; do not infer those from study READMEs or salted codes.",
+    "Did not verify external reference resolution/accuracy, alphaXiv duplicate status or current policy text beyond the local rubric, data release/legal rights, or author assent; snapshot-only review.",
+    "Did not rebuild the LaTeX PDF; inspected rendered PDF against the reviewed source and disclosure. Part 1 was written without reading PRIOR_FINDINGS.md."
+  ],
+  "part2": {
+    "closure": [
+      {
+        "finding": 1,
+        "status": "partly-closed",
+        "evidence": "TeX 304–305 and PDF p. 13 now explicitly say there was no study-specific consent form and no ethics review or exemption, and promise both steps prospectively. This closes the missing-disclosure defect, not the authorization issue for the existing data; the v2 draft at 144–149 still says the intro text is a placeholder and no local document establishes the right to publish the pilots."
+      },
+      {
+        "finding": 2,
+        "status": "closed",
+        "evidence": "TeX 213 says the 3,351-mutation arm continues the 100 asymmetric lineages and distinguishes random grouping. scripts/rulioorganism_reanalysis.py:96–121 uses the same asymmetric RNG seeds and an independently seeded grouping arm. Recounting paired lifetime vectors gives 34 rises, 66 ties, 0 decreases; the archived output now also contains a paired signed-rank comparison."
+      },
+      {
+        "finding": 3,
+        "status": "closed",
+        "evidence": "TeX 33, PDF p. 1 and the disclosure now distinguish seven different-source pairs from the one own-copy comparison; TeX 253 explicitly denies an inference about shading. Joining trial keys, manifest sources and choices reproduces 40–40 overall and 4–6 on the sole matched trial t082. The stale v2 README attribution and the changed displayed shade histogram are separate residual issues."
+      },
+      {
+        "finding": 4,
+        "status": "closed",
+        "evidence": "TeX 78, 82 and PDF p. 3 explicitly require quiescence. Read Lean 96–98 and 150–167: step_void and win_void take hq : f.Quiescent and ruleOf_quiescent verifies the condition for every encoded genome. Lean was not compiled."
+      },
+      {
+        "finding": 5,
+        "status": "partly-closed",
+        "evidence": "TeX 307 labels the micro-scramble zero as a placeholder and says it was not used. Reanalysis code 294–328 and the archived JSON now use a ten-pair Holm family per pilot, with no second six-pair Holm adjustment. Raw CSV and keys let a reviewer derive the pooled sign count and catch/retest checks; timing still relies on the participants summary and there is no one-command audit for every prose claim. The repository is described as private, the original sweep still imports the unpinned external package and a missing dylib, and screened genomes and intermediate trajectory records are not released."
+      },
+      {
+        "finding": 6,
+        "status": "closed",
+        "evidence": "TeX 307 and PDF p. 13 distinguish the archived h_tests.json bootstrap endpoints 57.3–94.2% from the main interval and identify the Bradley–Terry contrast as a different quantity. The first-showing 313/400 and rater-level t, signed-rank and sign statistics agree on recount. Auxiliary by-organism outputs still need reconciliation with the draft but are not the direct contrast."
+      },
+      {
+        "finding": 7,
+        "status": "closed",
+        "evidence": "TeX 262 and PDF p. 11 explicitly specify registered binary silhouette symmetry, not shades. Independent pixel-mask/choice analysis reproduces rho=.52, and PNG checks give exact outline symmetry for all 20 micro-scrambles but exact grayscale symmetry for none of them."
+      },
+      {
+        "finding": 8,
+        "status": "partly-closed",
+        "evidence": "TeX 219 identifies raters as units, 262 calls the plate statistics descriptive, 268 says 40/40 matched exemplars won a simple majority and gives a crossed bootstrap, and 283 clearly limits inference to the shared pairs. The abstract only partly communicates that conditional scope, no spread of per-image matched effects or balance by contrast is displayed, and the crossed resampling of selected images cannot itself justify a population-wide stimulus claim."
+      },
+      {
+        "finding": 9,
+        "status": "partly-closed",
+        "evidence": "The callout at 92 labels the conjecture untested, 150 says H1 is unsupported, and 286 says nothing tested finite life because viewers usually did not see the ending. The key contrast at 97/294 still treats comparison across symmetric pattern sources as separating the hypotheses without isolating visible termination or separating it from geometry. The standalone planning brief (1–13, 35–47, 91–101) still pitches the broader theory and calls monochrome confound-free; its scientific status should be made explicit alongside the main text."
+      },
+      {
+        "finding": 10,
+        "status": "partly-closed",
+        "evidence": "TeX 294 and PDF p. 12 correctly call 50 provisional and >=120 a placeholder. PREREGISTRATION.md:98–120 acknowledges that the calibration used 460 matched+retest choices and an obsolete dual decision rule, yet still says the simulation shows 50 is enough for H1. The source power code 31–51 still includes repeats and requires two tests; it does not implement the desired directional success rule."
+      },
+      {
+        "finding": 11,
+        "status": "open",
+        "evidence": "The actual figures/wolfram_ruliobiology_lean_showcase.png still says “computed and proved in morphoeval/lean/Ruliobiology.lean”; the bridge emits that exact text at 298. TeX 51 explains the footer, but the standalone image still implies a proof about the showcased result."
+      },
+      {
+        "finding": 12,
+        "status": "closed",
+        "evidence": "TeX 205 expressly says screened Class III patterns were not stored and the .262 gain is from the old sweep, not the new five-scramble compression() path. Independent means from the pilot JSON per-record values round to .262 (screened) and .329 (champions). The narrower attribution is fixed; full regeneration is covered by finding 5."
+      },
+      {
+        "finding": 13,
+        "status": "closed",
+        "evidence": "TeX 33, PDF p. 1, and the disclosure all explicitly say “median lifetimes”. The stored raw lifetime vectors give 820, 405, and 736.5 in the three cited arms."
+      },
+      {
+        "finding": 14,
+        "status": "closed",
+        "evidence": "Current TeX 241 and 244/PDF Table 3 agree with independent integer signed-rank enumeration and Holm over all ten pairings. V1 asymmetric vs short-lived is .24609375 (prints .25); v1 Class III vs short-lived is .03125 (prints .031). No current .30/.31 discrepancy in the named contrast."
+      },
+      {
+        "finding": 15,
+        "status": "open",
+        "evidence": "TeX 159–161 still lists lifetime alone. scripts/rulioorganism_aesthetics_pilot.py:890–965 requires minimum grid width 16 for both champion arms and 8 for the first short breakthrough; the short bin is marked before its width rejection, so a later valid-wide breakthrough does not replace it."
+      },
+      {
+        "finding": 16,
+        "status": "open",
+        "evidence": "TeX 266/PDF p. 11 still says 19/20 Class III patterns are cut off without qualifying the axis. The v2 manifest and crop code 48–54, 120–132 confirm 19/20 horizontally and 20/20 vertically. The v2 protocol at 15–19 correctly specifies columns but the manuscript does not."
+      },
+      {
+        "finding": 17,
+        "status": "open",
+        "evidence": "TeX 266 still says the scramble “shrinks enclosed holes” without exception. Independent four-connected-background flood fill of the displayed pairs finds increases for pair 04 (12,941 to 13,520 enclosed pixels) and 17 (8,865 to 10,556); 38/40 decrease and median retention is still 80%."
+      }
+    ],
+    "score_after": 5,
+    "why": "Elicited opinion, not a measured result. Eight prior findings are closed, five partly closed, and four remain open. The new ethics paragraph, seed-pair correction and corrected abstract improve the record, but publication authorization, a replayable sweep and calibrating the fixed-stimulus claims still matter, and multiple precise stimulus descriptions remain wrong. The appropriate verdict remains post-after-fixes, conditional on actually clearing the publication-rights issue."
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "n": {
+  "champion": 79,
+  "unselected": 94,
+  "asymmetric": 57
+ },
+ "champion_vs_unselected": {
+  "best_79": {
+   "width": -0.014,
+   "ink": -0.018,
+   "rowgap": 0.066,
+   "holes": 0.056,
+   "lifetime": 0.974,
+   "max_distance": 1.66
+  },
+  "best_60": {
+   "width": 0.003,
+   "ink": -0.005,
+   "rowgap": 0.022,
+   "holes": 0.036,
+   "lifetime": 0.976,
+   "max_distance": 0.85
+  },
+  "best_40": {
+   "width": 0.017,
+   "ink": 0.009,
+   "rowgap": 0.047,
+   "holes": 0.047,
+   "lifetime": 1.08,
+   "max_distance": 0.53
+  }
+ },
+ "champion_vs_asymmetric": {
+  "best_57": {
+   "width": 0.27,
+   "ink": 1.193,
+   "rowgap": 0.497,
+   "holes": 0.501,
+   "lifetime": 0.163,
+   "max_distance": 3.36
+  },
+  "best_60": {
+   "width": 0.27,
+   "ink": 1.193,
+   "rowgap": 0.497,
+   "holes": 0.501,
+   "lifetime": 0.163,
+   "max_distance": 3.36
+  },
+  "best_40": {
+   "width": 0.374,
+   "ink": 0.849,
+   "rowgap": 0.287,
+   "holes": 0.377,
+   "lifetime": 0.256,
+   "max_distance": 1.65
+  }
+ },
+ "champion_vs_symscramble": {
+  "width": 0.0,
+  "ink": 0.0,
+  "rowgap": 0.0,
+  "holes": 0.079
+ },
+ "plate_set_sha256": "ad02a8bc20f7f0eda9743d441d68324a79bc0c4344fe1bd545e1f70b335c6526"
+}

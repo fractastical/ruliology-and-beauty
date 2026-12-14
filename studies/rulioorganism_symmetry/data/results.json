@@ -1,0 +1,60 @@
+{
+ "n_raters": 10,
+ "n_included": 8,
+ "exclusions": {
+  "ex_catch": 1,
+  "ex_retest": 1,
+  "ex_speed": 0,
+  "ex_side": 0
+ },
+ "median_total_s": 130.95,
+ "primary": {
+  "n": 8,
+  "mean": 0.9188,
+  "sd": 0.1731,
+  "ci95": [
+   0.7741,
+   1.0634
+  ],
+  "t": 6.843,
+  "df": 7,
+  "p": 0.00024347045445383884,
+  "dz": 2.419,
+  "above": 7,
+  "at": 1,
+  "below": 0,
+  "wilcoxon_p": 0.015625,
+  "sign_p": 0.015625,
+  "verdict": "H1 supported"
+ },
+ "all_raters": {
+  "n": 10,
+  "mean": 0.91,
+  "sd": 0.1647,
+  "ci95": [
+   0.7922,
+   1.0278
+  ],
+  "t": 7.874,
+  "df": 9,
+  "p": 2.5115604865096126e-05,
+  "dz": 2.49,
+  "above": 9,
+  "at": 1,
+  "below": 0,
+  "wilcoxon_p": 0.00390625,
+  "sign_p": 0.00390625,
+  "verdict": "H1 supported"
+ },
+ "by_list": {
+  "0": {
+   "n": 8,
+   "mean": 0.9188
+  }
+ },
+ "per_pair": {
+  "n": 20,
+  "above_half": 20,
+  "below_half": 0
+ }
+}

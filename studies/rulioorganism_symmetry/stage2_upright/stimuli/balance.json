@@ -1,0 +1,18 @@
+{
+ "asymmetric_alive_300_1500": 1688,
+ "upright_eligible": 156,
+ "pairs": 40,
+ "smd_asym_minus_sym": {
+  "L": 0.13,
+  "W": -0.38,
+  "ink": -0.31,
+  "mirror": -10.91
+ },
+ "max_lifetime_ratio_off_by": 0.328,
+ "asym_drift_widths_median": 0.279,
+ "mirror_mean": {
+  "symmetric": 1.0,
+  "asymmetric": 0.564
+ },
+ "plate_set_sha256": "1481135612db624ff83208204ec054dfc1d9fbf0898db65964044d8e5da5dd79"
+}

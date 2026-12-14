@@ -1,0 +1,148 @@
+% ============================================================================
+% delphi.sty — Standard Academic Publishing Stylesheet with Delphi Color Tokens
+% Color palette sourced from assets/brand/tokens.json (delphi.css light theme).
+% Keeps standard academic journal/arXiv typography and layout (serif body,
+% centered title/author/abstract, booktabs tables, plain page numbers) while
+% unifying links, rules, subtle table/callout tints, and charts on Delphi colors.
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{delphi}[2026/12/10 v1.1 Academic Stylesheet with Delphi Colors]
+
+\RequirePackage{iftex}
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{caption}
+\RequirePackage{etoolbox}
+\RequirePackage[letterpaper,margin=1in]{geometry}
+
+% ---- 1. Delphi brand color palette (exact hex from assets/brand/tokens.json) -
+\definecolor{delphiPaper}{HTML}{F7F9FF}
+\definecolor{delphiPaperTwo}{HTML}{FFFFFF}
+\definecolor{delphiGrid}{HTML}{DFE6F3}
+\definecolor{delphiRule}{HTML}{CBD7EC}
+\definecolor{delphiInk}{HTML}{172945}
+\definecolor{delphiInkTwo}{HTML}{536582}
+\definecolor{delphiInkThree}{HTML}{60708D}
+\definecolor{delphiAccent}{HTML}{315EE7}
+\definecolor{delphiAccentSoft}{HTML}{EAF0FF}
+\definecolor{delphiOk}{HTML}{28694F}
+\definecolor{delphiWarn}{HTML}{956513}
+\definecolor{delphiSpecimen}{HTML}{BF3B7F}
+\definecolor{delphiPinkSoft}{HTML}{FDEBF4}
+
+\colorlet{linkblue}{delphiAccent}
+
+% ---- 2. Standard academic serif typography (pdflatex & xelatex compatible) --
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{lmodern}
+  \RequirePackage{microtype}
+\else
+  \RequirePackage{lmodern}
+  \RequirePackage{microtype}
+\fi
+
+\linespread{1.06}
+\emergencystretch 2em
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+
+% ---- 3. Optional metadata hooks (kept compatible with existing .tex files) --
+\makeatletter
+\newcommand{\@delphidescriptor}{}
+\newcommand{\delphidescriptor}[1]{\renewcommand{\@delphidescriptor}{#1}}
+
+\newcommand{\@delphisubtitle}{}
+\newcommand{\delphisubtitle}[1]{\renewcommand{\@delphisubtitle}{#1}}
+
+\newcommand{\@delphieyebrow}{}
+\newcommand{\delphieyebrow}[1]{\renewcommand{\@delphieyebrow}{#1}}
+
+\newcommand{\@delphiprovenance}{}
+\newcommand{\delphiprovenance}[1]{\renewcommand{\@delphiprovenance}{#1}}
+
+% Standard centered academic title block (with optional subtitle)
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begin{center}
+    {\LARGE\bfseries\color{delphiInk}\@title\par}%
+    \ifdefempty{\@delphisubtitle}{}{%
+      \vspace{5pt}%
+      {\large\color{delphiInkTwo}\@delphisubtitle\par}%
+    }%
+    \vspace{12pt}%
+    {\normalsize \@author\par}%
+    \vspace{5pt}%
+    {\small\color{delphiInkThree}\@date\par}%
+  \end{center}
+  \vspace{8pt}
+}
+
+% Standard academic section headings (serif bold, deep Delphi ink)
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -0.8ex \@minus -.2ex}{1.4ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{delphiInk}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex \@plus -0.6ex \@minus -.2ex}{0.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{delphiInk}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.8ex \@plus -0.4ex \@minus -.2ex}{0.6ex \@plus .2ex}%
+  {\normalfont\normalsize\itshape\color{delphiInkTwo}}}
+
+% Clean academic callout (subtle soft Delphi paper tint)
+\newsavebox{\delphi@box}
+\newenvironment{delphicallout}[1][]{%
+  \begin{lrbox}{\delphi@box}%
+  \begin{minipage}{\dimexpr\textwidth-20pt\relax}%
+    \ifstrempty{#1}{}{{\small\bfseries\color{delphiAccent}#1}\par\vspace{3pt}}%
+    \small\itshape
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \par\vspace{6pt}\noindent
+  \begingroup\setlength{\fboxsep}{9pt}\colorbox{delphiPaper}{\usebox{\delphi@box}}\endgroup
+  \par\vspace{6pt}%
+}
+
+\newenvironment{delphiquote}{\begin{quote}\itshape}{\end{quote}}
+
+\newcommand{\printdelphiprovenance}{%
+  \ifdefempty{\@delphiprovenance}{}{%
+    \par\vspace{10pt}%
+    {\scriptsize\color{delphiInkThree}\noindent\@delphiprovenance\par}%
+  }%
+}
+\makeatother
+
+% Plain academic page numbering
+\pagestyle{plain}
+
+% ---- 4. Captions, subtle table headers, links, verdict helpers -------------
+\captionsetup{
+  labelfont={bf,color=delphiInk},
+  textfont=small,
+  labelsep=period
+}
+
+\newcommand{\delphiheaderrow}{\rowcolor{delphiPaper}}
+\newcommand{\verdictok}[1]{\textcolor{delphiOk}{\textbf{#1}}}
+\newcommand{\verdictwarn}[1]{\textcolor{delphiWarn}{\textbf{#1}}}
+\newcommand{\verdictrefute}[1]{\textcolor{delphiSpecimen}{\textbf{#1}}}
+\newcommand{\verdictneutral}[1]{\textcolor{delphiInkThree}{\textbf{#1}}}
+\newcommand{\delphicode}[1]{\texttt{#1}}
+
+\AtBeginDocument{%
+  \ifcsname hypersetup\endcsname
+    \hypersetup{
+      colorlinks=true,
+      linkcolor=delphiAccent,
+      citecolor=delphiAccent,
+      urlcolor=delphiAccent
+    }%
+  \fi
+}
+
+\endinput

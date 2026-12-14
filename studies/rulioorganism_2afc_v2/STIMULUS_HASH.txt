@@ -1,0 +1,4 @@
+plate_set_sha256 88c98bc8a32d1810c8bc096ab42376306ce527df656a32b716dbb7557d7d72b7
+pilot_json_sha256 966824e7a4404669939758e4bb450d028bb744ceca7e2972eb56287ee8158556
+rng_seed 20261210
+plates 140 trials_per_participant 80 {"matched": 40, "cross": 32, "retest": 6, "catch": 2}

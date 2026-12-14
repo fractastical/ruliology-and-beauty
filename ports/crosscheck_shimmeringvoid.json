@@ -1,0 +1,66 @@
+{
+ "external_repo": "shimmeringvoid/ruliobiology@1197250",
+ "cap": 1500,
+ "part1_same_rules": {
+  "champion": {
+   "rules": 79,
+   "lifetime_equal": 79,
+   "grid_identical": 79
+  },
+  "unselected": {
+   "rules": 442,
+   "lifetime_equal": 442,
+   "grid_identical": 442
+  },
+  "mismatches": [],
+  "seconds": 2.8
+ },
+ "part2_their_evolution": {
+  "lineages": 40,
+  "their_final_lifetimes": [
+   1,
+   1,
+   3,
+   3,
+   83,
+   102,
+   108,
+   127,
+   246,
+   264,
+   335,
+   341,
+   401,
+   423,
+   454,
+   499,
+   517,
+   560,
+   587,
+   690,
+   854,
+   854,
+   874,
+   887,
+   895,
+   908,
+   918,
+   920,
+   948,
+   959,
+   998,
+   1034,
+   1046,
+   1111,
+   1311,
+   1376,
+   1388,
+   1442,
+   1465,
+   1466
+  ],
+  "their_median": 772.0,
+  "their_ge_300": 30,
+  "seconds": 146.8
+ }
+}

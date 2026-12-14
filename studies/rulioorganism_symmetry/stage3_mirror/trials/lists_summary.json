@@ -1,0 +1,26 @@
+[
+ {
+  "list": 0,
+  "trials": 24,
+  "sym_left": 10,
+  "by_direction": {
+   "make_symmetric": 10,
+   "break_symmetry": 10
+  },
+  "trial_key_sha256": "caca6dfce3305136520266f1d92ae57218a218cc317f256de6ae044ecf293d2a",
+  "dataset_sha256": "7654c415ef32b8578c705310b8cb1cfc26c45c21a8f421f6b40d5a3d05172a25",
+  "dataset_mb": 0.93
+ },
+ {
+  "list": 1,
+  "trials": 24,
+  "sym_left": 10,
+  "by_direction": {
+   "make_symmetric": 10,
+   "break_symmetry": 10
+  },
+  "trial_key_sha256": "cf0491c6fb5a33dd1590f0010274c48342a02e6dd485306ef5aab39a0b79d54a",
+  "dataset_sha256": "db7fa22f8b9c8186b699a8d83fe6f94bf597e425855ed8b03ce129a7980dec69",
+  "dataset_mb": 1.16
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "list": 0,
+  "trials": 24,
+  "sym_left": 10,
+  "dataset_sha256": "3c17b96f60526488e66e697a163df0c5e90ec3a68a7e9eac804ab9fc9548f65b",
+  "dataset_mb": 1.11
+ },
+ {
+  "list": 1,
+  "trials": 24,
+  "sym_left": 10,
+  "dataset_sha256": "1e35990127dcb80f3728d3d3769f2cba57eb5ff647061992f101c1765a225736",
+  "dataset_mb": 1.11
+ }
+]

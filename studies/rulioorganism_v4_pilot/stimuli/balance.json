@@ -1,0 +1,11 @@
+{
+ "L": 0.09,
+ "W": 0.0,
+ "ink": -0.02,
+ "max_lifetime_ratio_off_by": 0.172,
+ "curated_vs_random_champions": {
+  "L": 0.16,
+  "W": 0.81,
+  "ink": -0.9
+ }
+}

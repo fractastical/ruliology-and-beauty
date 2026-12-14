@@ -1,0 +1,11 @@
+participant,n_trials,catch_correct,catch_total,retest_consistent,retest_total,left_fraction,first_to_last_s,median_intertrial_s,n_intertrial_under_1s,pass_catch,pass_retest,retest_ge_75pct,pass_speed,pass_side_bias,include
+db4058400458,80,2,2,5,6,0.45,659.2,2.25,0,True,True,True,True,True,True
+82e275b62c6a,80,2,2,3,6,0.438,227.4,2.45,0,True,True,False,True,True,True
+9aeddfa76024,80,2,2,4,6,0.562,468.0,4.25,0,True,True,False,True,True,True
+ce5e277c61ee,80,2,2,6,6,0.463,310.3,3.36,0,True,True,True,True,True,True
+c9b9f49ef939,80,2,2,6,6,0.525,412.0,4.53,0,True,True,True,True,True,True
+55326165e1b0,80,2,2,5,6,0.412,292.5,3.23,0,True,True,True,True,True,True
+41d15db47bcc,80,2,2,3,6,0.5,365.5,4.53,0,True,True,False,True,True,True
+b1599089416e,80,2,2,6,6,0.475,516.0,4.36,0,True,True,True,True,True,True
+ad4ecc77bf1c,80,2,2,6,6,0.45,492.7,5.93,0,True,True,True,True,True,True
+844067de5d13,80,2,2,6,6,0.475,499.8,5.92,0,True,True,True,True,True,True

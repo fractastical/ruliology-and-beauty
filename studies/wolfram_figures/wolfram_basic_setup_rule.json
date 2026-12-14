@@ -783,5 +783,22 @@
  "seed_colour": 4,
  "lifetime": 580,
  "width": 161,
- "seed_colour_note": "teal chosen over red (584 steps) by eye; the ad hoc pixel comparison used was not kept, so no agreement figure is reported"
+ "seed_colour_note": "teal chosen over red (584 steps) by eye; the ad hoc pixel comparison used was not kept, so no agreement figure is reported",
+ "diagnostics": {
+  "script": "scripts/wolfram_rule_diagnostics.py",
+  "entries": 125,
+  "distinct_neighbourhoods": 125,
+  "colours": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "complete": true,
+  "conflicting_entries": 0,
+  "reflection_violations": 0,
+  "quiescent": true,
+  "note": "Checks internal consistency only; agreement with the essay's figure is not measured here."
+ }
 }

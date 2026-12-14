@@ -25,6 +25,6 @@ recounted the stage 3 numbers exactly from the responses.
 | Deployed-image check file missing from snapshot | grok | file exists, committed (studies/deployed_dataset_check.json); snapshot path list omitted it | Included in the public repo |
 | Corrections chronology stops at round 6 | gpt | yes | Rounds 7 and 8 added |
 
-Not done: a real review of the symmetry-preference literature; a seam/naturalness test with observers;
+Not done (literature since added, see LITERATURE.md): a seam/naturalness test with observers;
 sham edits; item-level (plate/pair) clustering in the trait models; consent and right-to-publish gates
 (decisions for the author, not fixable in the text).

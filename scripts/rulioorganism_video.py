@@ -42,8 +42,8 @@ def grid(genome, cap=1500):
 # ---------- images: organism -> RGB on the dark background, plus a soft glow ----------
 def glowed(rgb):
     """Return an RGB array with a soft additive glow (screen-blended blur of the coloured cells)."""
-    im = Image.fromarray(rgb)
-    blur = np.asarray(im.filter(ImageFilter.GaussianBlur(max(3, rgb.shape[1] // 60))), np.float32)
+    lit = (rgb.astype(np.int16) - BG.astype(np.int16)).clip(0, 255).astype(np.uint8)   # glow only from coloured cells
+    blur = np.asarray(Image.fromarray(lit).filter(ImageFilter.GaussianBlur(max(3, rgb.shape[1] // 60))), np.float32)
     out = rgb.astype(np.float32); out = 255 - (255 - out) * (255 - 0.55 * blur) / 255
     return out.clip(0, 255).astype(np.uint8)
 
@@ -150,11 +150,11 @@ def ghost(c, t, k=0):
 # ---------- scenes: draw(t, dur) -> frame ----------
 HERO = org(ENG["rust"], 7)
 def s_open(t, dur):
-    c = canvas(); rows = int(HERO.height * ease(t / (dur * 0.85)))
+    c = canvas(); rows = int(HERO.height * (0.18 + 0.82 * ease(t / (dur * 0.85))))   # never an empty first frame
     top = max(0, rows - 960); view = HERO.crop((0, top, HERO.width, max(top + 1, rows)))
     paste(c, view, 1330, 60)
-    text(c, (170, 400), "Ruliology", 128, w="ultra", alpha=ease((t - 0.6) / 1.2))
-    text(c, (170, 540), "and Beauty", 128, w="ultra", alpha=ease((t - 0.9) / 1.2))
+    text(c, (170, 400), "Ruliology", 128, w="ultra")
+    text(c, (170, 540), "and Beauty", 128, w="ultra")
     text(c, (176, 720), "What do people find beautiful", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     text(c, (176, 772), "in evolved cellular automata?", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     return c
@@ -308,7 +308,7 @@ def main():
                         "-filter_complex", "[0]volume=1.0[v];[1]volume=1.0[m];[v][m]amix=inputs=2:normalize=0", str(td / "audio.wav")], check=True)
         OUT.parent.mkdir(exist_ok=True)
         enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                                "-i", str(td / "audio.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+                                "-i", str(td / "audio.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-tag:v", "avc1",
                                 "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT)], stdin=subprocess.PIPE)
         thumbs = []; prev_last = None
         for i, ((draw, _, _), dur) in enumerate(zip(SCENES, durs)):
@@ -317,7 +317,6 @@ def main():
                 t = f / FPS; fr = np.asarray(draw(t, dur), np.float32) * VIG
                 if prev_last is not None and t < 0.6:                       # crossfade from the previous scene
                     a = ease(t / 0.6); fr = prev_last * (1 - a) + fr * a
-                if i == 0 and t < 0.8: fr *= ease(t / 0.8)                  # fade in from black
                 if i == len(SCENES) - 1 and t > dur - 1.2: fr *= ease((dur - t) / 1.2)  # fade out
                 fr = fr.clip(0, 255).astype(np.uint8); enc.stdin.write(fr.tobytes())
                 if f == int(nf * 0.8): thumbs.append(Image.fromarray(fr).resize((W // 4, H // 4)))

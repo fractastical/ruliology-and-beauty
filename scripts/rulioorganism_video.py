@@ -3,37 +3,73 @@
 # requires-python = ">=3.13"
 # dependencies = ["numpy==2.5.5", "scipy==1.18.1", "pillow==13.0.0", "matplotlib", "pandas", "statsmodels", "scikit-learn"]
 # ///
-"""~70-second narrated summary video of the rulioorganism aesthetics paper.
+"""~70-second narrated summary video of the rulioorganism aesthetics paper (dark, cinematic version).
 
-Every frame is drawn from real data: organisms grown by our engines, the five-engine comparison in
-ports/engines_side_by_side.npz (run ports/engines_side_by_side.py first), the lineage's breakthroughs
-from the Rust port, and the studies' results files. Narration: macOS `say`. Assembly: ffmpeg.
+Every organism on screen is real: grown by our engines, taken from the five-engine comparison in
+ports/engines_side_by_side.npz (run ports/engines_side_by_side.py first), the Rust port's lineage, or
+the plates raters actually saw (studies/*/stimuli/plates). Numbers come from the studies' results files.
+Narration: macOS `say`. Background music: a quiet ambient chord synthesised here (no third-party audio).
 Output: videos/rulioorganism_summary.mp4 (1920x1080, 30 fps, H.264/AAC).
+Usage: uv run scripts/rulioorganism_video.py [contact-sheet.png]
 """
-import json, subprocess, sys, tempfile
+import json, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import rulioorganism_reanalysis as R  # noqa: E402
 
 OUT = ROOT / "videos/rulioorganism_summary.mp4"
+SHEET = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.gettempdir()) / "rulio_video_frames.png"
 W, H, FPS = 1920, 1080, 30
-INK, MUTED, ACCENT, BG = (24, 24, 28), (105, 105, 112), (32, 93, 159), (250, 249, 246)
-PALETTE = np.array([[250, 249, 246], [15, 206, 172], [124, 77, 251], [249, 202, 6], [238, 80, 7]], np.uint8)  # essay colours, bg = slide
-VOICE, RATE = "Samantha", 166
-FONT = "/System/Library/Fonts/Helvetica.ttc"
-F = {}
-def font(size, bold=False):
-    return F.setdefault((size, bold), ImageFont.truetype(FONT, size, index=1 if bold else 0))
+BG = np.array([10, 11, 15], np.uint8)
+TXT, MUTED, ACCENT, TEAL = (236, 233, 226), (128, 130, 140), (249, 202, 6), (15, 206, 172)
+PALETTE = np.array([BG, [15, 206, 172], [139, 98, 255], [249, 202, 6], [255, 105, 40]], np.uint8)
+VOICE, RATE = "Samantha", 175
+AV = "/System/Library/Fonts/Avenir Next.ttc"
+WEIGHT = {"ultra": 10, "regular": 7, "medium": 5, "demi": 2}
+_F = {}
+def font(size, w="regular"):
+    return _F.setdefault((size, w), ImageFont.truetype(AV, size, index=WEIGHT[w]))
 
 R.compile_engine()
 def grid(genome, cap=1500):
-    g, _ = R.grid_of(np.asarray(R.T2O_lut([int(c) for c in genome] if isinstance(genome, str) else genome), np.uint8), cap); return g
-def organism_img(g, cell):
-    return Image.fromarray(PALETTE[g]).resize((g.shape[1] * cell, g.shape[0] * cell), Image.NEAREST)
+    g, _ = R.grid_of(np.asarray(R.T2O_lut([int(c) for c in genome] if isinstance(genome, str) else genome), np.uint8), cap)
+    return g
+
+# ---------- images: organism -> RGB on the dark background, plus a soft glow ----------
+def glowed(rgb):
+    """Return an RGB array with a soft additive glow (screen-blended blur of the coloured cells)."""
+    im = Image.fromarray(rgb)
+    blur = np.asarray(im.filter(ImageFilter.GaussianBlur(max(3, rgb.shape[1] // 60))), np.float32)
+    out = rgb.astype(np.float32); out = 255 - (255 - out) * (255 - 0.55 * blur) / 255
+    return out.clip(0, 255).astype(np.uint8)
+
+def org(g, cell, glow=True):
+    a = np.repeat(np.repeat(PALETTE[g], cell, 0), cell, 1)
+    return Image.fromarray(glowed(a) if glow else a)
+
+def plate(path, scale=1):
+    """A plate raters saw (colours on white) -> same colours on the dark background, cropped, glowing."""
+    p = np.asarray(Image.open(path).convert("RGB")).astype(np.float32)
+    a = np.clip((255 - p.min(2)) / 190, 0, 1)[..., None]
+    ys, xs = np.nonzero(a[..., 0] > 0.05); p, a = p[ys.min():ys.max() + 1, xs.min():xs.max() + 1], a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    rgb = (BG * (1 - a) + p * a).astype(np.uint8)
+    if scale != 1: rgb = np.repeat(np.repeat(rgb, scale, 0), scale, 1)
+    return Image.fromarray(glowed(rgb))
+
+def strips(g, n=3, gap=10):
+    """A whole life cut into n consecutive time strips placed side by side (as in the paper's Figure 1)."""
+    h, w = g.shape; k = -(-h // n); out = np.zeros((k, n * w + (n - 1) * gap), np.uint8)
+    for i in range(n):
+        part = g[i * k:(i + 1) * k]; out[:part.shape[0], i * (w + gap):i * (w + gap) + w] = part
+    return out
+
+def fit(im, h, w):
+    s = min(h / im.height, w / im.width)
+    return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.NEAREST)
 
 # ---------- data ----------
 j = lambda p: json.load(open(ROOT / "studies" / p))
@@ -45,225 +81,253 @@ assert all(ENG_REP["identical_to_rust"].values()) and len(ENG_REP["identical_to_
 LINEAGE = json.loads(subprocess.run([str(ROOT / "ports/rulio-rs/target/release/rulio"), "evolve", "3", "300", "400"],
                                     capture_output=True, text=True, check=True).stdout)["breakthroughs"]
 CHAMPS = R.PILOT["records"]["evolved_sym_long"]
-# edges: the whole-life colour plates raters chose most often (studies/beauty_features/most_chosen.json;
-# run scripts/rulioorganism_most_chosen.py first). Every one shown won every time it appeared (9-10 votes).
-def plate_crop(path):
-    a = np.asarray(Image.open(ROOT / path).convert("RGB")).copy(); ink = a.min(2) < 240
-    ys, xs = np.nonzero(ink); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    a[a.min(2) >= 240] = BG; return Image.fromarray(a)
-MOST = [x for x in json.load(open(ROOT / "studies/beauty_features/most_chosen.json")) if x["share"] == 1.0 and x["votes"] >= 9][:12]
-BORDER = [plate_crop(x["png"]) for x in MOST]
+# the whole-life colour plates raters chose every time they saw them (studies/beauty_features/most_chosen.json)
+MOST = [x for x in json.load(open(ROOT / "studies/beauty_features/most_chosen.json")) if x["share"] == 1.0 and x["votes"] >= 9][:10]
+# Regrow every shown organism from its rule (crisp cells, true colours) rather than reusing the
+# downscaled plates. sym_NN = symmetric champion NN; asymmetric ones from their recorded evolve seeds
+# (studies/rulioorganism_symmetry/*/stimuli/manifest.csv); edits with the stimulus script's own functions.
+CAP = 1500
+def champ(i): g, dead = R.grid_of(R.T2O_lut(CHAMPS[i]["genome"]), CAP); assert dead; return g
+def asym(seed):
+    _, lut = R.evolve((seed, np.arange(125), 2000, CAP)); g, dead = R.grid_of(np.array(lut, np.uint8), CAP); assert dead; return g
+_ms = open(ROOT / "scripts/rulioorganism_mirror_stimuli.py").read(); _mns = {"np": np}
+exec(_ms[_ms.index("def centre_col"):_ms.index("def mirror_score")], _mns)
+assert all(x["plate"].startswith("sym_") for x in MOST)
+_G = [champ(int(x["plate"].split("_")[1])) for x in MOST]
+GALLERY = [org(g[:300], 2) for g in _G]                                  # first 300 rows, 2 px per cell
+CHOICE = [org(strips(_G[i]), 2) for i in (1, 4)]
+_p2 = (champ(3), asym(101112))                                           # stage 2 pair 1: sym_03 vs upright_01
+_a = asym(100877); _m3 = (_a, _mns["mirror_half"](_a, 56, "right"))      # stage 3 sym_mirror_03
+_c = champ(10); _s3 = (_c, _mns["shift_right"](_c, 100))                 # stage 3 sym_champ_02 / asym_shift_02
+# check against the stimulus manifests (shape = lifetime x width as shown to raters)
+assert _p2[0].shape[0] == 1010 and _p2[1].shape[0] == 1104, (_p2[0].shape, _p2[1].shape)
+assert _m3[0].shape[0] == 1230 and _m3[1].shape == (1230, 91), (_m3[0].shape, _m3[1].shape)
+assert _s3[0].shape == (1254, 91) and _s3[1].shape == (1354, 91), (_s3[0].shape, _s3[1].shape)
+PAIR2 = tuple(org(strips(g), 2) for g in _p2)
+def _same_size(a, b):
+    h = max(a.shape[0], b.shape[0]); w = max(a.shape[1], b.shape[1])
+    pad = lambda g: np.pad(g, ((0, h - g.shape[0]), ((w - g.shape[1]) // 2, w - g.shape[1] - (w - g.shape[1]) // 2)))
+    return pad(a), pad(b)
+MIRROR = tuple(org(strips(g), 2) for g in _same_size(*_m3))
+SHIFT = tuple(org(strips(g), 2) for g in _same_size(*_s3))
 
-# trait examples: our champions with the lowest and highest value of each trait (same measures as the paper)
 _src = open(ROOT / "scripts/rulioorganism_beauty_features.py").read()
 _ns = {"__file__": str(ROOT / "scripts/rulioorganism_beauty_features.py")}; exec(_src[: _src.index("EVOLVED = ")], _ns)
 TRAITS = json.load(open(ROOT / "studies/beauty_features/traits.json"))["traits"]
-_CG = [grid(m["genome"]) for m in CHAMPS]
-_CF = [_ns["features"](g) for g in _CG]
-TRAIT_SHOW = [("holes_per_1000", "Holes / speckle"), ("outline_jaggedness", "Ragged outline"), ("texture_fineness", "Busy texture"),
-              ("complexity", "Complexity"), ("colour_entropy", "Mixed colours"), ("log_aspect", "Tall and narrow")]
+_CG = [grid(m["genome"]) for m in CHAMPS]; _CF = [_ns["features"](g) for g in _CG]
+TRAIT_SHOW = [("holes_per_1000", "holes"), ("outline_jaggedness", "ragged edge"), ("texture_fineness", "busy texture"),
+              ("complexity", "complexity"), ("colour_entropy", "colour mix"), ("log_aspect", "tall & narrow")]
 TRAIT_EX = {}
 for k, _ in TRAIT_SHOW:
-    order = sorted(range(len(_CF)), key=lambda i: _CF[i][k])
-    TRAIT_EX[k] = (organism_img(_CG[order[2]], 1), organism_img(_CG[order[-3]], 1))  # near the extremes, not outliers
+    o = sorted(range(len(_CF)), key=lambda i: _CF[i][k])
+    TRAIT_EX[k] = (org(_CG[o[2]], 2), org(_CG[o[-3]], 2))
 
-# ---------- border: organisms growing down both edges, every frame ----------
-def border(c, t):
-    for side in (0, 1):
-        x = 18 if side == 0 else W - 18 - 150
-        y = -int((t * 60) % 2000) if side == 0 else -int((t * 60 + 1000) % 2000)
-        k = side
-        while y < H:
-            im = BORDER[k % len(BORDER)]; im = im.resize((150, max(1, int(im.height * 150 / im.width))) if im.width > 150 else im.size, Image.NEAREST)
-            c.paste(im, (x + (150 - im.width) // 2, y)); y += im.height + 40; k += 2
-    d = ImageDraw.Draw(c, "RGBA")
-    d.rectangle([0, 0, 190, H], fill=(250, 249, 246, 40)); d.rectangle([W - 190, 0, W, H], fill=(250, 249, 246, 40))
-
-def base(t):
-    c = Image.new("RGB", (W, H), BG); border(c, t); return c
-
+# ---------- drawing helpers ----------
 def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+def canvas(): return Image.new("RGB", (W, H), tuple(BG))
+def text(c, xy, s, size, col=TXT, w="regular", anchor="la", alpha=1.0):
+    if alpha <= 0: return
+    d = ImageDraw.Draw(c, "RGBA"); d.text(xy, s, font=font(size, w), fill=(*col, int(255 * min(1, alpha))), anchor=anchor)
+def paste(c, im, cx, y, alpha=1.0, rows=None):
+    """Paste centred at cx, top y; `rows` limits the visible rows (growth); alpha fades in."""
+    if alpha <= 0: return
+    if rows is not None: im = im.crop((0, 0, im.width, max(1, min(im.height, rows))))
+    x = int(cx - im.width / 2)
+    if alpha >= 1: c.paste(im, (x, int(y)))
+    else:
+        reg = c.crop((x, int(y), x + im.width, int(y) + im.height)); c.paste(Image.blend(reg, im, alpha), (x, int(y)))
+def vignette():
+    yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2))
+    return np.clip(1 - 0.35 * np.clip(r - 0.55, 0, 1) ** 1.5, 0, 1)[..., None].astype(np.float32)
+VIG = vignette()
 
-def grow_paste(c, img, x, y, frac, max_h):
-    """Paste the first `frac` of an organism's rows (growth from seed), scaled to max_h total height."""
-    s = max_h / img.height; full = img.resize((max(1, int(img.width * s)), max_h), Image.NEAREST)
-    rows = max(1, int(full.height * frac)); c.paste(full.crop((0, 0, full.width, rows)), (x - full.width // 2, y))
-    return full.width
+def ghost(c, t, k=0):
+    """A faint organism drifting upward behind the content: every slide carries a rulioorganism."""
+    im = GALLERY[k % len(GALLERY)]; im = fit(im, 1500, 700)
+    dim = Image.blend(Image.new("RGB", im.size, tuple(BG)), im, 0.10)
+    paste(c, dim, W - 330, 40 - (t * 18) % 300)
 
-def text(d, xy, s, size, col=INK, bold=False, anchor="la"):
-    d.text(xy, s, font=font(size, bold), fill=col, anchor=anchor)
-
-# ---------- scenes: (draw(t, dur) -> frame, narration, minimum seconds) ----------
-HERO = organism_img(ENG["rust"], 4)
-
+# ---------- scenes: draw(t, dur) -> frame ----------
+HERO = org(ENG["rust"], 7)
 def s_open(t, dur):
-    c = base(t); d = ImageDraw.Draw(c)
-    grow_paste(c, HERO, 1400, 70, ease(t / 3.0), 940)
-    text(d, (260, 330), "Ruliology", 120, bold=True); text(d, (260, 470), "and Beauty", 120, bold=True)
-    text(d, (265, 640), "What do people find beautiful", 46, MUTED); text(d, (265, 700), "in evolved cellular automata?", 46, MUTED)
+    c = canvas(); rows = int(HERO.height * ease(t / (dur * 0.85)))
+    top = max(0, rows - 960); view = HERO.crop((0, top, HERO.width, max(top + 1, rows)))
+    paste(c, view, 1330, 60)
+    text(c, (170, 400), "Ruliology", 128, w="ultra", alpha=ease((t - 0.6) / 1.2))
+    text(c, (170, 540), "and Beauty", 128, w="ultra", alpha=ease((t - 0.9) / 1.2))
+    text(c, (176, 720), "What do people find beautiful", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
+    text(c, (176, 772), "in evolved cellular automata?", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     return c
 
+LIN_IMG = [org(grid(s["genome"], 400), 1, glow=False) for s in LINEAGE]
+LIN_IMG = [Image.fromarray(glowed(np.asarray(fit(im, 900, 760)))) for im in LIN_IMG]
 def s_evolve(t, dur):
-    c = base(t); d = ImageDraw.Draw(c)
-    text(d, (260, 90), "Blind evolution for long but finite life", 52, bold=True)
-    stages = LINEAGE; n = len(stages); k = min(n - 1, int(t / (dur * 0.85) * n))
-    cur = stages[k]; g = grid(cur["genome"], 400)
-    img = organism_img(g, 1)
-    sc = min(3.2, 860 / max(1, img.height), 700 / max(1, img.width))
-    big = img.resize((max(1, int(img.width * sc)), max(1, int(img.height * sc))), Image.NEAREST)
-    c.paste(big, (1180 - big.width // 2, 190))
-    text(d, (265, 260), f"mutation {cur['step']}", 64, ACCENT, True)
-    text(d, (265, 350), f"lives {cur['fitness']} steps", 64, INK, True)
-    text(d, (265, 480), "Change one entry of the rule at random;", 38, MUTED)
-    text(d, (265, 530), "keep it if the pattern lives at least as long.", 38, MUTED)
-    text(d, (265, 580), "Nothing here aims at beauty.", 38, MUTED)
-    for i, s in enumerate(stages):  # lifetime ladder
-        x = 265 + i * 52; h = int(220 * np.log1p(s["fitness"]) / np.log1p(271))
-        d.rectangle([x, 900 - h, x + 36, 900], fill=ACCENT if i <= k else (215, 215, 220))
-    text(d, (265, 915), "lifetime at each improvement (log scale)", 28, MUTED)
+    c = canvas(); n = len(LINEAGE); pos = min(n - 1.0, t / (dur * 0.88) * (n - 1)); k = int(pos); f = ease((pos - k) * 1.6)
+    paste(c, LIN_IMG[k], 1260, 1040 - LIN_IMG[k].height - 50, 1 - f if k + 1 < n else 1)
+    if k + 1 < n: paste(c, LIN_IMG[k + 1], 1260, 1040 - LIN_IMG[k + 1].height - 50, f)
+    cur = LINEAGE[k + 1] if (k + 1 < n and f > 0.5) else LINEAGE[k]
+    text(c, (170, 250), "Blind evolution", 64, w="ultra")
+    text(c, (170, 330), "for long but finite life", 64, w="ultra")
+    text(c, (174, 500), "lifetime", 30, MUTED); text(c, (170, 535), f"{cur['fitness']}", 150, ACCENT, "ultra")
+    text(c, (174, 730), f"after {cur['step']} mutations", 30, MUTED)
+    for i in range(n):
+        x = 176 + i * 34; on = i <= (k + (1 if f > 0.5 else 0))
+        ImageDraw.Draw(c).ellipse([x, 830, x + 14, 844], fill=ACCENT if on else (50, 52, 60))
+    text(c, (174, 880), "Nothing here aims at beauty.", 30, MUTED, alpha=ease((t - dur * 0.5) / 1.0))
     return c
 
-ENG_NAMES = [("rust", "Rust"), ("lean", "Lean 4"), ("python", "Python / NumPy"), ("wolfram", "Wolfram Language*"), ("indep", "Independent public\nimplementation")]
-ENG_IMG = {k: organism_img(ENG[k], 1) for k, _ in ENG_NAMES}
-
+ENG_NAMES = [("rust", "Rust"), ("lean", "Lean 4"), ("python", "Python"), ("wolfram", "Wolfram Language"), ("indep", "Independent")]
+ENG_IMG = {k: org(ENG[k], 3) for k, _ in ENG_NAMES}
 def s_engines(t, dur):
-    c = base(t); d = ImageDraw.Draw(c)
-    text(d, (260, 70), "Five engines, one organism", 52, bold=True)
-    frac = ease(t / (dur * 0.7))
+    c = canvas(); fr = ease(t / (dur * 0.62))
     for i, (k, lab) in enumerate(ENG_NAMES):
-        cx = 380 + i * 290
-        grow_paste(c, ENG_IMG[k], cx, 190, frac, 720)
-        for j_, line in enumerate(lab.split("\n")):
-            text(d, (cx, 925 + j_ * 34), line, 28, INK, True, "ma")
-    if t > dur * 0.72:
-        a = int(255 * ease((t - dur * 0.72) / 0.5))
-        d2 = ImageDraw.Draw(c, "RGBA"); d2.rounded_rectangle([560, 470, 1360, 600], 20, fill=(255, 255, 255, a))
-        d2.text((960, 535), f"identical, cell for cell ({ENG['rust'].shape[0]} x {ENG['rust'].shape[1]})", font=font(42, True), fill=(32, 93, 159, a), anchor="mm")
-    text(d, (260, 1030), "*run under the open-source Mathics3 interpreter", 22, MUTED)
+        cx = 330 + i * 315; im = ENG_IMG[k]
+        paste(c, im, cx, 150, rows=int(im.height * fr))
+        text(c, (cx, 990), lab, 28, MUTED, "medium", "ma")
+    a = ease((t - dur * 0.66) / 0.8)
+    text(c, (W // 2, 50), "five engines  ·  one organism", 44, TXT, "ultra", "ma", alpha=1 - a)
+    text(c, (W // 2, 50), "identical, cell for cell", 44, ACCENT, "regular", "ma", alpha=a)
     return c
 
-def s_raters(t, dur):
-    c = base(t); d = ImageDraw.Draw(c)
-    text(d, (260, 170), "Five forced-choice studies", 52, MUTED, True)
-    n = int(225 * ease(t / 1.6)); text(d, (250, 260), f"{n}", 260, ACCENT, True)
-    text(d, (265, 600), "people on Prolific, each picking the", 48); text(d, (265, 665), "more beautiful of two forms", 48)
-    text(d, (265, 960), "Along the edges: forms raters chose every time they saw them.", 28, MUTED)
-    a, b = BORDER[1], BORDER[4]
-    for i, im in enumerate((a, b)):
-        s = 640 / im.height; im2 = im.resize((max(1, int(im.width * s)), 640), Image.NEAREST)
-        x = 1180 + i * 330; c.paste(im2, (x - im2.width // 2, 220))
-    if t > 1.2:
-        x = 1180 + (330 if int(t * 1.5) % 2 else 0)
-        d.rounded_rectangle([x - 150, 200, x + 150, 880], 18, outline=ACCENT, width=6)
+def s_choice(t, dur):
+    c = canvas(); a, b = fit(CHOICE[0], 820, 560), fit(CHOICE[1], 820, 560)
+    paste(c, a, 940, 140, ease(t / 0.8)); paste(c, b, 1580, 140, ease((t - 0.2) / 0.8))
+    if t > 1.4:
+        x = 940 if int((t - 1.4) * 1.2) % 2 == 0 else 1580; w = max(a.width, b.width) // 2 + 30
+        d = ImageDraw.Draw(c, "RGBA"); d.rounded_rectangle([x - w, 110, x + w, 990], 24, outline=(*ACCENT, 170), width=3)
+    text(c, (170, 300), "Which is more", 64, w="ultra"); text(c, (170, 380), "beautiful?", 64, w="ultra")
+    n = int(225 * ease((t - 1.0) / 1.8))
+    text(c, (170, 520), f"{n}", 190, ACCENT, "ultra", alpha=ease((t - 0.9) / 0.5))
+    text(c, (176, 760), "people, five studies,", 34, MUTED, alpha=ease((t - 1.4) / 0.6))
+    text(c, (176, 806), "thousands of choices", 34, MUTED, alpha=ease((t - 1.4) / 0.6))
     return c
 
 def s_evidence(t, dur):
-    c = base(t); d = ImageDraw.Draw(c)
-    text(d, (260, 110), "Does evolution make them more beautiful?", 52, bold=True)
-    rows = [("Evolved vs. matched, grey crops", EV3), ("Evolved vs. matched, colour", 0.47), ("Wolfram-like picks vs. random", 0.54)]
-    x0, x1 = 980, 1640; sx = lambda v: x0 + (v - 0.3) / 0.7 * (x1 - x0)
-    d.line([sx(0.5), 230, sx(0.5), 790], fill=(160, 160, 160), width=3); text(d, (sx(0.5), 200), "chance 50%", 28, MUTED, anchor="ma")
-    for i, (lab, v) in enumerate(rows):
-        if t < 0.5 + i * 1.6: break
-        y = 300 + i * 140; text(d, (265, y - 22), lab, 36)
-        d.line([x0, y, x1, y], fill=(225, 225, 225), width=2)
-        if v is None:
-            d.rectangle([sx(0.455), y - 10, sx(0.52), y + 10], fill=(140, 140, 150)); text(d, (sx(0.56), y - 22), "a few points", 36, INK, True)
-        else:
-            d.ellipse([sx(v) - 18, y - 18, sx(v) + 18, y + 18], fill=(110, 110, 118)); text(d, (sx(v) + 34, y - 24), f"{v*100:.1f}%".replace(".0%", "%"), 40, INK, True)
-    if t > 0.5 + 3 * 1.6: text(d, (265, 760), "Nothing reliable.", 56, ACCENT, True)
+    c = canvas(); ghost(c, t, 2)
+    text(c, (170, 150), "Does evolution make them more beautiful?", 54, w="ultra")
+    rows = [(EV3, "evolved vs. matched", "grey crops"), (0.47, "evolved vs. matched", "whole lives in colour"), (0.54, "Wolfram-like picks", "vs. random champions")]
+    for i, (v, a, b) in enumerate(rows):
+        x = 190 + i * 560; al = ease((t - 0.5 - i * 1.1) / 0.6)
+        text(c, (x, 340), f"{v*100:.1f}%".replace(".0%", "%"), 150, TXT, "ultra", alpha=al)
+        text(c, (x + 6, 560), a, 32, MUTED, alpha=al); text(c, (x + 6, 604), b, 32, MUTED, alpha=al)
+    text(c, (176, 790), "chance is 50%. A few points at most.", 44, ACCENT, alpha=ease((t - 4.2) / 0.8))
     return c
-
-def fit_h(im, h, maxw):
-    s = min(h / im.height, maxw / im.width); return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.NEAREST)
 
 def s_traits(t, dur):
-    c = base(t); d = ImageDraw.Draw(c)
-    text(d, (260, 70), "Image traits: less vs. more", 52, bold=True)
-    text(d, (260, 140), "share of choices going to the form with more of the trait (all studies pooled)", 30, MUTED)
+    c = canvas()
+    text(c, (170, 70), "Image traits", 54, w="ultra"); text(c, (176, 150), "share of choices going to the form with more of the trait", 28, MUTED)
     for i, (k, lab) in enumerate(TRAIT_SHOW):
-        if t < 0.3 + i * 0.55: break
-        cx = 345 + i * 238; lo, hi = TRAIT_EX[k]
-        a, b = fit_h(lo, 440, 100), fit_h(hi, 440, 100)
-        c.paste(a, (cx - 58 - a.width // 2, 230)); c.paste(b, (cx + 58 - b.width // 2, 230))
-        text(d, (cx - 58, 685), "less", 24, MUTED, anchor="ma"); text(d, (cx + 58, 685), "more", 24, MUTED, anchor="ma")
-        text(d, (cx, 735), lab, 28, INK, True, "ma")
-        v = TRAITS[k]["pick_share"]; text(d, (cx, 790), f"{v*100:.0f}%", 64, ACCENT if abs(v - 0.5) > 0.03 else INK, True, "ma")
-    if t > 0.3 + 6 * 0.55 + 0.6:
-        text(d, (260, 930), "Each moved choices by a few points at most. Examples are our evolved champions.", 34, INK)
+        al = ease((t - 0.3 - i * 0.45) / 0.5); cx = 300 + i * 265; lo, hi = TRAIT_EX[k]
+        paste(c, fit(lo, 520, 105), cx - 62, 250, al); paste(c, fit(hi, 520, 105), cx + 62, 250, al)
+        text(c, (cx - 62, 790), "less", 22, MUTED, anchor="ma", alpha=al); text(c, (cx + 62, 790), "more", 22, MUTED, anchor="ma", alpha=al)
+        text(c, (cx, 838), lab, 28, TXT, "medium", "ma", alpha=al)
+        text(c, (cx, 890), f"{TRAITS[k]['pick_share']*100:.0f}%", 72, ACCENT, "ultra", "ma", alpha=al)
     return c
 
-def pairs_scene(title, img_path, value, sub, digits=True):
-    strip = Image.open(img_path).convert("RGB")
-    def f(t, dur):
-        c = base(t); d = ImageDraw.Draw(c)
-        text(d, (260, 80), title, 52, bold=True)
-        s = 1380 / strip.width; im = strip.resize((1380, int(strip.height * s)), Image.LANCZOS)
-        c.paste(im, (270, 170))
-        v = value * ease((t - 0.8) / 1.4); text(d, (260, 760), f"{v*100:.1f}%" if digits else f"{v*100:.0f}%", 150, ACCENT, True)
-        text(d, (900, 790), sub[0], 42); text(d, (900, 850), sub[1], 42)
-        return c
-    return f
+def s_sym(t, dur):
+    c = canvas(); a, b = fit(PAIR2[0], 820, 500), fit(PAIR2[1], 820, 500)
+    hh = max(a.height, b.height); y0 = (H - hh - 60) // 2
+    paste(c, a, 420, y0 + (hh - a.height), ease(t / 0.8)); paste(c, b, 980, y0 + (hh - b.height), ease((t - 0.3) / 0.8))
+    text(c, (420, y0 + hh + 24), "symmetric", 28, MUTED, anchor="ma"); text(c, (980, y0 + hh + 24), "asymmetric, upright", 28, MUTED, anchor="ma")
+    v = S2 * ease((t - 1.0) / 1.6)
+    text(c, (1330, 330), f"{v*100:.0f}%", 230, ACCENT, "ultra", alpha=ease((t - 0.9) / 0.4))
+    text(c, (1342, 640), "chose the symmetric", 40, TXT, alpha=ease((t - 1.6) / 0.6))
+    text(c, (1342, 694), "organism", 40, TXT, alpha=ease((t - 1.6) / 0.6))
+    return c
 
+def s_same(t, dur):
+    c = canvas(); ph = 0.5 + 0.5 * np.sin(2 * np.pi * t / 4.0 - np.pi / 2)    # 0 -> 1 -> 0: original <-> edited
+    for cx, (o, e), lab in [(400, MIRROR, "half mirrored"), (930, SHIFT, "half shifted")]:
+        o, e = fit(o, 820, 480), fit(e, 820, 480)
+        hh = max(o.height, e.height); ww = max(o.width, e.width)
+        A = Image.new("RGB", (ww, hh), tuple(BG)); B = A.copy()
+        A.paste(o, ((ww - o.width) // 2, 0)); B.paste(e, ((ww - e.width) // 2, 0))
+        y0 = (H - hh - 60) // 2; paste(c, Image.blend(A, B, float(ph)), cx, y0, ease(t / 0.8))
+        text(c, (cx, y0 + hh + 24), lab, 28, MUTED, anchor="ma")
+    text(c, (1250, 150), "the same organism,", 44, TXT, "ultra"); text(c, (1250, 210), "with and without symmetry", 44, TXT, "ultra")
+    v = S3 * ease((t - 1.0) / 1.6)
+    text(c, (1240, 360), f"{v*100:.1f}%", 190, ACCENT, "ultra", alpha=ease((t - 0.9) / 0.4))
+    text(c, (1252, 640), "chose the symmetric version,", 36, TXT, alpha=ease((t - 1.6) / 0.6))
+    text(c, (1252, 688), "whether it was added or removed", 36, TXT, alpha=ease((t - 1.6) / 0.6))
+    return c
+
+STRIP = None
 def s_end(t, dur):
-    c = base(t); d = ImageDraw.Draw(c)
-    text(d, (260, 300), "Symmetry is built into the rules", 70, bold=True)
-    text(d, (260, 390), "by the modeller. Evolution can't", 70, bold=True)
-    text(d, (260, 480), "produce it or lose it.", 70, bold=True)
-    if t > 2.2:
-        text(d, (260, 650), "What makes these forms beautiful", 54, ACCENT); text(d, (260, 720), "is a design choice, not evolution.", 54, ACCENT)
-    text(d, (260, 960), "Paper, data and code: Ruliology and Beauty", 30, MUTED)
+    global STRIP
+    if STRIP is None:
+        ims = [fit(g, 600, 420) for g in GALLERY]; wsum = sum(i.width for i in ims) + 60 * len(ims)
+        STRIP = Image.new("RGB", (wsum * 2, 640), tuple(BG)); x = 0
+        for rep in range(2):
+            for im in ims: STRIP.paste(im, (x, 640 - im.height)); x += im.width + 60
+        STRIP = Image.blend(Image.new("RGB", STRIP.size, tuple(BG)), STRIP, 0.8)
+    c = canvas(); off = int(t * 55) % (STRIP.width // 2)
+    c.paste(STRIP.crop((off, 0, off + W, 640)), (0, 440))
+    text(c, (W // 2, 120), "Symmetry is built into the rules by the modeller.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
+    text(c, (W // 2, 210), "People's choices tracked it far more than evolution.", 52, ACCENT, "ultra", "ma", alpha=ease((t - 2.4) / 1.0))
+    text(c, (W // 2, 330), "Ruliology and Beauty  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
     return c
 
 SCENES = [
-    (s_open, "Do evolved cellular automata look beautiful? We tested it.", 3.5),
-    (s_evolve, "Stephen Wolfram evolves simple rules for long, but finite, life. Keep any mutation that lives longer, and a form, a rulioorganism, grows. Nothing aims at beauty.", 9),
-    (s_engines, "We built the model in five engines: Rust, Lean, Python, Wolfram Language, and an independent public version. All five grow the same organism, cell for cell.", 9),
-    (s_raters, "Then two hundred and twenty-five people picked the more beautiful of two forms.", 6),
-    (s_evidence, "Evolved forms barely beat matched, unevolved ones: fifty-three percent, and forty-seven in colour. Hand-picked forms did no better.", 7),
-    (s_traits, "We also measured image traits: holes, ragged outlines, busy texture, complexity, colour mix and shape. Each moved choices by only a few points.", 7),
-    (pairs_scene("Symmetric vs. asymmetric organisms", ROOT / "figures/rulioorganism_symmetry_upright_pairs.png", S2,
-                 ["chose the symmetric organism,", "even when the other stood upright"], digits=False),
-     "But symmetric organisms won about nine times in ten, even upright ones.", 6.5),
-    (pairs_scene("The same organism, with and without symmetry", ROOT / "figures/rulioorganism_symmetry_mirror_pairs.png", S3,
-                 ["chose the symmetric version, whether", "symmetry was added or removed"]),
-     "Even for the very same organism, mirrored, or with its symmetry broken: ninety-two percent.", 6),
-    (s_end, "And symmetry is built into the rules by the modeller. What makes these forms beautiful is a design choice, not evolution.", 8.5),
+    (s_open, "What do people find beautiful in evolved cellular automata? We tested it.", 5.5),
+    (s_evolve, "Stephen Wolfram evolves simple rules for long but finite life. Keep any mutation that lives at least as long, and a rulioorganism grows. Nothing aims at beauty.", 9),
+    (s_engines, "We built the model in five engines. All five grow the same organism, cell for cell.", 7),
+    (s_choice, "Then two hundred and twenty-five people chose the more beautiful of two forms.", 6),
+    (s_evidence, "Evolved forms barely beat matched, unevolved ones, fifty-three percent, and not at all in colour. Wolfram-like picks added little.", 8),
+    (s_traits, "Holes, ragged edges, busy texture, colour, shape: each moved choices by a few points at most.", 6.5),
+    (s_sym, "But symmetric organisms won nine times in ten, even against asymmetric ones that stood upright.", 7),
+    (s_same, "Even for the same organism, mirrored, or with its symmetry broken, ninety-two percent chose the symmetric version.", 8),
+    (s_end, "Symmetry is built into these rules by the modeller. In our tests, people's choices tracked that design choice far more than evolution.", 9),
 ]
+
+def pad_music(seconds, path, sr=48000):
+    """Quiet ambient chord (A, E, A, B, C#), slow swells, gentle detune; fades in and out."""
+    t = np.arange(int(seconds * sr)) / sr; y = np.zeros_like(t)
+    for i, f in enumerate([110.0, 164.81, 220.0, 246.94, 277.18, 329.63]):
+        sw = 0.55 + 0.45 * np.sin(2 * np.pi * (0.03 + 0.011 * i) * t + i)
+        y += sw * (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 1.003 * t + i)) / (1 + 0.4 * i)
+    y *= np.clip(t / 3, 0, 1) * np.clip((seconds - t) / 4, 0, 1)
+    y = (y / np.abs(y).max() * 0.11 * 32767).astype(np.int16)
+    with wave.open(str(path), "wb") as wv:
+        wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(sr); wv.writeframes(y.tobytes())
 
 def main():
     with tempfile.TemporaryDirectory() as td:
-        td = Path(td); audio_parts, durs = [], []
+        td = Path(td); parts, durs = [], []
         for i, (_, line, mn) in enumerate(SCENES):
             a = td / f"a{i}.aiff"; subprocess.run(["say", "-v", VOICE, "-r", str(RATE), "-o", str(a), line], check=True)
             ad = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(a)],
                                       capture_output=True, text=True, check=True).stdout)
-            dur = max(mn, ad + 0.5); durs.append(dur)
-            w = td / f"a{i}.wav"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", f"adelay=150|150,apad,atrim=0:{dur:.3f}", "-ar", "48000", "-ac", "1", str(w)], check=True)
-            audio_parts.append(w); print(f"scene {i}: {dur:.1f}s (speech {ad:.1f}s)", flush=True)
-        (td / "al.txt").write_text("".join(f"file '{p}'\n" for p in audio_parts))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(td / "al.txt"), str(td / "audio.wav")], check=True)
+            dur = max(mn, ad + 0.6); durs.append(dur); w = td / f"a{i}.wav"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", f"adelay=300|300,apad,atrim=0:{dur:.3f}",
+                            "-ar", "48000", "-ac", "1", str(w)], check=True)
+            parts.append(w); print(f"scene {i}: {dur:.1f}s (speech {ad:.1f}s)", flush=True)
+        (td / "al.txt").write_text("".join(f"file '{p}'\n" for p in parts))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(td / "al.txt"), str(td / "voice.wav")], check=True)
+        pad_music(sum(durs), td / "pad.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(td / "voice.wav"), "-i", str(td / "pad.wav"),
+                        "-filter_complex", "[0]volume=1.0[v];[1]volume=1.0[m];[v][m]amix=inputs=2:normalize=0", str(td / "audio.wav")], check=True)
         OUT.parent.mkdir(exist_ok=True)
         enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                                "-i", str(td / "audio.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-                                "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(OUT)], stdin=subprocess.PIPE)
-        T = 0.0; thumbs = []
+                                "-i", str(td / "audio.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+                                "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT)], stdin=subprocess.PIPE)
+        thumbs = []; prev_last = None
         for i, ((draw, _, _), dur) in enumerate(zip(SCENES, durs)):
             nf = int(round(dur * FPS))
             for f in range(nf):
-                t = f / FPS; fr = draw(t, dur)
-                fade = min(1.0, t / 0.25, (dur - t) / 0.25)
-                if fade < 1: fr = Image.blend(Image.new("RGB", (W, H), BG), fr, max(0.0, fade))
-                enc.stdin.write(fr.tobytes())
-                if f == int(nf * 0.8): thumbs.append(fr.resize((W // 4, H // 4)))
-            T += dur
+                t = f / FPS; fr = np.asarray(draw(t, dur), np.float32) * VIG
+                if prev_last is not None and t < 0.6:                       # crossfade from the previous scene
+                    a = ease(t / 0.6); fr = prev_last * (1 - a) + fr * a
+                if i == 0 and t < 0.8: fr *= ease(t / 0.8)                  # fade in from black
+                if i == len(SCENES) - 1 and t > dur - 1.2: fr *= ease((dur - t) / 1.2)  # fade out
+                fr = fr.clip(0, 255).astype(np.uint8); enc.stdin.write(fr.tobytes())
+                if f == int(nf * 0.8): thumbs.append(Image.fromarray(fr).resize((W // 4, H // 4)))
+            prev_last = np.asarray(draw(dur, dur), np.float32) * VIG
         enc.stdin.close(); enc.wait()
-        sheet = Image.new("RGB", (W // 4 * 4 + 30, H // 4 * 2 + 10), "white")
-        for i, im in enumerate(thumbs): sheet.paste(im, ((i % 4) * (W // 4 + 10), (i // 4) * (H // 4 + 10)))
-        sheet.save(Path(tempfile.gettempdir()) / "rulio_video_frames.png")
+        cols = 3; sheet = Image.new("RGB", (cols * (W // 4 + 10), ((len(thumbs) + cols - 1) // cols) * (H // 4 + 10)), "white")
+        for i, im in enumerate(thumbs): sheet.paste(im, ((i % cols) * (W // 4 + 10), (i // cols) * (H // 4 + 10)))
+        sheet.save(SHEET)
     tot = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(OUT)], capture_output=True, text=True).stdout.strip()
-    print(OUT, tot, "s")
+    print(OUT, tot, "s; contact sheet", SHEET)
 
 if __name__ == "__main__":
     main()

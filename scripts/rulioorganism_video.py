@@ -10,7 +10,10 @@ ports/engines_side_by_side.npz (run ports/engines_side_by_side.py first), the Ru
 the plates raters actually saw (studies/*/stimuli/plates). Numbers come from the studies' results files.
 Narration: macOS `say`. Background music: a quiet ambient chord synthesised here (no third-party audio).
 Output: videos/rulioorganism_summary.mp4 (1920x1080, 30 fps, H.264/AAC).
-Usage: uv run scripts/rulioorganism_video.py [contact-sheet.png]
+Usage: uv run scripts/rulioorganism_video.py [contact-sheet.png] [--voice-dir DIR]
+With --voice-dir, scene N's narration is read from DIR/scene_NN.{wav,m4a,aiff,mp3} when that file exists
+(recorded by a person; see videos/NARRATION.md), otherwise synthesised with `say`. Each scene lasts at
+least as long as its narration.
 """
 import json, subprocess, sys, tempfile, wave
 from pathlib import Path
@@ -22,7 +25,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import rulioorganism_reanalysis as R  # noqa: E402
 
 OUT = ROOT / "videos/rulioorganism_summary.mp4"
-SHEET = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.gettempdir()) / "rulio_video_frames.png"
+_args = sys.argv[1:]
+VOICE_DIR = Path(_args[_args.index("--voice-dir") + 1]) if "--voice-dir" in _args else None
+_pos = [a for i, a in enumerate(_args) if a != "--voice-dir" and (i == 0 or _args[i - 1] != "--voice-dir")]
+SHEET = Path(_pos[0]) if _pos else Path(tempfile.gettempdir()) / "rulio_video_frames.png"
 W, H, FPS = 1920, 1080, 30
 BG = np.array([10, 11, 15], np.uint8)
 TXT, MUTED, ACCENT, TEAL = (236, 233, 226), (128, 130, 140), (249, 202, 6), (15, 206, 172)
@@ -111,6 +117,16 @@ def _same_size(a, b):
 MIRROR = tuple(org(strips(g), 2) for g in _same_size(*_m3))
 SHIFT = tuple(org(strips(g), 2) for g in _same_size(*_s3))
 
+# a lineage whose first rows freeze early (studies/essay_themes/lineages.json: seed 70, first 10 rows fixed from the 2nd increase)
+CONS = json.loads(subprocess.run([str(ROOT / "ports/rulio-rs/target/release/rulio"), "evolve", "70", "2000", "1500"],
+                                 capture_output=True, text=True, check=True).stdout)["breakthroughs"][1:]
+CONS_G = [grid(b["genome"], 1500) for b in CONS]
+# a matched pair from the colour pilot: champion_01 vs unselected_01 (studies/rulioorganism_v4_pilot/stimuli/pairs.csv)
+_v4s = (ROOT / "scripts/rulioorganism_v4_pilot_stimuli.py").read_text()
+_v4 = {"__file__": str(ROOT / "scripts/rulioorganism_v4_pilot_stimuli.py"), "__name__": "v4"}
+exec(compile(_v4s[:_v4s.index("# ---- render")], "v4_stimuli", "exec"), _v4)
+_byname = {x["name"]: x["g"] for x in _v4["champ"] + _v4["used"]}
+MATCHED = (org(strips(_byname["champion_01"]), 2), org(strips(_byname["unselected_01"]), 2))
 _src = open(ROOT / "scripts/rulioorganism_beauty_features.py").read()
 _ns = {"__file__": str(ROOT / "scripts/rulioorganism_beauty_features.py")}; exec(_src[: _src.index("EVOLVED = ")], _ns)
 TRAITS = json.load(open(ROOT / "studies/beauty_features/traits.json"))["traits"]
@@ -251,6 +267,43 @@ def s_same(t, dur):
     text(c, (1252, 688), "whether it was added or removed", 36, TXT, alpha=ease((t - 1.6) / 0.6))
     return c
 
+def s_conserve(t, dur):
+    c = canvas(); n = len(CONS); pos = min(n - 1.0, t / (dur * 0.9) * (n - 1)); k = int(pos)
+    g = CONS_G[k]; rows, cols = 110, 150
+    h, w = g.shape; x0 = max(0, w // 2 - cols // 2); view = g[:rows, x0:x0 + cols]
+    im = org(view, 7, glow=False); top = 120
+    paste(c, Image.fromarray(glowed(np.asarray(im))), 1260, top)
+    d = ImageDraw.Draw(c, "RGBA"); band = 10 * 7
+    d.rectangle([1260 - im.width // 2 - 14, top - 8, 1260 + im.width // 2 + 14, top + band + 8], outline=(*ACCENT, 220), width=3)
+    text(c, (170, 250), "Early rows freeze", 64, w="ultra"); text(c, (170, 330), "as evolution goes on", 64, w="ultra")
+    text(c, (174, 500), "lifetime", 30, MUTED); text(c, (170, 535), f"{CONS[k]['fitness']}", 150, ACCENT, "ultra")
+    text(c, (174, 730), "boxed: the first 10 rows, fixed from", 30, MUTED)
+    text(c, (174, 772), "the second improvement onward", 30, MUTED)
+    text(c, (1260, top + rows * 7 + 30), "first 110 rows shown", 24, MUTED, anchor="ma")
+    return c
+
+def s_matched(t, dur):
+    c = canvas(); a, b = fit(MATCHED[0], 820, 560), fit(MATCHED[1], 820, 560)
+    hh = max(a.height, b.height); y0 = (H - hh - 60) // 2
+    paste(c, a, 980, y0 + (hh - a.height), ease(t / 0.8)); paste(c, b, 1580, y0 + (hh - b.height), ease((t - 0.3) / 0.8))
+    text(c, (980, y0 + hh + 24), "evolved", 28, MUTED, anchor="ma"); text(c, (1580, y0 + hh + 24), "never evolved", 28, MUTED, anchor="ma")
+    text(c, (170, 300), "A fair test", 64, w="ultra")
+    for i, line in enumerate(["each evolved organism paired with", "a random rule nobody evolved,", "matched in lifetime, width and ink"]):
+        text(c, (176, 440 + i * 52), line, 34, TXT, alpha=ease((t - 0.8 - i * 0.4) / 0.6))
+    return c
+
+def s_lit(t, dur):
+    c = canvas(); ghost(c, t, 5)
+    text(c, (170, 170), "Not a new idea", 64, w="ultra")
+    items = [("Jacobsen & H\u00f6fel 2002", "symmetry, the strongest predictor of rated beauty"),
+             ("Gartus & Leder 2013", "slightly broken symmetry is liked less"),
+             ("Bertamini et al. 2019", "symmetrised shapes and faces preferred, landscapes not"),
+             ("Leder et al. 2019", "art experts preferred asymmetric, simple patterns")]
+    for i, (a, b) in enumerate(items):
+        al = ease((t - 0.5 - i * 0.9) / 0.6); y = 330 + i * 140
+        text(c, (176, y), a, 36, ACCENT, "medium", alpha=al); text(c, (176, y + 50), b, 34, TXT, alpha=al)
+    return c
+
 STRIP = None
 def s_end(t, dur):
     global STRIP
@@ -270,12 +323,15 @@ def s_end(t, dur):
 SCENES = [
     (s_open, "What do people find beautiful in evolved cellular automata? We tested it.", 5.5),
     (s_evolve, "Stephen Wolfram evolves simple rules for long but finite life. Keep any mutation that lives at least as long, and a rulioorganism grows. Nothing aims at beauty.", 9),
+    (s_conserve, "As evolution goes on, the first rows freeze early while everything below keeps changing, much as Wolfram describes.", 7),
     (s_engines, "We built the model in five engines. All five grow the same organism, cell for cell.", 7),
     (s_choice, "Then two hundred and twenty-five people chose the more beautiful of two forms.", 6),
+    (s_matched, "For a fair test, each evolved organism was paired with a rule nobody evolved, matched in lifetime, width and ink.", 7.5),
     (s_evidence, "Evolved forms barely beat matched, unevolved ones, fifty-three percent, and not at all in colour. Wolfram-like picks added little.", 8),
     (s_traits, "Holes, ragged edges, busy texture, colour, shape: each moved choices by a few points at most.", 6.5),
     (s_sym, "But symmetric organisms won nine times in ten, even against asymmetric ones that stood upright.", 7),
     (s_same, "Even for the same organism, mirrored, or with its symmetry broken, ninety-two percent chose the symmetric version.", 8),
+    (s_lit, "That fits decades of research: people tend to prefer symmetry, in patterns, shapes and faces. But not everyone, and not for every kind of image.", 8.5),
     (s_end, "Symmetry is built into these rules by the modeller. In our tests, people's choices tracked that design choice far more than evolution.", 9),
 ]
 
@@ -294,7 +350,9 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         td = Path(td); parts, durs = [], []
         for i, (_, line, mn) in enumerate(SCENES):
-            a = td / f"a{i}.aiff"; subprocess.run(["say", "-v", VOICE, "-r", str(RATE), "-o", str(a), line], check=True)
+            rec = [VOICE_DIR / f"scene_{i:02d}.{ext}" for ext in ("wav", "m4a", "aiff", "mp3") if VOICE_DIR and (VOICE_DIR / f"scene_{i:02d}.{ext}").exists()]
+            if rec: a = rec[0]
+            else: a = td / f"a{i}.aiff"; subprocess.run(["say", "-v", VOICE, "-r", str(RATE), "-o", str(a), line], check=True)
             ad = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(a)],
                                       capture_output=True, text=True, check=True).stdout)
             dur = max(mn, ad + 0.6); durs.append(dur); w = td / f"a{i}.wav"

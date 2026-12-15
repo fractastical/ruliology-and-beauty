@@ -1,6 +1,6 @@
-# v4 pilot: colour, whole-life display (EXPLORATORY, not launched)
+# v4 pilot: colour, whole-life display (EXPLORATORY; run 2026-12-13, 40 raters, see LAUNCH.md and data/)
 
-A small exploratory batch before the registered v4 study (`studies/rulioorganism_2afc_v4/DESIGN_DRAFT.md`).
+A small exploratory batch, originally planned to size a registered v4 study (`studies/rulioorganism_2afc_v4/DESIGN_DRAFT.md`), which was not run.
 Its only job is to tell us roughly how large the effects are in the new display, so the registered
 study can be sized and focused. It will be reported as exploratory and kept separate from the
 registered study; raters who take it will be excluded from the registered study.
@@ -8,7 +8,7 @@ registered study; raters who take it will be excluded from the registered study.
 ## Stimuli (`scripts/rulioorganism_v4_pilot_stimuli.py`)
 
 * Whole life, colours as in Wolfram's essay (fixed colour per index for every rule), each organism
-  scaled to fill a 400 x 900 px plate (0.58-1.7 px per cell, median 0.92).
+  scaled to fill a 400 x 900 px plate (0.58-2.99 px per cell, median 0.92).
 * 20 **curated** champions: highest z(width) - z(holes) - z(texture fineness) on the v3 plates.
   59 **random** champions: the rest.
 * Each random champion is matched to an unselected rule (8M + 30M searches) on lifetime first, then

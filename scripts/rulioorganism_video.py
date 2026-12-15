@@ -170,8 +170,8 @@ def s_open(t, dur):
     top = max(0, rows - 960); view = HERO.crop((0, top, HERO.width, max(top + 1, rows)))
     paste(c, view, 1330, 60)
     text(c, (170, 260), "Blind evolution", 112, w="ultra")
-    text(c, (170, 385), "does not produce", 112, w="ultra")
-    text(c, (170, 510), "beauty", 112, w="ultra")
+    text(c, (170, 385), "did not produce", 112, w="ultra")
+    text(c, (170, 510), "beauty here", 112, w="ultra")
     text(c, (176, 660), "the example of ruliobiology", 40, ACCENT)
     text(c, (176, 740), "What do people find beautiful", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     text(c, (176, 792), "in evolved cellular automata?", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
@@ -296,6 +296,19 @@ def s_matched(t, dur):
         text(c, (176, 440 + i * 52), line, 34, TXT, alpha=ease((t - 0.8 - i * 0.4) / 0.6))
     return c
 
+def s_darwin(t, dur):
+    c = canvas(); ghost(c, t, 7)
+    text(c, (170, 200), "Where evolution does make beauty", 64, w="ultra")
+    q = ["\u201cfemale birds, by selecting, during thousands of generations,",
+         "the most melodious or beautiful males, according to their",
+         "standard of beauty\u2026\u201d"]
+    for i, line in enumerate(q):
+        text(c, (176, 360 + i * 58), line, 40, TXT, alpha=ease((t - 0.5) / 0.8))
+    text(c, (176, 560), "Darwin, On the Origin of Species, 1859, ch. 4", 28, MUTED, alpha=ease((t - 0.9) / 0.8))
+    text(c, (176, 720), "Beauty builds up when something chooses it.", 46, ACCENT, "regular", alpha=ease((t - 2.2) / 0.8))
+    text(c, (176, 790), "Here nothing chose, except the modeller, who chose symmetry.", 36, TXT, alpha=ease((t - 3.2) / 0.8))
+    return c
+
 def s_lit(t, dur):
     c = canvas(); ghost(c, t, 5)
     text(c, (170, 170), "Not a new idea", 64, w="ultra")
@@ -321,7 +334,7 @@ def s_end(t, dur):
     c.paste(STRIP.crop((off, 0, off + W, 640)), (0, 440))
     text(c, (W // 2, 120), "Symmetry is built into the rules by the modeller.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
     text(c, (W // 2, 210), "People's choices tracked it far more than evolution.", 52, ACCENT, "ultra", "ma", alpha=ease((t - 2.4) / 1.0))
-    text(c, (W // 2, 330), "Blind Evolution Does Not Produce Beauty  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
+    text(c, (W // 2, 330), "Blind Evolution Did Not Produce Beauty Here  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
     return c
 
 SCENES = [
@@ -336,6 +349,7 @@ SCENES = [
     (s_sym, "But symmetric organisms won nine times in ten, even against asymmetric ones that stood upright.", 7),
     (s_same, "Even for the same organism, mirrored, or with its symmetry broken, ninety-two percent chose the symmetric version.", 8),
     (s_lit, "That fits decades of research: people tend to prefer symmetry, in patterns, shapes and faces. But not everyone, and not for every kind of image.", 8.5),
+    (s_darwin, "Darwin saw where evolution does make beauty: female birds choosing the most beautiful males, over thousands of generations. Beauty builds up when something chooses it. In our model, nothing chose, except the modeller, who chose symmetry.", 10),
     (s_end, "Symmetry is built into these rules by the modeller. In our tests, people's choices tracked that design choice far more than evolution.", 9),
 ]
 

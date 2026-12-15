@@ -1,4 +1,4 @@
-# Blind Evolution Does Not Produce Beauty
+# Blind Evolution Did Not Produce Beauty Here
 
 **The Example of Ruliobiology.**
 
@@ -9,9 +9,9 @@ Joel Dietz, Project Delphi. Draft, December 2026.
 
 Stephen Wolfram "evolves" simple cellular automata, rules on a grid that grow a pattern from a single cell, by keeping random changes that let the pattern live longer before it dies out. He calls the results rulioorganisms, and his essay borrows Darwin's phrase "endless forms most beautiful". Yet nothing in the process aims at beauty. So what, if anything, makes people find some of these forms beautiful?
 
-In five online studies, 225 people repeatedly chose the more beautiful of two forms. Evolved forms barely beat matched forms that were never evolved (53.5% of choices in our largest study, whose plan was written in advance), and not at all in a smaller colour version (47%). Forms picked to resemble one of Wolfram's own examples did no better than random ones, and simple image traits (holes, ragged edges, texture, colour, shape) moved choices by only a few points overall.
+In five online studies, 225 people took part (202 analysed after exclusions) and repeatedly chose the more beautiful of two forms. Evolved forms barely beat matched forms that were never evolved (53.5% of choices in our largest study, whose plan was written in advance); a smaller exploratory pilot in colour, which changed several things at once, showed no preference (47%). Forms picked by a rough proxy for one of Wolfram's own examples were not reliably preferred to random ones (54%). Simple image traits (holes, ragged edges, texture, colour, shape) had small effects when pooled, though single studies varied.
 
-One thing mattered a lot: symmetry. People chose a symmetric form over an asymmetric one about nine times in ten, including when both were versions of the same organism (92.5%), although our edits changed more than symmetry alone. Symmetry is built into these rules by the modeller, not produced by evolution: people's choices tracked that design choice far more than evolution.
+One thing mattered a lot: symmetry. In a follow-up study whose later stages were designed after seeing earlier results, people chose a symmetric form over an asymmetric one about nine times in ten, including when both were versions of the same organism (92.5%), although our edits changed more than symmetry alone. In this model, symmetry is built into the rules by the modeller rather than produced by evolution, and people's choices tracked it far more than anything evolution added.
 
 | Evolution: keep any mutation that lives at least as long | Early rows freeze while the rest keeps changing |
 |---|---|

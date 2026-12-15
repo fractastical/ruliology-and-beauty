@@ -1,6 +1,6 @@
 # Ruliology, Ruliobiology, and Beauty
 
-**In forced-choice tests, people strongly preferred the symmetric ones; evolution added little we could detect.**
+**Symmetry Is the Main Driver, and Blind Evolution Does Not Produce It.**
 
 Joel Dietz, Project Delphi. Draft, December 2026.
 

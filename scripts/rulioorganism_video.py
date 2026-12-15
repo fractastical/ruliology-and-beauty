@@ -275,7 +275,9 @@ def s_conserve(t, dur):
     im = org(view, 7, glow=False); top = 120
     paste(c, Image.fromarray(glowed(np.asarray(im))), 1260, top)
     d = ImageDraw.Draw(c, "RGBA"); band = 10 * 7
-    d.rectangle([1260 - im.width // 2 - 14, top - 8, 1260 + im.width // 2 + 14, top + band + 8], outline=(*ACCENT, 220), width=3)
+    ink = np.nonzero(view[:10].any(0))[0]; bx0 = (ink.min() - view.shape[1] / 2) * 7 if len(ink) else -60
+    bx1 = (ink.max() + 1 - view.shape[1] / 2) * 7 if len(ink) else 60
+    d.rectangle([1260 + bx0 - 16, top - 10, 1260 + bx1 + 16, top + band + 10], outline=(*ACCENT, 230), width=3)
     text(c, (170, 250), "Early rows freeze", 64, w="ultra"); text(c, (170, 330), "as evolution goes on", 64, w="ultra")
     text(c, (174, 500), "lifetime", 30, MUTED); text(c, (170, 535), f"{CONS[k]['fitness']}", 150, ACCENT, "ultra")
     text(c, (174, 730), "boxed: the first 10 rows, fixed from", 30, MUTED)

@@ -5,11 +5,19 @@
 Joel Dietz, Project Delphi. Draft, December 2026.
 
 - Paper: [`rulioorganism_aesthetics.pdf`](rulioorganism_aesthetics.pdf) (source: `rulioorganism_aesthetics.tex`)
-- 70-second summary video: [`videos/rulioorganism_summary.mp4`](videos/rulioorganism_summary.mp4)
+- Summary video (about 2 minutes): [`videos/rulioorganism_summary.mp4`](videos/rulioorganism_summary.mp4)
 
-Wolfram evolves simple five-colour cellular automata for long but finite life and calls the results
-*rulioorganisms*. Nothing in the evolution refers to beauty. We asked what makes people prefer some of these
-forms, in five forced-choice studies on Prolific (225 raters recruited, 202 analysed).
+Stephen Wolfram "evolves" simple cellular automata, rules on a grid that grow a pattern from a single cell, by keeping random changes that let the pattern live longer before it dies out. He calls the results rulioorganisms, and his essay borrows Darwin's phrase "endless forms most beautiful". Yet nothing in the process aims at beauty. So what, if anything, makes people find some of these forms beautiful?
+
+In five online studies, 225 people repeatedly chose the more beautiful of two forms. Evolved forms barely beat matched forms that were never evolved (53.5% of choices in our largest study, whose plan was written in advance), and not at all in a smaller colour version (47%). Forms picked to resemble one of Wolfram's own examples did no better than random ones, and simple image traits (holes, ragged edges, texture, colour, shape) moved choices by only a few points overall.
+
+One thing mattered a lot: symmetry. People chose a symmetric form over an asymmetric one about nine times in ten, including when both were versions of the same organism (92.5%), although our edits changed more than symmetry alone. Symmetry is built into these rules by the modeller, not produced by evolution: people's choices tracked that design choice far more than evolution. The studies were small and parts of the analysis exploratory; all data and code are public.
+
+| Evolution: keep any mutation that lives at least as long | Early rows freeze while the rest keeps changing |
+|---|---|
+| ![evolution](videos/gif/evolution.gif) | ![rows freeze](videos/gif/rows_freeze.gif) |
+| **Five engines, one organism, identical cell for cell** | **The same organism with and without symmetry: 92.5%** |
+| ![five engines](videos/gif/five_engines.gif) | ![same organism](videos/gif/same_organism_symmetry.gif) |
 
 | Contrast | Share choosing the first form |
 |---|---|
@@ -21,7 +29,7 @@ forms, in five forced-choice studies on Prolific (225 raters recruited, 202 anal
 | Same organism, symmetric vs. edited to break or create symmetry (n=18) | 92.5% |
 
 Read the paper for the caveats: small samples, plans committed to a repository but not filed with a public
-registry, a symmetry plan amended twice (once after seeing data), and edits in the last test that change
+registry, a symmetry plan amended three times (twice after seeing data), and edits in the last test that change
 more than symmetry.
 
 ## What is here

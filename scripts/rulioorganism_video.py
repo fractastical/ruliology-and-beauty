@@ -280,8 +280,8 @@ def s_conserve(t, dur):
     d.rectangle([1260 + bx0 - 16, top - 10, 1260 + bx1 + 16, top + band + 10], outline=(*ACCENT, 230), width=3)
     text(c, (170, 250), "Early rows freeze", 64, w="ultra"); text(c, (170, 330), "as evolution goes on", 64, w="ultra")
     text(c, (174, 500), "lifetime", 30, MUTED); text(c, (170, 535), f"{CONS[k]['fitness']}", 150, ACCENT, "ultra")
-    text(c, (174, 730), "boxed: the first 10 rows, fixed from", 30, MUTED)
-    text(c, (174, 772), "the second improvement onward", 30, MUTED)
+    text(c, (174, 730), "boxed: the first 10 rows, which soon", 30, MUTED)
+    text(c, (174, 772), "stop changing", 30, MUTED)
     text(c, (1260, top + rows * 7 + 30), "first 110 rows shown", 24, MUTED, anchor="ma")
     return c
 

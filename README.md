@@ -11,7 +11,7 @@ Stephen Wolfram "evolves" simple cellular automata, rules on a grid that grow a 
 
 In five online studies, 225 people repeatedly chose the more beautiful of two forms. Evolved forms barely beat matched forms that were never evolved (53.5% of choices in our largest study, whose plan was written in advance), and not at all in a smaller colour version (47%). Forms picked to resemble one of Wolfram's own examples did no better than random ones, and simple image traits (holes, ragged edges, texture, colour, shape) moved choices by only a few points overall.
 
-One thing mattered a lot: symmetry. People chose a symmetric form over an asymmetric one about nine times in ten, including when both were versions of the same organism (92.5%), although our edits changed more than symmetry alone. Symmetry is built into these rules by the modeller, not produced by evolution: people's choices tracked that design choice far more than evolution. The studies were small and parts of the analysis exploratory; all data and code are public.
+One thing mattered a lot: symmetry. People chose a symmetric form over an asymmetric one about nine times in ten, including when both were versions of the same organism (92.5%), although our edits changed more than symmetry alone. Symmetry is built into these rules by the modeller, not produced by evolution: people's choices tracked that design choice far more than evolution.
 
 | Evolution: keep any mutation that lives at least as long | Early rows freeze while the rest keeps changing |
 |---|---|

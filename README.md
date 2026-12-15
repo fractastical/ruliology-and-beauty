@@ -1,4 +1,4 @@
-# Ruliology and Beauty
+# Ruliology, Ruliobiology, and Beauty
 
 **In forced-choice tests, people strongly preferred the symmetric ones; evolution added little we could detect.**
 

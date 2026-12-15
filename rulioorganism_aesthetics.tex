@@ -15,7 +15,7 @@
 
 \delphisubtitle{In Forced-Choice Tests, People Strongly Preferred the Symmetric Ones; Evolution Added Little We Could Detect}
 
-\title{Ruliology and Beauty}
+\title{Ruliology, Ruliobiology, and Beauty}
 
 \author{Joel Dietz\\[3pt]
   \normalsize Project Delphi / California Institute of Machine Consciousness\\
@@ -57,7 +57,7 @@ Wolfram's \emph{ruliobiology} supplies such patterns~\cite{wolfram2024,wolfram20
   \label{fig:showcase}
 \end{figure}
 
-\paragraph{Contributions.} (1)~A Lean~4 definition of the symmetric model with proved lemmas, and six further implementations run side by side (C, NumPy, Rust, Wolfram Language, a GPU viewer, and an independent public one), which agree exactly wherever we compared them exactly, though not every pair of implementations was compared on every rule or image (Table~\ref{tab:impl} gives the scope of each check). Five of them grow one test organism identically, cell for cell (\nolinkurl{ports/engines_side_by_side.py}). (2)~Computational controls, several of which undercut our own first interpretations. (3)~Five human studies: two exploratory pilots, a matched study and a three-stage symmetry study with plans written before data collection (the symmetry plan amended three times: once before any data, once after stage~1, and once after stages~1--2 and before stage~3 data), and an exploratory colour pilot with a decision rule written in advance. (4)~An analysis of every image trait we measured against what random choosers would produce (Figure~\ref{fig:allfactors}). (5)~The rule of one of Wolfram's displayed organisms, decoded from his figure, and its position among our champions. An earlier draft of this paper argued that evolution produces beauty. Section~\ref{sec:corrections} lists what changed.
+\paragraph{Contributions.} (1)~A Lean~4 definition of the symmetric model with proved lemmas, and six further implementations run side by side (C, NumPy, Rust, Wolfram Language, a GPU viewer, and an independent public one, shimmeringvoid (Python)), which agree exactly wherever we compared them exactly, though not every pair of implementations was compared on every rule or image (Table~\ref{tab:impl} gives the scope of each check). Five of them grow one test organism identically, cell for cell (\nolinkurl{ports/engines_side_by_side.py}). (2)~Computational controls, several of which undercut our own first interpretations. (3)~Five human studies: two exploratory pilots, a matched study and a three-stage symmetry study with plans written before data collection (the symmetry plan amended three times: once before any data, once after stage~1, and once after stages~1--2 and before stage~3 data), and an exploratory colour pilot with a decision rule written in advance. (4)~An analysis of every image trait we measured against what random choosers would produce (Figure~\ref{fig:allfactors}). (5)~The rule of one of Wolfram's displayed organisms, decoded from his figure, and its position among our champions. An earlier draft of this paper argued that evolution produces beauty. Section~\ref{sec:corrections} lists what changed.
 
 \begin{figure}[H]
   \centering
@@ -111,7 +111,7 @@ NumPy (\nolinkurl{scripts/rulioorganism_reanalysis.py}) & Controls, searches, al
 Rust (\nolinkurl{ports/rulio-rs}) & Second engine and headless renderer & Lean: $5$ short lineages and $345$ developmental stages identical. C: re-evolving all $79$ champions ($2{,}000$ mutations) reproduces the stored rules and lifetimes. NumPy: $80$ second-pilot plates identical to the pixel (the $60$ scrambled and Class~III plates not rebuilt) \\
 Wolfram Language (\nolinkurl{ports/wolfram}) & Port in the essay's own language & Rust: under the open-source Mathics3 interpreter (not Mathematica), $9$ of the $10$ quick self-test checks match (random stream, orbit table, a $60$-mutation lineage, a $271$-step organism's grid, and its plate's dimensions and live-cell count); the tenth, a $300$-mutation asymmetric lineage, stopped at Mathics3's iteration limit and is untested (\nolinkurl{ports/wolfram/selftest_mathics.log}) \\
 Makepad GPU viewer (Rust) & Interactive display & Rust plates: identical pixels in $7$ of $9$ views (all $6$ with nearest-neighbour sampling and the smoothed view at one pixel per cell); the $2$ smoothed, magnified views differ, as smoothing must. Study plates: identical pixels in the $4$ views compared \\
-Independent Python (\nolinkurl{shimmeringvoid/ruliobiology}) & Written by others from the essay & All $521$ study rules: identical lifetimes and cells; its own evolution gives a similar lifetime distribution \\
+shimmeringvoid (Python; independent, \nolinkurl{shimmeringvoid/ruliobiology}) & Written by others from the essay & All $521$ study rules: identical lifetimes and cells; its own evolution gives a similar lifetime distribution \\
 \bottomrule
 \end{tabular}
 \caption{\textbf{Versions of the model and how they agree.} Reports: \nolinkurl{ports/crosscheck_report.json}, \nolinkurl{ports/wolfram/selftest_mathics.log}, \nolinkurl{ports/makepad_report.json}, \nolinkurl{ports/crosscheck_shimmeringvoid.json}. The scrambled and Class~III plates of the second pilot use NumPy's random generator, which the Rust port does not reimplement, so they were not rebuilt.}

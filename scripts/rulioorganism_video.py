@@ -169,10 +169,11 @@ def s_open(t, dur):
     c = canvas(); rows = int(HERO.height * (0.18 + 0.82 * ease(t / (dur * 0.85))))   # never an empty first frame
     top = max(0, rows - 960); view = HERO.crop((0, top, HERO.width, max(top + 1, rows)))
     paste(c, view, 1330, 60)
-    text(c, (170, 400), "Ruliology", 128, w="ultra")
-    text(c, (170, 540), "and Beauty", 128, w="ultra")
-    text(c, (176, 720), "What do people find beautiful", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
-    text(c, (176, 772), "in evolved cellular automata?", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
+    text(c, (170, 290), "Ruliology,", 118, w="ultra")
+    text(c, (170, 420), "Ruliobiology,", 118, w="ultra")
+    text(c, (170, 550), "and Beauty", 118, w="ultra")
+    text(c, (176, 740), "What do people find beautiful", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
+    text(c, (176, 792), "in evolved cellular automata?", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     return c
 
 LIN_IMG = [org(grid(s["genome"], 400), 1, glow=False) for s in LINEAGE]
@@ -192,7 +193,7 @@ def s_evolve(t, dur):
     text(c, (174, 880), "Nothing here aims at beauty.", 30, MUTED, alpha=ease((t - dur * 0.5) / 1.0))
     return c
 
-ENG_NAMES = [("rust", "Rust"), ("lean", "Lean 4"), ("python", "Python"), ("wolfram", "Wolfram Language"), ("indep", "Independent")]
+ENG_NAMES = [("rust", "Rust"), ("lean", "Lean 4"), ("python", "Python (ours)"), ("wolfram", "Wolfram Language"), ("indep", "shimmeringvoid (Python)")]
 ENG_IMG = {k: org(ENG[k], 3) for k, _ in ENG_NAMES}
 def s_engines(t, dur):
     c = canvas(); fr = ease(t / (dur * 0.62))
@@ -317,7 +318,7 @@ def s_end(t, dur):
     c.paste(STRIP.crop((off, 0, off + W, 640)), (0, 440))
     text(c, (W // 2, 120), "Symmetry is built into the rules by the modeller.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
     text(c, (W // 2, 210), "People's choices tracked it far more than evolution.", 52, ACCENT, "ultra", "ma", alpha=ease((t - 2.4) / 1.0))
-    text(c, (W // 2, 330), "Ruliology and Beauty  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
+    text(c, (W // 2, 330), "Ruliology, Ruliobiology, and Beauty  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
     return c
 
 SCENES = [
@@ -351,12 +352,13 @@ def main():
         td = Path(td); parts, durs = [], []
         for i, (_, line, mn) in enumerate(SCENES):
             rec = [VOICE_DIR / f"scene_{i:02d}.{ext}" for ext in ("wav", "m4a", "aiff", "mp3") if VOICE_DIR and (VOICE_DIR / f"scene_{i:02d}.{ext}").exists()]
-            if rec: a = rec[0]
+            fx = ""
+            if rec: a = rec[0]; fx = "bass=g=6:f=140:w=0.7,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200,alimiter=limit=0.9,"   # warmer recorded voice
             else: a = td / f"a{i}.aiff"; subprocess.run(["say", "-v", VOICE, "-r", str(RATE), "-o", str(a), line], check=True)
             ad = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(a)],
                                       capture_output=True, text=True, check=True).stdout)
             dur = max(mn, ad + 0.6); durs.append(dur); w = td / f"a{i}.wav"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", f"adelay=300|300,apad,atrim=0:{dur:.3f}",
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", f"{fx}adelay=300|300,apad,atrim=0:{dur:.3f}",
                             "-ar", "48000", "-ac", "1", str(w)], check=True)
             parts.append(w); print(f"scene {i}: {dur:.1f}s (speech {ad:.1f}s)", flush=True)
         (td / "al.txt").write_text("".join(f"file '{p}'\n" for p in parts))

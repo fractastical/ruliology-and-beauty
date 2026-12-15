@@ -1,6 +1,6 @@
-# Ruliology, Ruliobiology, and Beauty
+# Blind Evolution Does Not Produce Beauty
 
-**Symmetry Is the Main Driver, and Blind Evolution Does Not Produce It.**
+**The Example of Ruliobiology.**
 
 Joel Dietz, Project Delphi. Draft, December 2026.
 

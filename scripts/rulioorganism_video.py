@@ -169,9 +169,10 @@ def s_open(t, dur):
     c = canvas(); rows = int(HERO.height * (0.18 + 0.82 * ease(t / (dur * 0.85))))   # never an empty first frame
     top = max(0, rows - 960); view = HERO.crop((0, top, HERO.width, max(top + 1, rows)))
     paste(c, view, 1330, 60)
-    text(c, (170, 290), "Ruliology,", 118, w="ultra")
-    text(c, (170, 420), "Ruliobiology,", 118, w="ultra")
-    text(c, (170, 550), "and Beauty", 118, w="ultra")
+    text(c, (170, 260), "Blind evolution", 112, w="ultra")
+    text(c, (170, 385), "does not produce", 112, w="ultra")
+    text(c, (170, 510), "beauty", 112, w="ultra")
+    text(c, (176, 660), "the example of ruliobiology", 40, ACCENT)
     text(c, (176, 740), "What do people find beautiful", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     text(c, (176, 792), "in evolved cellular automata?", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     return c
@@ -320,7 +321,7 @@ def s_end(t, dur):
     c.paste(STRIP.crop((off, 0, off + W, 640)), (0, 440))
     text(c, (W // 2, 120), "Symmetry is built into the rules by the modeller.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
     text(c, (W // 2, 210), "People's choices tracked it far more than evolution.", 52, ACCENT, "ultra", "ma", alpha=ease((t - 2.4) / 1.0))
-    text(c, (W // 2, 330), "Ruliology, Ruliobiology, and Beauty  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
+    text(c, (W // 2, 330), "Blind Evolution Does Not Produce Beauty  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
     return c
 
 SCENES = [

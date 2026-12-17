@@ -18,7 +18,7 @@ least as long as its narration.
 import json, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import ImageOps, Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -169,9 +169,9 @@ def s_open(t, dur):
     c = canvas(); rows = int(HERO.height * (0.18 + 0.82 * ease(t / (dur * 0.85))))   # never an empty first frame
     top = max(0, rows - 960); view = HERO.crop((0, top, HERO.width, max(top + 1, rows)))
     paste(c, view, 1330, 60)
-    text(c, (170, 260), "Blind evolution", 112, w="ultra")
-    text(c, (170, 385), "did not produce", 112, w="ultra")
-    text(c, (170, 510), "beauty here", 112, w="ultra")
+    text(c, (170, 260), "Does evolution", 112, w="ultra")
+    text(c, (170, 385), "produce", 112, w="ultra")
+    text(c, (170, 510), "beauty?", 112, w="ultra")
     text(c, (176, 660), "the example of ruliobiology", 40, ACCENT)
     text(c, (176, 740), "What do people find beautiful", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     text(c, (176, 792), "in evolved cellular automata?", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
@@ -296,8 +296,21 @@ def s_matched(t, dur):
         text(c, (176, 440 + i * 52), line, 34, TXT, alpha=ease((t - 0.8 - i * 0.4) / 0.6))
     return c
 
+_ARGUS = None
+def argus_mask(h):
+    """Darwin's Argus pheasant (Descent of Man, 2nd ed., 1874, fig. 52; public domain), as light lines on dark."""
+    global _ARGUS
+    if _ARGUS is None:
+        g = Image.open(ROOT / "figures/darwin1874_argus.png").convert("L")
+        _ARGUS = ImageOps.invert(g.resize((int(g.width * h / g.height), h), Image.LANCZOS))
+    return _ARGUS
+
 def s_darwin(t, dur):
     c = canvas(); ghost(c, t, 7)
+    m = argus_mask(660)
+    a = ease((t - 0.2) / 1.2) * 0.85
+    c.paste(Image.new("RGB", m.size, TXT), (W - m.width - 120, 230), m.point(lambda v: int(v * a)))
+    text(c, (W - 120, 905), "Argus pheasant, Darwin, Descent of Man, 1874", 22, MUTED, anchor="ra", alpha=a)
     text(c, (170, 200), "Where evolution does make beauty", 64, w="ultra")
     q = ["\u201cfemale birds, by selecting, during thousands of generations,",
          "the most melodious or beautiful males, according to their",
@@ -334,7 +347,7 @@ def s_end(t, dur):
     c.paste(STRIP.crop((off, 0, off + W, 640)), (0, 440))
     text(c, (W // 2, 120), "Symmetry is built into the rules by the modeller.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
     text(c, (W // 2, 210), "People's choices tracked it far more than evolution.", 52, ACCENT, "ultra", "ma", alpha=ease((t - 2.4) / 1.0))
-    text(c, (W // 2, 330), "Blind Evolution Did Not Produce Beauty Here  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
+    text(c, (W // 2, 330), "Does Evolution Produce Beauty?  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
     return c
 
 SCENES = [

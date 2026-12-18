@@ -319,7 +319,6 @@ def s_darwin(t, dur):
         text(c, (176, 360 + i * 58), line, 40, TXT, alpha=ease((t - 0.5) / 0.8))
     text(c, (176, 560), "Darwin, On the Origin of Species, 1859, ch. 4", 28, MUTED, alpha=ease((t - 0.9) / 0.8))
     text(c, (176, 720), "Beauty builds up when something chooses it.", 46, ACCENT, "regular", alpha=ease((t - 2.2) / 0.8))
-    text(c, (176, 790), "Here nobody chose for looks; symmetry was built in.", 36, TXT, alpha=ease((t - 3.2) / 0.8))
     return c
 
 def s_lit(t, dur):
@@ -335,7 +334,7 @@ def s_lit(t, dur):
     return c
 
 STRIP = None
-def s_end(t, dur):
+def gallery(c, t):
     global STRIP
     if STRIP is None:
         ims = [fit(g, 600, 420) for g in GALLERY]; wsum = sum(i.width for i in ims) + 60 * len(ims)
@@ -343,27 +342,41 @@ def s_end(t, dur):
         for rep in range(2):
             for im in ims: STRIP.paste(im, (x, 640 - im.height)); x += im.width + 60
         STRIP = Image.blend(Image.new("RGB", STRIP.size, tuple(BG)), STRIP, 0.8)
-    c = canvas(); off = int(t * 55) % (STRIP.width // 2)
+    off = int(t * 55) % (STRIP.width // 2)
     c.paste(STRIP.crop((off, 0, off + W, 640)), (0, 440))
+
+def s_builtin(t, dur):
+    c = canvas(); gallery(c, t)
     text(c, (W // 2, 120), "Symmetry is built into the rules from the start.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
-    text(c, (W // 2, 210), "People's choices tracked it far more than evolution.", 52, ACCENT, "ultra", "ma", alpha=ease((t - 2.4) / 1.0))
-    text(c, (W // 2, 330), "Does Blind Evolution Produce Beauty?  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
+    text(c, (W // 2, 210), "The one strong preference came from the design, not from evolution.", 44, ACCENT, "regular", "ma", alpha=ease((t - 2.0) / 1.0))
     return c
 
-SCENES = [
-    (s_open, "What do people find beautiful in evolved cellular automata? We tested it.", 5.5),
-    (s_evolve, "Stephen Wolfram evolves simple rules for long but finite life. Keep each random change to the rule if the pattern then lives at least as long, and a rulioorganism grows. Nothing aims at beauty.", 9),
-    (s_conserve, "As evolution goes on, the first rows freeze early while everything below keeps changing, much as Wolfram describes.", 7),
-    (s_engines, "We built the model in five engines. All five grow the same organism, cell for cell.", 7),
-    (s_choice, "Then two hundred and twenty-five people chose the more beautiful of two forms.", 6),
-    (s_matched, "For a fair test, each evolved organism was paired with a rule nobody evolved, matched in lifetime, width and ink.", 7.5),
-    (s_evidence, "Evolved forms barely beat matched, unevolved ones, fifty-three percent, and not at all in colour. Wolfram-like picks added little.", 8),
-    (s_traits, "Holes, ragged edges, busy texture, colour, shape: each moved choices by a few points at most.", 6.5),
-    (s_sym, "But symmetric organisms won nine times in ten, even against asymmetric ones that stood upright.", 7),
-    (s_same, "Even for the same organism, mirrored, or with its symmetry broken, ninety-two percent chose the symmetric version.", 8),
-    (s_lit, "That fits decades of research: people tend to prefer symmetry, in patterns, shapes and faces. But not everyone, and not for every kind of image.", 8.5),
-    (s_darwin, "Darwin saw where evolution does make beauty: female birds choosing the most beautiful males, over thousands of generations. Beauty builds up when something chooses it. In our model, nobody chose for looks; symmetry was built in from the start.", 10),
-    (s_end, "Symmetry is built into these rules from the start. In our tests, people's choices tracked that design choice far more than evolution.", 9),
+def s_question(t, dur):
+    c = canvas(); gallery(c, t + 40)
+    text(c, (W // 2, 110), "Nearly everyone agreed about symmetry.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
+    text(c, (W // 2, 200), "Is beauty more fundamental than the eye of the beholder?", 48, ACCENT, "regular", "ma", alpha=ease((t - 3.5) / 1.0))
+    return c
+
+def s_end(t, dur):
+    c = canvas(); gallery(c, t + 80)
+    text(c, (W // 2, 90), "Does Blind Evolution Produce Beauty?", 72, TXT, "ultra", "ma", alpha=ease(t / 1.0))
+    text(c, (W // 2, 200), "The Example of Ruliobiology", 44, ACCENT, "regular", "ma", alpha=ease((t - 0.8) / 1.0))
+    text(c, (W // 2, 300), "Full paper on alphaXiv  \u00b7  github.com/fractastical/ruliology-and-beauty", 30, MUTED, anchor="ma", alpha=ease((t - 1.8) / 1.0))
+    return c
+
+SCENES = [   # narration: videos/NARRATION.md; "" = music only
+    (s_open, "", 4.5),
+    (s_darwin, "Darwin suggested that evolution isn't only about survival. Beauty can drive it too: female birds choosing the most beautiful males, over thousands of generations.", 9),
+    (s_evolve, "Stephen Wolfram's new ruliobiology evolves organisms made of simple mathematical rules, and borrows Darwin's phrase, endless forms most beautiful.", 9),
+    (s_engines, "", 6.5),
+    (s_choice, "But his evolution only rewards living longer. Nothing in it aims at beauty. So we asked: what makes people find these forms beautiful?", 8),
+    (s_evidence, "We ran five studies with two hundred and twenty-five people. Evolution added very little.", 6),
+    (s_sym, "Only one thing had a large effect: symmetry. People chose the symmetric form about nine times in ten.", 7),
+    (s_same, "But symmetry isn't produced by the evolution. It's built into the rules from the start, and Wolfram hand-picks which forms to show.", 8),
+    (s_builtin, "So here, the one strong preference came from how the model was designed, not from evolution.", 6),
+    (s_traits, "", 6),
+    (s_question, "Nearly everyone agreed about symmetry, while nothing else people liked held up across studies. Could it be that beauty is something more fundamental than the eye of the beholder?", 9),
+    (s_end, "See the full paper on alphaXiv: Does Blind Evolution Produce Beauty? The Example of Ruliobiology.", 7),
 ]
 
 def pad_music(seconds, path, sr=48000):
@@ -384,6 +397,8 @@ def main():
             rec = [VOICE_DIR / f"scene_{i:02d}.{ext}" for ext in ("wav", "m4a", "aiff", "mp3") if VOICE_DIR and (VOICE_DIR / f"scene_{i:02d}.{ext}").exists()]
             fx = ""
             if rec: a = rec[0]; fx = "bass=g=6:f=140:w=0.7,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200,alimiter=limit=0.9,"   # warmer recorded voice
+            elif not line:
+                a = td / f"a{i}.wav"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "0.5", str(a)], check=True)
             else: a = td / f"a{i}.aiff"; subprocess.run(["say", "-v", VOICE, "-r", str(RATE), "-o", str(a), line], check=True)
             ad = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(a)],
                                       capture_output=True, text=True, check=True).stdout)

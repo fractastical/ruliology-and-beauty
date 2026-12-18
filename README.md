@@ -13,7 +13,7 @@ In five online studies, 225 people took part (202 analysed after exclusions) and
 
 One thing mattered a lot: symmetry. In a follow-up study of three small stages (8, 19 and 18 raters analysed), the later ones designed after seeing earlier results, people chose a symmetric form over an asymmetric one about nine times in ten, and they preferred the symmetric version under both of our edits to the same organism (92.5% of choices), though the edits also changed width, density and alignment, so symmetry itself was not isolated. We did not test Darwin's question, whether beauty can drive evolution; we tested its converse, whether blind selection for long life produces forms people prefer, and found that it added little. The one strong preference was for the symmetric forms; in this model symmetry is built into the rules by the model's design rather than produced by evolution.
 
-| Evolution: keep any mutation that lives at least as long | Early rows freeze while the rest keeps changing |
+| Evolution: keep each random change to the rule if the pattern then lives at least as long | Early rows freeze while the rest keeps changing |
 |---|---|
 | ![evolution](videos/gif/evolution.gif) | ![rows freeze](videos/gif/rows_freeze.gif) |
 | **Five engines, one organism, identical cell for cell** | **The same organism with and without symmetry: 92.5%** |

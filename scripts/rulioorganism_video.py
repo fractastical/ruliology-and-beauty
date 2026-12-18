@@ -352,7 +352,7 @@ def s_end(t, dur):
 
 SCENES = [
     (s_open, "What do people find beautiful in evolved cellular automata? We tested it.", 5.5),
-    (s_evolve, "Stephen Wolfram evolves simple rules for long but finite life. Keep any mutation that lives at least as long, and a rulioorganism grows. Nothing aims at beauty.", 9),
+    (s_evolve, "Stephen Wolfram evolves simple rules for long but finite life. Keep each random change to the rule if the pattern then lives at least as long, and a rulioorganism grows. Nothing aims at beauty.", 9),
     (s_conserve, "As evolution goes on, the first rows freeze early while everything below keeps changing, much as Wolfram describes.", 7),
     (s_engines, "We built the model in five engines. All five grow the same organism, cell for cell.", 7),
     (s_choice, "Then two hundred and twenty-five people chose the more beautiful of two forms.", 6),

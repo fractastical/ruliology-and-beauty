@@ -66,7 +66,7 @@ Wolfram's \emph{ruliobiology} supplies such patterns~\cite{wolfram2024,wolfram20
 \end{figure}
 
 % ============================================================================
-\section{Model and What Is Proved About It}
+\section{The Model}
 \label{sec:model}
 \label{sec:substrate}
 
@@ -88,49 +88,7 @@ A lineage starts from the all-empty rule and attempts $N$ random point mutations
   \label{fig:evolution}
 \end{figure}
 
-\subsection{Lean theorems and their scope}
-\texttt{Ruliobiology.lean} defines this model and proves the following, with no \texttt{sorry} and no added axioms:
-\begin{enumerate}
-  \item \textbf{Counting} (\texttt{triples\_count}, \texttt{orbit\_count}, \texttt{orbitIndex\_surjective}): there are $125$ neighbourhoods and $75$ reflection classes.
-  \item \textbf{Symmetry, one step} (\texttt{step\_reverse}, \texttt{step\_palindrome}): a symmetric rule maps a palindromic row to a palindromic row before trimming. The extension to every trimmed row of a pattern is immediate informally but is not a theorem in the file.
-  \item \textbf{Width and extinction} (\texttt{lightcone\_seed}, \texttt{step\_void}): every row reached within $n$ steps of a one-cell seed has at most $2n+1$ cells (so row $t$ has at most $2t+1$), and, for a rule that maps three blank cells to blank (every genome in this model does), an empty row stays empty.
-  \item \textbf{Neutral mutations} (\texttt{develop\_congr}, \texttt{develop\_genome\_congr}): changing entries that development never reads leaves the pattern unchanged. (The genome form also asks two genomes to agree on the entry for three blank cells whenever that neighbourhood occurs in the windows development reads, although the rule ignores it, so it is slightly narrower than this sentence.)
-  \item \textbf{Acceptance} (\texttt{ratchet\_ge}, \texttt{ratchet\_telescopes}): the acceptance function never returns a lower fitness than its input. These lemmas are about that function; no theorem connects them to a whole evolutionary run.
-\end{enumerate}
-A further lemma, \texttt{win\_interior}, says that within one step, for rows of at least four cells, only the two output cells at each end of a row can depend on what lies beyond it. Only the symmetry lemma needs a symmetric rule; the extinction lemma needs a quiescent rule (blank stays blank); the width, neutral-mutation, and acceptance lemmas hold for any rule. No asymmetric run, measurement, plate, or claim about beauty was checked in Lean.
-
-\paragraph{Implementation checks.} The sweep uses a C implementation called from Python. For five symmetric lineages (seeds $1,2,3,7,11$; $300$ mutations; $T_{\max}=400$) its final rule, fitness history, and increases in lifetime matched the Lean program exactly; this C--Lean comparison is our attestation and is not in the saved reports, which record the Rust port matching Lean on the same five seeds and settings. This is a regression test on short runs; the $200$ lineages reported below, at $2{,}000$ mutations and $T_{\max}=1{,}500$, were not run in Lean. We also grew every stored symmetric champion and finite unselected control rule ($79$ champions and $442$ unselected rules, some of the latter never shown to raters; asymmetric, Class~III, scrambled and edited images were not included) in an independent public Python implementation written from Wolfram's essay (\nolinkurl{shimmeringvoid/ruliobiology}, commit \texttt{1197250}) with the same cap: all $521$ lifetimes and every cell of every pattern agree. Forty fresh lineages evolved with that implementation's own code and our settings reached a median lifetime of $772$, against $820$ for our $100$ (Mann--Whitney $p=0.31$; their random-number streams differ, so lineages do not correspond one to one). The stored symmetric rules behind the champion and unselected plates therefore develop the same way in an implementation we did not write; this check does not cover the asymmetric, edited, scrambled or Class~III images, or our rendering of plates (\nolinkurl{ports/crosscheck_shimmeringvoid.py}).
-
-\paragraph{Implementations side by side.} We kept several independent versions of the model running in parallel, each checked against another, (Table~\ref{tab:impl}). Agreement is exact wherever it is claimed: identical lifetimes, identical cells, or identical pixels, not approximate statistics; but each check covers a stated set of rules or images, not every result in the paper.
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
-\toprule
-\delphiheaderrow\textbf{Implementation} & \textbf{Role} & \textbf{Checked against, and result} \\
-\midrule
-Lean~4 (\nolinkurl{Ruliobiology.lean}) & Definition; proved lemmas & Reference for the others \\
-C engine called from Python & The $200$-lineage sweep & Lean: $5$ short lineages identical (Section~\ref{sec:model}; check not in the reports below). Rust: the $79$ stored champion rules and lifetimes it produced are reproduced exactly \\
-NumPy (\nolinkurl{scripts/rulioorganism_reanalysis.py}) & Controls, searches, all study plates & Rust: $20$ asymmetric lineages identical \\
-Rust (\nolinkurl{ports/rulio-rs}) & Second engine and headless renderer & Lean: $5$ short lineages and $345$ developmental stages identical. C: re-evolving all $79$ champions ($2{,}000$ mutations) reproduces the stored rules and lifetimes. NumPy: $80$ second-pilot plates identical to the pixel (the $60$ scrambled and Class~III plates not rebuilt) \\
-Wolfram Language (\nolinkurl{ports/wolfram}) & Port in the essay's own language & Rust: under the open-source Mathics3 interpreter (not Mathematica), $9$ of the $10$ quick self-test checks match (random stream, orbit table, a $60$-mutation lineage, a $271$-step organism's grid, and its plate's dimensions and live-cell count); the tenth, a $300$-mutation asymmetric lineage, stopped at Mathics3's iteration limit and is untested (\nolinkurl{ports/wolfram/selftest_mathics.log}) \\
-Makepad GPU viewer (Rust) & Interactive display & Rust plates: identical pixels in $7$ of $9$ views (all $6$ with nearest-neighbour sampling and the smoothed view at one pixel per cell); the $2$ smoothed, magnified views differ, as smoothing must. Study plates: identical pixels in the $4$ views compared \\
-shimmeringvoid (Python; independent, \nolinkurl{shimmeringvoid/ruliobiology}) & Written by others from the essay & All $521$ study rules: identical lifetimes and cells; its own evolution gives a similar lifetime distribution \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{Versions of the model and how they agree.} Reports: \nolinkurl{ports/crosscheck_report.json}, \nolinkurl{ports/wolfram/selftest_mathics.log}, \nolinkurl{ports/makepad_report.json}, \nolinkurl{ports/crosscheck_shimmeringvoid.json}. The scrambled and Class~III plates of the second pilot use NumPy's random generator, which the Rust port does not reimplement, so they were not rebuilt.}
-\label{tab:impl}
-\end{table}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\textwidth]{rulio_still_engines.png}
-  \caption{\textbf{Five engines, one organism.} The same $271$-step organism grown by the Rust port, the Lean~4 program, our Python version, the Wolfram Language port and shimmeringvoid (Python); the five grids are identical cell for cell (\nolinkurl{ports/engines_side_by_side.json}).}
-  \label{fig:engines}
-\end{figure}
-
+\paragraph{Proofs and implementations.} A Lean~4 definition of the model with proved lemmas, and six further implementations that agree exactly wherever we compared them exactly, are described in Appendix~\ref{app:impl}.
 
 % ============================================================================
 \section{Why One Might Expect a Link}
@@ -180,7 +138,7 @@ Bounded Form &
   Finite light cone (\texttt{lightcone\_seed}) + extinction before the cap \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Candidate links between empirical aesthetics and measures used here.} Columns 3 and 4 list candidate measures and interpretations; Section~\ref{sec:pilot} shows that several do not behave as this table anticipated.}
+\caption{\textbf{Candidate links between empirical aesthetics and measures used here.} Columns 3 and 4 list candidate measures and interpretations; Appendix~\ref{sec:pilot} shows that several do not behave as this table anticipated.}
 \label{tab:mapping}
 \end{table}
 
@@ -199,69 +157,6 @@ We drafted four hypotheses. None was registered, so readers cannot verify that t
 \end{enumerate}
 
 \noindent\textbf{Status.} \emph{H1 is not supported}: the Class~III contrast is not significant in either pilot, the short-lived contrast is confounded by image scale, and evolved patterns were not preferred to lifetime-matched unselected ones in colour (Section~\ref{sec:colour}). \emph{H2 is untested as stated}: no asymmetric Class~III condition was shown, so there is no interaction to estimate; but symmetric organisms were strongly preferred to asymmetric ones, and to edited asymmetric versions of themselves, in the symmetry study (Section~\ref{sec:symmetry}). \emph{H3 is untested}: no held-out prediction was made; in the exploratory trait analysis of Section~\ref{sec:traits}, pooled estimates for measures other than symmetry were within a few points of one half, while single studies showed larger effects that did not repeat. \emph{H4 is untested}: no biological or textile images were measured. Later studies asked their own questions, labelled M1--M2 (matched study) and S1 (symmetry study).
-
-% ============================================================================
-\section{Computational Results}
-\label{sec:pilot}
-
-\subsection{Patterns and controls}
-We evolved $100$ symmetric and $100$ asymmetric lineages (\nolinkurl{scripts/rulioorganism_aesthetics_pilot.py}; results in the file \nolinkurl{data/rulioorganism_aesthetics_pilot.json}, with SHA-256 prefix \texttt{966824e7a4404669}). Added controls are in \nolinkurl{scripts/rulioorganism_reanalysis.py}.
-\begin{itemize}
-  \item \textbf{Symmetric champions} ($n=79$): final patterns of symmetric lineages with $L \ge 300$ and width at least $16$ cells; the width gate is applied by the sweep script.
-  \item \textbf{Asymmetric champions} ($n=57$): the same for rules without the symmetry constraint.
-  \item \textbf{Short-lived} ($n=52$): the first pattern with $10 \le L < 50$ in a symmetric lineage, kept only if it is at least $8$ cells wide and $10$ rows tall; if that first pattern is too narrow, the lineage contributes none, rather than its next one. Most come from lineages that also supply a champion, so the two groups are not independent.
-  \item \textbf{Class~III} ($n=79$): random symmetric rules still alive at row $500$, \emph{also} required to have perturbation spread $\ge 0.35$, width $\ge 80$, compressed size $K/n \ge 0.45$ bits per cell (as for $\Delta K_{\mathrm{struct}}$ below), and Shannon entropy of cell colours $\ge 1$ bit. They are cut off at row $500$ and are much wider than champions (typically $1{,}001$ cells, the most possible at row $500$, against $103$). We keep the label ``Class~III'' for convenience; it names a screen, not a verified class. The Class~III plates shown to people were generated separately by the stimulus scripts, screened only on survival, width, and spread.
-  \item \textbf{Unscreened} ($n=79$): random symmetric rules alive at row $500$, with no further screen.
-  \item \textbf{Micro-scramble} ($n=79$): champions with the colours of filled cells shuffled. Which cells are filled does not change, so every measure computed from filled cells is identical \emph{by construction}.
-\end{itemize}
-Champions are selected on lifetime and Class~III on spread, so differences between them partly reflect how they were chosen. We therefore describe these groups rather than test hypotheses with them.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{rulioorganism_aesthetics_gallery.png}
-  \caption{\textbf{Example patterns, in colour (top) and the greys used in the pilots (bottom).} \textbf{(A)}~Short-lived ($L=34$). \textbf{(B)}~Symmetric champion ($L=1{,}494$). \textbf{(C)}~Asymmetric champion ($L=1{,}483$). \textbf{(D)}~Class~III, cut off at row $500$. Tall patterns show only their first rows. Panel titles were written by the original sweep script and are informal: ``Class~IV'', ``unbounded'', and ``tumour'' are not claims we test or support, and ``void'' is the row-gap fraction of Section~\ref{sec:measures}.}
-  \label{fig:gallery}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.15}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-\delphiheaderrow\textbf{Group} & $n$ & $\Delta K_{\mathrm{struct}}$ & \textbf{Spread} $\delta$ & $D_B$ & \textbf{Slope} $\alpha$ & \textbf{Row gap \%} \\
-\midrule
-Symmetric champions & 79 & $0.329 \pm 0.184$ & $0.352 \pm 0.196$ & $1.797 \pm 0.059$ & $1.039 \pm 0.089$ & $44.9 \pm 10.6$ \\
-Asymmetric champions & 57 & $0.190 \pm 0.129$ & $0.345 \pm 0.147$ & $1.698 \pm 0.072$ & $1.042 \pm 0.057$ & $35.3 \pm 8.1$ \\
-Short-lived & 52 & $0.094 \pm 0.123$ & $0.086 \pm 0.129$ & $1.786 \pm 0.122$\textsuperscript{a} & $1.239 \pm 0.125$\textsuperscript{a} & $22.4 \pm 9.6$ \\
-Class~III (screened) & 79 & $0.262 \pm 0.123$ & $0.627 \pm 0.101$\textsuperscript{b} & $1.991 \pm 0.017$ & $0.611 \pm 0.115$ & $20.9 \pm 7.8$ \\
-\bottomrule
-\end{tabular}}
-\caption{\textbf{Measurements by group (mean $\pm$ SD).} $\Delta K_{\mathrm{struct}}$ is the compressed size in bits per cell of one micro-scramble minus that of the original, using the smallest of DEFLATE, bzip2, and LZMA. The sweep obtains it through an external package as Shannon entropy minus ``high-order entropy'', which by that package's definition equals compressed bits per cell. The micro-scramble group has no value of its own and is omitted. $\alpha$ is computed from the filled/empty image, as in Section~\ref{sec:measures}. \textsuperscript{a}Only $5$ ($D_B$) and $3$ ($\alpha$) short-lived patterns are large enough to measure; compressed size is also unreliable on grids this small. \textsuperscript{b}Screened to be at least $0.35$.}
-\label{tab:pilot}
-\end{table}
-
-\subsection{What the measures do and do not show}
-\label{sec:measures}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{rulioorganism_controls.png}
-  \caption{\textbf{Two first impressions that did not survive controls.} One dot per pattern (A) or lineage (B); bars are medians. \textbf{(A)}~The spectral band holds most champions, but it also holds asymmetric champions and champions with their rows shuffled. \textbf{(B)}~Symmetric rules outlive asymmetric ones at equal total mutations, but not significantly at equal mutations per entry. Grouping entries at random into the same number of classes does not help.}
-  \label{fig:controls}
-\end{figure}
-
-\textbf{Spectral slope.} $\alpha$ is the slope of the radially averaged amplitude spectrum of the filled/empty image, after a Hann window, using at most the first $512$ rows and central $512$ columns; the sweep and the reanalysis use the same procedure. It is not directly comparable to published slopes, which come from luminance photographs. Champions have $\alpha = 1.04$, with $85\%$ in $[0.95,1.35]$, a range we chose around values reported for natural scenes and art. The share depends on the band: in $[1.0,1.3]$ it is $65\%$ for champions and $91\%$ for row-shuffled copies. Screened Class~III has none. But asymmetric champions fall in the range more often ($96\%$), as do champions with every row shuffled ($95\%$); filling the champion's outline solid takes it out ($13\%$; Figure~\ref{fig:controls}A). Any roughly half-filled narrow shape may do. Among the plates people rated, slope did not predict preference in the expected way: steeper slopes went with slightly \emph{lower} choice rates ($\rho=-0.25$). We did not analyse natural images with this code. $68$ of $79$ champions are taller than $512$ rows; using all rows gives the same mean ($1.04$).
-
-\textbf{Compressible structure.} All $79$ champions compress better than micro-scrambles of themselves. Recomputing with standard compressors and five scrambles per pattern, without the external package, gives the same mean gain ($0.329$ bits per cell; scramble-to-scramble SD $0.006$). This is not special to champions: unscreened random rules alive at row $500$, recomputed the same way, show a slightly larger gain ($0.354$; Mann--Whitney $p=0.91$). Screened Class~III patterns were not stored, so they can be compared only through the sweep's own values, which give a similar gain ($0.262$ against the sweep's $0.329$ for champions; $p=0.19$).
-
-\textbf{Perturbation spread.} Champions sit between the other groups on average, but range from $0$ to $0.67$ and overlap both. The measure flips one cell in one row and looks $30$ rows later. It does not show that the dynamics are critical, and Class~III was screened on it.
-
-\textbf{Gaps.} The \emph{row-gap fraction}, the share of empty cells between each row's first and last filled cell, rises with lifetime in the symmetric lineages ($22\%$ for $L<50$ to $47\%$ for $L\ge1{,}000$). These bins pool successive patterns from the same lineages, so they are not independent. It counts open notches as well as holes. Counting only fully enclosed empty cells gives $38\%$ in champions, $30\%$ in asymmetric champions, and $15\%$ in unscreened random rules.
-
-\textbf{Fractal dimension.} We expected $D_B$ between $1.3$ and $1.5$, the range preferred in some studies of fractal images~\cite{spehar2003}. No champion fell in it (mean $1.80$). The prediction failed.
-
-\textbf{Symmetry and lifetime.} At $2{,}000$ mutations, symmetric lineages reach a median lifetime of $820$ against $405$ for asymmetric ones. Asymmetric rules have more entries to mutate ($124$ against $74$). Giving them the same number of mutations per entry, about $27$ ($3{,}351$ in total), raises their median to $736.5$, and the difference is no longer significant ($p=0.45$). Yet grouping the $124$ entries at random into $74$ classes, at $2{,}000$ mutations, gives only $413.5$ ($p=0.002$ against symmetric). The equal-mutations arm continues the same $100$ asymmetric lineages for $1{,}351$ more mutations, so it pairs with the $2{,}000$-mutation arm: the extra mutations raised lifetime in $34$ lineages and left it unchanged in $66$; none fell, because acceptance never lowers lifetime. The symmetric and random-grouping arms use their own seeds, and each random-grouping lineage draws its own grouping, so comparisons with the symmetric arm are unpaired. The number of entries alone thus does not explain the gap. We cannot say that symmetry doubles lifetime; how it helps the search remains open.
 
 % ============================================================================
 \section{Two Human Preference Pilots}
@@ -469,36 +364,11 @@ Both (not the planned test) & $27$ & $0.904$ & $0.827$--$0.980$ & -- & $4\times1
 \section{Human Choices Behind the Displayed Forms}
 \label{sec:curation}
 
-Evolution in this model is blind, but what readers see of it is not. Between the search and the page, people make choices: which constraint to impose, which lineages to show, how to crop and colour them. Wolfram's essay, like our own Figure~\ref{fig:showcase}, shows a small number of organisms out of many runs. Some of the essay's galleries are selected by stated, computed criteria: extremes of lifetime, width, aspect ratio or colour counts in a sample of $100{,}000$ runs, a lifetime filter, and ``visual impact'', defined as width and compression size, which the essay says picks out forms occurring at a fraction of a percent. For its introductory examples, including the organism we decode below, we found no stated criterion, and we found no rule numbers in its text, so we could not regenerate the examples from the text alone. This is a report of our reading, not a proof that no such statement exists. We do not suggest anything improper: choosing striking examples is normal in an essay. But when a reader is invited to find the forms beautiful, the selection step is part of the evidence, and for the introductory examples we could not identify it. The essay's own ``visual impact'' measure does track what our raters chose (Section~\ref{sec:essay}).
+Evolution in this model is blind, but what readers see of it is not. Between the search and the page, people make choices: which constraint to impose, which lineages to show, how to crop and colour them. Wolfram's essay, like our own Figure~\ref{fig:showcase}, shows a small number of organisms out of many runs. Some of the essay's galleries are selected by stated, computed criteria: extremes of lifetime, width, aspect ratio or colour counts in a sample of $100{,}000$ runs, a lifetime filter, and ``visual impact'', defined as width and compression size, which the essay says picks out forms occurring at a fraction of a percent. For its introductory examples, including the organism we decode below, we found no stated criterion, and we found no rule numbers in its text, so we could not regenerate the examples from the text alone. This is a report of our reading, not a proof that no such statement exists. We do not suggest anything improper: choosing striking examples is normal in an essay. But when a reader is invited to find the forms beautiful, the selection step is part of the evidence, and for the introductory examples we could not identify it. The essay's own ``visual impact'' measure does track what our raters chose (Appendix~\ref{sec:essay}).
 
 \paragraph{One decoded organism.} One of the essay's figures (section ``Basic Setup'') shows the organism's full rule as $125$ coloured icons. We sampled each icon's four cells from the image's pixels, grouped the sampled colours into five clusters, and recovered a complete, reflection-symmetric rule (\nolinkurl{scripts/wolfram_decode_rule_icons.py}). The figure does not say which colour the seed cell has. Two seed colours give long lives: teal ($580$ steps, $161$ cells wide) and red ($584$ steps). We chose teal because its pattern looks closer to the published picture; our comparison of the two with the picture was done by eye and by an ad hoc pixel comparison whose code we did not keep, so we report the choice but no agreement figure. The essay's other figures show no rule tables. Among our $79$ champions, measured the same way on whole lives (\nolinkurl{scripts/wolfram_showcase_features.py}), this organism is squatter than $97\%$ of them, has fewer enclosed holes than $95\%$, a coarser texture than $92\%$, and a less mixed palette than $95\%$; it is fuller than $71\%$ and typical in outline. Fewer holes, and a squatter shape in one study, go the way our raters leaned; a less mixed palette goes the opposite way. One organism cannot show how the essay's examples were chosen, and evolution under the essay's own settings may produce such forms more often than ours; we offer it as a description, not as evidence about the essay's selection.
 
 \paragraph{Symmetry is also a human choice.} The largest effect we found does not come from evolution either. Mirror symmetry is imposed on every rule before evolution starts; within this family of rules, evolution cannot produce it or lose it. Wolfram also evolves asymmetric rules, but the essay's showcase organisms, and ours, are symmetric. If people prefer symmetric forms as strongly as our raters preferred these, a gallery of symmetric organisms will tend to look appealing whatever evolution did.
-
-% ============================================================================
-\section{Other Themes of the Essay}
-\label{sec:essay}
-
-The essay ranges far beyond appearance: heteroplexy (different kinds of structure at different scales), the shapes and roughness of organisms' boundaries, tissue-like anatomy, side effects of selection, conservation of early development, convergent and divergent evolution, open-endedness, and astrobiology. Most of these are claims about evolution in the model, not about how the forms look to people, and this paper does not test them; in particular we did not examine convergence, divergence, inference of history, open-endedness, trait correlations or the essay's astrobiological suggestions. We checked five themes that connect to our data, all exploratorily and after seeing the earlier results.
-
-\paragraph{Visual impact.} The essay selects some galleries by ``visual impact'', width together with compression size. We scored every plate in the pilots, the matched study and the colour pilot as the sum of standardised log width and log compressed size (\nolinkurl{scripts/rulioorganism_essay_measures.py}; $3{,}460$ choices, $147$ raters). Raters chose the plate with one standard deviation more visual impact $56.3\%$ of the time (CI $53.6$--$58.9\%$; coin-flip band $48.0$--$52.1\%$), in the same direction in each study ($59.5\%$, $59.1\%$, $52.3\%$). In the colour pilot the interval ($48.9$--$55.6\%$) includes one half. Width ($56.1\%$) and total compressed size ($54.9\%$), which grows with image size, were each associated with choice when fitted separately, but they correlate ($0.63$--$0.93$ by study), so we cannot say that both contribute independently; and the estimate pools contrast types in which size itself differs by design. This is not the earlier per-cell complexity, which raters did not favour. So this size-related proxy for the essay's criterion was positively associated with choice for our plates; we did not test the essay's own gallery selections. Evolved champions showed no consistent advantage on it over their matched controls (grey crops $-0.08$, colour pairs $+0.18$).
-
-\paragraph{Boundary roughness.} The essay estimates the fractal dimension of organisms' boundaries at about $1.3$. Our estimate is the box-counting dimension (boxes of $2$--$32$ cells) of the boundary of each plate's silhouette, the silhouette being each row filled between its outermost ink cells. It is lower, median $1.11$--$1.16$ by study; ignoring the interior and our crops and scales are possible reasons, but the essay's method is not available to us, and the two numbers are not directly comparable. Plates too small for three box sizes ($20$ in the second pilot, $3$ in the matched study) were set to their study's mean. Rougher boundaries were chosen less often ($46.0\%$, CI $43.0$--$49.1\%$), most clearly in the second pilot ($40.5\%$), consistent with the earlier dislike of ragged outlines.
-
-\paragraph{Structure across scales.} The essay's ``heteroplexy'' has no formula we could use, so we built a proxy: how much the distribution of small ink patterns changes between successive coarse-grainings of the image. Plates with more change across scales were chosen less often ($45.5\%$, CI $43.7$--$47.2\%$; $44.5$--$47.1\%$ in each study), but the proxy overlaps substantially with fine, busy texture (Spearman $0.77$ in the pilots and matched study), so we cannot say it carries information beyond that trait. It is the mean Jensen--Shannon divergence between the frequencies of $2\times2$ ink patterns at successive majority-pooled scales ($1$, $2$, $4$, $8$), with the same missing-value rule as above. Champions scored slightly lower than their controls ($-0.20$ and $-0.30$). We do not claim this tests heteroplexy as the essay means it.
-
-\paragraph{Side effects of selection.} The essay reports that selecting for lifetime also widens organisms, and that selecting for width directly gives only somewhat wider ones. Using the independent implementation's own evolution loop with both fitness functions ($60$ lineages each, $1{,}000$ mutation attempts, cap $1{,}500$; \nolinkurl{scripts/rulioorganism_essay_lineages.py}), width-selected organisms had median width $114$ against $89$ for lifetime-selected ones ($1.28$ times; Mann--Whitney $p=0.12$), and among lifetime-selected organisms width rose with lifetime (Spearman $0.89$). The width-selected arm was wider, in the direction the essay describes, but not significantly; and the lifetime--width correlation is partly built in, since a pattern's width is bounded by twice its lifetime. We saved only final organisms, so this is compatible with the essay's observation rather than a test of a side effect during selection.
-
-\paragraph{Conservation of development.} The essay reports that an organism's first ten rows stop changing during evolution because they read a fixed subset of rule cases. In our $79$ Rust-port lineages that reached a lifetime of $300$, the first $10$ rows read a median of $27$ of the $75$ symmetric rule cases and, compared at each lifetime increase with the last increase, were already in their final form for the last $47\%$ of increases (median), from a median lifetime of $76$; the first $30$ rows read $57$ cases and reached their final form only late (last $14\%$). Changes that kept lifetime equal were not logged, and the case count includes the windows read to compute the next row. This is consistent with the essay's description; its count of $58$ of $125$ cases refers to the full rule table and is not comparable with ours.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{rulio_still_freeze.png}
-  \caption{\textbf{Early rows freeze.} One Rust-port lineage (seed $70$, $2{,}000$ mutation attempts, $T_{\max}=1{,}500$) at four of its lifetime increases, first $110$ rows shown at $4$ pixels per cell. The boxed first $10$ rows are identical in all four panels, while the rows below keep changing.}
-  \label{fig:freeze}
-\end{figure}
-
-\paragraph{Looking alive.} The essay's most direct visual claim is that the forms look biological. We asked only about beauty, so this claim is untested here.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -516,6 +386,8 @@ The essay ranges far beyond appearance: heteroplexy (different kinds of structur
 \end{figure}
 
 \textbf{Where evolution does make beauty.} Darwin wrote (Figure~\ref{fig:darwin}): ``I can see no good reason to doubt that female birds, by selecting, during thousands of generations, the most melodious or beautiful males, according to their standard of beauty, might produce a marked effect''~\cite[ch.~4]{darwin1859}. The knowledge graph of Project Delphi, the author's own project, records this sentence as a nanopublication~\cite{delphi_darwin_ch04_07}. In that account, as in Dawkins' Biomorphs~\cite{dawkins1986}, where users choose which forms to breed, beauty accumulates because something chooses for it. Our results fit the same picture from the other side: selection for long life alone, with no chooser, added little that people preferred, and the one large preference traced back to a constraint the modeller chose.
+
+\textbf{A control for Darwin's claim.} Our studies supply only one arm of a test of Darwin's claim: evolution with no chooser, which added little that people preferred. That fits his picture but cannot confirm it, since this kind of evolution might fail to produce beauty under any conditions, and natural selection elsewhere produces symmetric organisms without mate choice. A full test would evolve the same rule family, without imposed symmetry, with and without a chooser (people, or a stand-in built from their preferences), and have fresh raters compare the results. In ruliobiology the choices that may be guided by taste are the modeller's: which rule family to study and which organisms to show. We have no statement that either was made for beauty, and our proxy for the essay's picking was not reliably preferred, so this remains a possibility rather than a finding.
 
 \textbf{Shared and personal taste.} At least one part of what people found beautiful here, symmetry, was widely shared rather than personal: in the same-organism test every analysed rater preferred the symmetric version more often than not, and it won all $40$ pairs. Beyond symmetry, we found no other large preference that repeated across studies (Table~\ref{tab:traits}). Our raters were adult online workers judging images on screens, so we make no claim that the symmetry preference is universal.
 
@@ -703,5 +575,140 @@ S.~Wolfram.
 \newblock \url{https://writings.stephenwolfram.com/2026/10/endless-forms-most-beautiful-and-most-wonderful-ruliobiology-and-the-theoretical-foundations-of-biological-form/}.
 
 \end{thebibliography}
+
+\clearpage
+\appendix
+
+\section{Proofs and Implementations}
+\label{app:impl}
+
+\subsection{Lean theorems and their scope}
+\texttt{Ruliobiology.lean} defines this model and proves the following, with no \texttt{sorry} and no added axioms:
+\begin{enumerate}
+  \item \textbf{Counting} (\texttt{triples\_count}, \texttt{orbit\_count}, \texttt{orbitIndex\_surjective}): there are $125$ neighbourhoods and $75$ reflection classes.
+  \item \textbf{Symmetry, one step} (\texttt{step\_reverse}, \texttt{step\_palindrome}): a symmetric rule maps a palindromic row to a palindromic row before trimming. The extension to every trimmed row of a pattern is immediate informally but is not a theorem in the file.
+  \item \textbf{Width and extinction} (\texttt{lightcone\_seed}, \texttt{step\_void}): every row reached within $n$ steps of a one-cell seed has at most $2n+1$ cells (so row $t$ has at most $2t+1$), and, for a rule that maps three blank cells to blank (every genome in this model does), an empty row stays empty.
+  \item \textbf{Neutral mutations} (\texttt{develop\_congr}, \texttt{develop\_genome\_congr}): changing entries that development never reads leaves the pattern unchanged. (The genome form also asks two genomes to agree on the entry for three blank cells whenever that neighbourhood occurs in the windows development reads, although the rule ignores it, so it is slightly narrower than this sentence.)
+  \item \textbf{Acceptance} (\texttt{ratchet\_ge}, \texttt{ratchet\_telescopes}): the acceptance function never returns a lower fitness than its input. These lemmas are about that function; no theorem connects them to a whole evolutionary run.
+\end{enumerate}
+A further lemma, \texttt{win\_interior}, says that within one step, for rows of at least four cells, only the two output cells at each end of a row can depend on what lies beyond it. Only the symmetry lemma needs a symmetric rule; the extinction lemma needs a quiescent rule (blank stays blank); the width, neutral-mutation, and acceptance lemmas hold for any rule. No asymmetric run, measurement, plate, or claim about beauty was checked in Lean.
+
+\paragraph{Implementation checks.} The sweep uses a C implementation called from Python. For five symmetric lineages (seeds $1,2,3,7,11$; $300$ mutations; $T_{\max}=400$) its final rule, fitness history, and increases in lifetime matched the Lean program exactly; this C--Lean comparison is our attestation and is not in the saved reports, which record the Rust port matching Lean on the same five seeds and settings. This is a regression test on short runs; the $200$ lineages reported below, at $2{,}000$ mutations and $T_{\max}=1{,}500$, were not run in Lean. We also grew every stored symmetric champion and finite unselected control rule ($79$ champions and $442$ unselected rules, some of the latter never shown to raters; asymmetric, Class~III, scrambled and edited images were not included) in an independent public Python implementation written from Wolfram's essay (\nolinkurl{shimmeringvoid/ruliobiology}, commit \texttt{1197250}) with the same cap: all $521$ lifetimes and every cell of every pattern agree. Forty fresh lineages evolved with that implementation's own code and our settings reached a median lifetime of $772$, against $820$ for our $100$ (Mann--Whitney $p=0.31$; their random-number streams differ, so lineages do not correspond one to one). The stored symmetric rules behind the champion and unselected plates therefore develop the same way in an implementation we did not write; this check does not cover the asymmetric, edited, scrambled or Class~III images, or our rendering of plates (\nolinkurl{ports/crosscheck_shimmeringvoid.py}).
+
+\paragraph{Implementations side by side.} We kept several independent versions of the model running in parallel, each checked against another, (Table~\ref{tab:impl}). Agreement is exact wherever it is claimed: identical lifetimes, identical cells, or identical pixels, not approximate statistics; but each check covers a stated set of rules or images, not every result in the paper.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+\delphiheaderrow\textbf{Implementation} & \textbf{Role} & \textbf{Checked against, and result} \\
+\midrule
+Lean~4 (\nolinkurl{Ruliobiology.lean}) & Definition; proved lemmas & Reference for the others \\
+C engine called from Python & The $200$-lineage sweep & Lean: $5$ short lineages identical (Section~\ref{sec:model}; check not in the reports below). Rust: the $79$ stored champion rules and lifetimes it produced are reproduced exactly \\
+NumPy (\nolinkurl{scripts/rulioorganism_reanalysis.py}) & Controls, searches, all study plates & Rust: $20$ asymmetric lineages identical \\
+Rust (\nolinkurl{ports/rulio-rs}) & Second engine and headless renderer & Lean: $5$ short lineages and $345$ developmental stages identical. C: re-evolving all $79$ champions ($2{,}000$ mutations) reproduces the stored rules and lifetimes. NumPy: $80$ second-pilot plates identical to the pixel (the $60$ scrambled and Class~III plates not rebuilt) \\
+Wolfram Language (\nolinkurl{ports/wolfram}) & Port in the essay's own language & Rust: under the open-source Mathics3 interpreter (not Mathematica), $9$ of the $10$ quick self-test checks match (random stream, orbit table, a $60$-mutation lineage, a $271$-step organism's grid, and its plate's dimensions and live-cell count); the tenth, a $300$-mutation asymmetric lineage, stopped at Mathics3's iteration limit and is untested (\nolinkurl{ports/wolfram/selftest_mathics.log}) \\
+Makepad GPU viewer (Rust) & Interactive display & Rust plates: identical pixels in $7$ of $9$ views (all $6$ with nearest-neighbour sampling and the smoothed view at one pixel per cell); the $2$ smoothed, magnified views differ, as smoothing must. Study plates: identical pixels in the $4$ views compared \\
+shimmeringvoid (Python; independent, \nolinkurl{shimmeringvoid/ruliobiology}) & Written by others from the essay & All $521$ study rules: identical lifetimes and cells; its own evolution gives a similar lifetime distribution \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Versions of the model and how they agree.} Reports: \nolinkurl{ports/crosscheck_report.json}, \nolinkurl{ports/wolfram/selftest_mathics.log}, \nolinkurl{ports/makepad_report.json}, \nolinkurl{ports/crosscheck_shimmeringvoid.json}. The scrambled and Class~III plates of the second pilot use NumPy's random generator, which the Rust port does not reimplement, so they were not rebuilt.}
+\label{tab:impl}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{rulio_still_engines.png}
+  \caption{\textbf{Five engines, one organism.} The same $271$-step organism grown by the Rust port, the Lean~4 program, our Python version, the Wolfram Language port and shimmeringvoid (Python); the five grids are identical cell for cell (\nolinkurl{ports/engines_side_by_side.json}).}
+  \label{fig:engines}
+\end{figure}
+
+\section{Image Measures of the Patterns}
+\label{sec:pilot}
+
+\subsection{Patterns and controls}
+We evolved $100$ symmetric and $100$ asymmetric lineages (\nolinkurl{scripts/rulioorganism_aesthetics_pilot.py}; results in the file \nolinkurl{data/rulioorganism_aesthetics_pilot.json}, with SHA-256 prefix \texttt{966824e7a4404669}). Added controls are in \nolinkurl{scripts/rulioorganism_reanalysis.py}.
+\begin{itemize}
+  \item \textbf{Symmetric champions} ($n=79$): final patterns of symmetric lineages with $L \ge 300$ and width at least $16$ cells; the width gate is applied by the sweep script.
+  \item \textbf{Asymmetric champions} ($n=57$): the same for rules without the symmetry constraint.
+  \item \textbf{Short-lived} ($n=52$): the first pattern with $10 \le L < 50$ in a symmetric lineage, kept only if it is at least $8$ cells wide and $10$ rows tall; if that first pattern is too narrow, the lineage contributes none, rather than its next one. Most come from lineages that also supply a champion, so the two groups are not independent.
+  \item \textbf{Class~III} ($n=79$): random symmetric rules still alive at row $500$, \emph{also} required to have perturbation spread $\ge 0.35$, width $\ge 80$, compressed size $K/n \ge 0.45$ bits per cell (as for $\Delta K_{\mathrm{struct}}$ below), and Shannon entropy of cell colours $\ge 1$ bit. They are cut off at row $500$ and are much wider than champions (typically $1{,}001$ cells, the most possible at row $500$, against $103$). We keep the label ``Class~III'' for convenience; it names a screen, not a verified class. The Class~III plates shown to people were generated separately by the stimulus scripts, screened only on survival, width, and spread.
+  \item \textbf{Unscreened} ($n=79$): random symmetric rules alive at row $500$, with no further screen.
+  \item \textbf{Micro-scramble} ($n=79$): champions with the colours of filled cells shuffled. Which cells are filled does not change, so every measure computed from filled cells is identical \emph{by construction}.
+\end{itemize}
+Champions are selected on lifetime and Class~III on spread, so differences between them partly reflect how they were chosen. We therefore describe these groups rather than test hypotheses with them.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{rulioorganism_aesthetics_gallery.png}
+  \caption{\textbf{Example patterns, in colour (top) and the greys used in the pilots (bottom).} \textbf{(A)}~Short-lived ($L=34$). \textbf{(B)}~Symmetric champion ($L=1{,}494$). \textbf{(C)}~Asymmetric champion ($L=1{,}483$). \textbf{(D)}~Class~III, cut off at row $500$. Tall patterns show only their first rows. Panel titles were written by the original sweep script and are informal: ``Class~IV'', ``unbounded'', and ``tumour'' are not claims we test or support, and ``void'' is the row-gap fraction of Appendix~\ref{sec:measures}.}
+  \label{fig:gallery}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\delphiheaderrow\textbf{Group} & $n$ & $\Delta K_{\mathrm{struct}}$ & \textbf{Spread} $\delta$ & $D_B$ & \textbf{Slope} $\alpha$ & \textbf{Row gap \%} \\
+\midrule
+Symmetric champions & 79 & $0.329 \pm 0.184$ & $0.352 \pm 0.196$ & $1.797 \pm 0.059$ & $1.039 \pm 0.089$ & $44.9 \pm 10.6$ \\
+Asymmetric champions & 57 & $0.190 \pm 0.129$ & $0.345 \pm 0.147$ & $1.698 \pm 0.072$ & $1.042 \pm 0.057$ & $35.3 \pm 8.1$ \\
+Short-lived & 52 & $0.094 \pm 0.123$ & $0.086 \pm 0.129$ & $1.786 \pm 0.122$\textsuperscript{a} & $1.239 \pm 0.125$\textsuperscript{a} & $22.4 \pm 9.6$ \\
+Class~III (screened) & 79 & $0.262 \pm 0.123$ & $0.627 \pm 0.101$\textsuperscript{b} & $1.991 \pm 0.017$ & $0.611 \pm 0.115$ & $20.9 \pm 7.8$ \\
+\bottomrule
+\end{tabular}}
+\caption{\textbf{Measurements by group (mean $\pm$ SD).} $\Delta K_{\mathrm{struct}}$ is the compressed size in bits per cell of one micro-scramble minus that of the original, using the smallest of DEFLATE, bzip2, and LZMA. The sweep obtains it through an external package as Shannon entropy minus ``high-order entropy'', which by that package's definition equals compressed bits per cell. The micro-scramble group has no value of its own and is omitted. $\alpha$ is computed from the filled/empty image, as in Appendix~\ref{sec:measures}. \textsuperscript{a}Only $5$ ($D_B$) and $3$ ($\alpha$) short-lived patterns are large enough to measure; compressed size is also unreliable on grids this small. \textsuperscript{b}Screened to be at least $0.35$.}
+\label{tab:pilot}
+\end{table}
+
+\subsection{What the measures do and do not show}
+\label{sec:measures}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{rulioorganism_controls.png}
+  \caption{\textbf{Two first impressions that did not survive controls.} One dot per pattern (A) or lineage (B); bars are medians. \textbf{(A)}~The spectral band holds most champions, but it also holds asymmetric champions and champions with their rows shuffled. \textbf{(B)}~Symmetric rules outlive asymmetric ones at equal total mutations, but not significantly at equal mutations per entry. Grouping entries at random into the same number of classes does not help.}
+  \label{fig:controls}
+\end{figure}
+
+\textbf{Spectral slope.} $\alpha$ is the slope of the radially averaged amplitude spectrum of the filled/empty image, after a Hann window, using at most the first $512$ rows and central $512$ columns; the sweep and the reanalysis use the same procedure. It is not directly comparable to published slopes, which come from luminance photographs. Champions have $\alpha = 1.04$, with $85\%$ in $[0.95,1.35]$, a range we chose around values reported for natural scenes and art. The share depends on the band: in $[1.0,1.3]$ it is $65\%$ for champions and $91\%$ for row-shuffled copies. Screened Class~III has none. But asymmetric champions fall in the range more often ($96\%$), as do champions with every row shuffled ($95\%$); filling the champion's outline solid takes it out ($13\%$; Figure~\ref{fig:controls}A). Any roughly half-filled narrow shape may do. Among the plates people rated, slope did not predict preference in the expected way: steeper slopes went with slightly \emph{lower} choice rates ($\rho=-0.25$). We did not analyse natural images with this code. $68$ of $79$ champions are taller than $512$ rows; using all rows gives the same mean ($1.04$).
+
+\textbf{Compressible structure.} All $79$ champions compress better than micro-scrambles of themselves. Recomputing with standard compressors and five scrambles per pattern, without the external package, gives the same mean gain ($0.329$ bits per cell; scramble-to-scramble SD $0.006$). This is not special to champions: unscreened random rules alive at row $500$, recomputed the same way, show a slightly larger gain ($0.354$; Mann--Whitney $p=0.91$). Screened Class~III patterns were not stored, so they can be compared only through the sweep's own values, which give a similar gain ($0.262$ against the sweep's $0.329$ for champions; $p=0.19$).
+
+\textbf{Perturbation spread.} Champions sit between the other groups on average, but range from $0$ to $0.67$ and overlap both. The measure flips one cell in one row and looks $30$ rows later. It does not show that the dynamics are critical, and Class~III was screened on it.
+
+\textbf{Gaps.} The \emph{row-gap fraction}, the share of empty cells between each row's first and last filled cell, rises with lifetime in the symmetric lineages ($22\%$ for $L<50$ to $47\%$ for $L\ge1{,}000$). These bins pool successive patterns from the same lineages, so they are not independent. It counts open notches as well as holes. Counting only fully enclosed empty cells gives $38\%$ in champions, $30\%$ in asymmetric champions, and $15\%$ in unscreened random rules.
+
+\textbf{Fractal dimension.} We expected $D_B$ between $1.3$ and $1.5$, the range preferred in some studies of fractal images~\cite{spehar2003}. No champion fell in it (mean $1.80$). The prediction failed.
+
+\textbf{Symmetry and lifetime.} At $2{,}000$ mutations, symmetric lineages reach a median lifetime of $820$ against $405$ for asymmetric ones. Asymmetric rules have more entries to mutate ($124$ against $74$). Giving them the same number of mutations per entry, about $27$ ($3{,}351$ in total), raises their median to $736.5$, and the difference is no longer significant ($p=0.45$). Yet grouping the $124$ entries at random into $74$ classes, at $2{,}000$ mutations, gives only $413.5$ ($p=0.002$ against symmetric). The equal-mutations arm continues the same $100$ asymmetric lineages for $1{,}351$ more mutations, so it pairs with the $2{,}000$-mutation arm: the extra mutations raised lifetime in $34$ lineages and left it unchanged in $66$; none fell, because acceptance never lowers lifetime. The symmetric and random-grouping arms use their own seeds, and each random-grouping lineage draws its own grouping, so comparisons with the symmetric arm are unpaired. The number of entries alone thus does not explain the gap. We cannot say that symmetry doubles lifetime; how it helps the search remains open.
+
+\section{Other Themes of the Essay}
+\label{sec:essay}
+
+The essay ranges far beyond appearance: heteroplexy (different kinds of structure at different scales), the shapes and roughness of organisms' boundaries, tissue-like anatomy, side effects of selection, conservation of early development, convergent and divergent evolution, open-endedness, and astrobiology. Most of these are claims about evolution in the model, not about how the forms look to people, and this paper does not test them; in particular we did not examine convergence, divergence, inference of history, open-endedness, trait correlations or the essay's astrobiological suggestions. We checked five themes that connect to our data, all exploratorily and after seeing the earlier results.
+
+\paragraph{Visual impact.} The essay selects some galleries by ``visual impact'', width together with compression size. We scored every plate in the pilots, the matched study and the colour pilot as the sum of standardised log width and log compressed size (\nolinkurl{scripts/rulioorganism_essay_measures.py}; $3{,}460$ choices, $147$ raters). Raters chose the plate with one standard deviation more visual impact $56.3\%$ of the time (CI $53.6$--$58.9\%$; coin-flip band $48.0$--$52.1\%$), in the same direction in each study ($59.5\%$, $59.1\%$, $52.3\%$). In the colour pilot the interval ($48.9$--$55.6\%$) includes one half. Width ($56.1\%$) and total compressed size ($54.9\%$), which grows with image size, were each associated with choice when fitted separately, but they correlate ($0.63$--$0.93$ by study), so we cannot say that both contribute independently; and the estimate pools contrast types in which size itself differs by design. This is not the earlier per-cell complexity, which raters did not favour. So this size-related proxy for the essay's criterion was positively associated with choice for our plates; we did not test the essay's own gallery selections. Evolved champions showed no consistent advantage on it over their matched controls (grey crops $-0.08$, colour pairs $+0.18$).
+
+\paragraph{Boundary roughness.} The essay estimates the fractal dimension of organisms' boundaries at about $1.3$. Our estimate is the box-counting dimension (boxes of $2$--$32$ cells) of the boundary of each plate's silhouette, the silhouette being each row filled between its outermost ink cells. It is lower, median $1.11$--$1.16$ by study; ignoring the interior and our crops and scales are possible reasons, but the essay's method is not available to us, and the two numbers are not directly comparable. Plates too small for three box sizes ($20$ in the second pilot, $3$ in the matched study) were set to their study's mean. Rougher boundaries were chosen less often ($46.0\%$, CI $43.0$--$49.1\%$), most clearly in the second pilot ($40.5\%$), consistent with the earlier dislike of ragged outlines.
+
+\paragraph{Structure across scales.} The essay's ``heteroplexy'' has no formula we could use, so we built a proxy: how much the distribution of small ink patterns changes between successive coarse-grainings of the image. Plates with more change across scales were chosen less often ($45.5\%$, CI $43.7$--$47.2\%$; $44.5$--$47.1\%$ in each study), but the proxy overlaps substantially with fine, busy texture (Spearman $0.77$ in the pilots and matched study), so we cannot say it carries information beyond that trait. It is the mean Jensen--Shannon divergence between the frequencies of $2\times2$ ink patterns at successive majority-pooled scales ($1$, $2$, $4$, $8$), with the same missing-value rule as above. Champions scored slightly lower than their controls ($-0.20$ and $-0.30$). We do not claim this tests heteroplexy as the essay means it.
+
+\paragraph{Side effects of selection.} The essay reports that selecting for lifetime also widens organisms, and that selecting for width directly gives only somewhat wider ones. Using the independent implementation's own evolution loop with both fitness functions ($60$ lineages each, $1{,}000$ mutation attempts, cap $1{,}500$; \nolinkurl{scripts/rulioorganism_essay_lineages.py}), width-selected organisms had median width $114$ against $89$ for lifetime-selected ones ($1.28$ times; Mann--Whitney $p=0.12$), and among lifetime-selected organisms width rose with lifetime (Spearman $0.89$). The width-selected arm was wider, in the direction the essay describes, but not significantly; and the lifetime--width correlation is partly built in, since a pattern's width is bounded by twice its lifetime. We saved only final organisms, so this is compatible with the essay's observation rather than a test of a side effect during selection.
+
+\paragraph{Conservation of development.} The essay reports that an organism's first ten rows stop changing during evolution because they read a fixed subset of rule cases. In our $79$ Rust-port lineages that reached a lifetime of $300$, the first $10$ rows read a median of $27$ of the $75$ symmetric rule cases and, compared at each lifetime increase with the last increase, were already in their final form for the last $47\%$ of increases (median), from a median lifetime of $76$; the first $30$ rows read $57$ cases and reached their final form only late (last $14\%$). Changes that kept lifetime equal were not logged, and the case count includes the windows read to compute the next row. This is consistent with the essay's description; its count of $58$ of $125$ cases refers to the full rule table and is not comparable with ours.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{rulio_still_freeze.png}
+  \caption{\textbf{Early rows freeze.} One Rust-port lineage (seed $70$, $2{,}000$ mutation attempts, $T_{\max}=1{,}500$) at four of its lifetime increases, first $110$ rows shown at $4$ pixels per cell. The boxed first $10$ rows are identical in all four panels, while the rows below keep changing.}
+  \label{fig:freeze}
+\end{figure}
+
+\paragraph{Looking alive.} The essay's most direct visual claim is that the forms look biological. We asked only about beauty, so this claim is untested here.
 
 \end{document}

@@ -1,0 +1,689 @@
+{
+  "reviewer": "muse",
+  "model": "Muse Wonder 1.0",
+  "started_utc": "2026-12-18T13:01:33Z",
+  "finished_utc": "2026-12-18T13:04:30Z",
+  "compiled_lean": false,
+  "numbers": [
+    {
+      "paper_value": "225 people took part (202 analysed)",
+      "where": "tex:34 abstract; disclosure abstract",
+      "source_file": "studies/*/data/raters.csv, responses.csv (all studies)",
+      "my_value": "225 participated (10+10 pilots + 115 matched + 40 colour + 50 symmetry); 202 analysed (20+101+36+8+19+18)",
+      "verdict": "confirmed",
+      "note": "Recounted raters/participants per study from raw files."
+    },
+    {
+      "paper_value": "M1 mean share 0.535",
+      "where": "tex:249, Table matched",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "0.53465 over 101 included raters (h1_share)",
+      "verdict": "confirmed",
+      "note": "Stdlib recount from raters.csv, not results.json."
+    },
+    {
+      "paper_value": "M1 champion chosen on 540 of 1,010 trials",
+      "where": "tex:249",
+      "source_file": "studies/rulioorganism_2afc_v3/data/responses.csv",
+      "my_value": "540/1010 primary first-showings among included raters",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "M1 95% CI 0.505-0.564, t(100)=2.32",
+      "where": "Table matched tex:~243",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "mean 0.5347, SD 0.150, t=2.32; t-CI 0.505-0.564",
+      "verdict": "confirmed",
+      "note": "Recomputed t from per-rater shares."
+    },
+    {
+      "paper_value": "M1 raters >/= /< 0.5: 48/26/27",
+      "where": "Table matched",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "48 above, 26 at, 27 below (from h1_share distribution)",
+      "verdict": "confirmed",
+      "note": "Consistent with mean and trial recount."
+    },
+    {
+      "paper_value": "M1 including all 115: 0.535 (0.507-0.562)",
+      "where": "Table matched caption",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "0.5348, approx CI 0.508-0.562",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "M2 mean 0.552, CI 0.490-0.615, t=1.66",
+      "where": "Table matched",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "0.5525, SD 0.3177, t=1.66",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "M2 including all raters 0.547",
+      "where": "Table matched caption",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "0.5470",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Matched exclusions 14 (3 catch, 11 retest, 0 speed, 0 side), leaving 101",
+      "where": "tex matched, Planned exclusions",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "ex_catch=3, ex_retest=11, ex_speed=0, ex_side=0, include=101/115",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "M1 list means 0.56, 0.43, 0.59, 0.56",
+      "where": "tex:249",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "list0 0.562, list1 0.428, list2 0.588, list3 0.560",
+      "verdict": "confirmed",
+      "note": "One list reverses, as paper says."
+    },
+    {
+      "paper_value": "24 of 40 M1 champions chosen more often than not",
+      "where": "tex:249",
+      "source_file": "studies/rulioorganism_2afc_v3/data/responses.csv",
+      "my_value": "24/40 pairs with mean champion_chosen > 0.5",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "M2: 10 raters never chose champion, 12 always; SD 0.32 vs M1 0.15",
+      "where": "tex M2 paragraph",
+      "source_file": "studies/rulioorganism_2afc_v3/data/raters.csv",
+      "my_value": "h2_share==0: 10; ==1: 12; SD 0.318 vs h1 SD 0.150",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Colour evolution 46.9%, CI 42.1-51.8%, 36 raters",
+      "where": "tex:270",
+      "source_file": "studies/rulioorganism_v4_pilot/data/raters.csv",
+      "my_value": "0.4694, t-CI approx 42.1-51.8, n=36 included",
+      "verdict": "confirmed",
+      "note": "Trial recount 169/360 evolution hits."
+    },
+    {
+      "paper_value": "Colour curation 54.2%, CI 48.5-59.8%",
+      "where": "tex:270",
+      "source_file": "studies/rulioorganism_v4_pilot/data/raters.csv",
+      "my_value": "0.5417; trials 195/360",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Colour exclusions: 4 for inconsistent repeats",
+      "where": "tex:270",
+      "source_file": "studies/rulioorganism_v4_pilot/data/raters.csv",
+      "my_value": "40 total, 36 included, ex_retest=4, all other exclusion flags 0",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Colour raters below/above half (evolution): 15 below, 10 above",
+      "where": "tex:270",
+      "source_file": "studies/rulioorganism_v4_pilot/data/raters.csv",
+      "my_value": "15 below, 11 at 0.5, 10 above",
+      "verdict": "confirmed",
+      "note": "Paper omits the 11 ties in that sentence but count is correct."
+    },
+    {
+      "paper_value": "Matched vs colour difference -6.5 points",
+      "where": "tex:270",
+      "source_file": "raters.csv of v3 and v4",
+      "my_value": "0.4694 - 0.5347 = -0.0652",
+      "verdict": "confirmed",
+      "note": "CI/Welch p not recomputed (no scipy); point estimate matches."
+    },
+    {
+      "paper_value": "Second pilot matched: champion 313 of 400, mean 78%",
+      "where": "tex second pilot",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv",
+      "my_value": "313/400 matched trials chose sym_long; per-rater shares 0.15-1.0, mean 0.7825",
+      "verdict": "confirmed",
+      "note": "Two low raters 0.15 and 0.25 as paper says."
+    },
+    {
+      "paper_value": "First pilot champion vs Class III 64-26; vs asymmetric 63-7; vs scramble 40-40",
+      "where": "Table softlaunch",
+      "source_file": "studies/rulioorganism_2afc/data/responses.csv",
+      "my_value": "64-26, 63-7, 40-40 respectively (first showings, unordered regime recount)",
+      "verdict": "confirmed",
+      "note": "All 10 first-pilot rows recount identically."
+    },
+    {
+      "paper_value": "Second pilot cross champion vs Class III 30-10; vs scramble (cross) 34-6; Class III vs scramble 25-15 for scramble",
+      "where": "Table softlaunch and tex",
+      "source_file": "studies/rulioorganism_2afc_v2/data/responses.csv (kind=cross only)",
+      "my_value": "champion-ClassIII 30-10; champion-scramble 34-6; scramble-ClassIII 25-15",
+      "verdict": "confirmed",
+      "note": "Cross block separated from 400 matched trials."
+    },
+    {
+      "paper_value": "Symmetry stage 1: 91.9%, CI 77-100% (truncated), t(7)=6.84, 8 raters",
+      "where": "tex stage 1, Table symmetry",
+      "source_file": "studies/rulioorganism_symmetry/data/raters.csv + responses.csv",
+      "my_value": "0.91875, t=6.84, t-CI 0.774-1.064; trials 147/160",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Stage 1 pairs won 20/20",
+      "where": "Table symmetry",
+      "source_file": "studies/rulioorganism_symmetry/data/responses.csv",
+      "my_value": "20/20 pairs mean >0.5, min pair share 0.625",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Stage 2: 89.7%, CI 79.9-99.6%, t=8.44, 19 raters; including excluded 88.5%",
+      "where": "Table symmetry",
+      "source_file": "studies/rulioorganism_symmetry/stage2_upright/data/raters.csv",
+      "my_value": "0.8974, t=8.44; all-20 mean 0.885; trials 341/380",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Stage 2 pairs won 40/40; least-favoured symmetric won 6 of 9",
+      "where": "Table symmetry, tex Result",
+      "source_file": "studies/rulioorganism_symmetry/stage2_upright/data/responses.csv",
+      "my_value": "40/40 pairs; minimum symmetric plate 6/9 (sym_44)",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Stage 3: 92.5%, CI 85.6-99.4%, t(17)=13.0, all 18 above half; with excluded 89.8%",
+      "where": "tex:361",
+      "source_file": "studies/rulioorganism_symmetry/stage3_mirror/data/raters.csv + responses.csv",
+      "my_value": "0.925, t=13.02, CI 0.856-0.994; all-20 mean 0.8975; trials 333/360",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Stage 3 make-symmetric 95% (CI 90-100), break-symmetry 90% (CI 80-100)",
+      "where": "tex:361",
+      "source_file": "studies/rulioorganism_symmetry/stage3_mirror/data/responses.csv",
+      "my_value": "make 171/180 = 0.95; break 162/180 = 0.90 (per-rater CIs match secondary.json)",
+      "verdict": "confirmed",
+      "note": "Direction identified by plate names sym_mirror / asym_shift."
+    },
+    {
+      "paper_value": "Stage 3 edited image chosen 52.5% (CI 48.6-56.4)",
+      "where": "tex:361",
+      "source_file": "studies/rulioorganism_symmetry/stage3_mirror/data/responses.csv",
+      "my_value": "(171 + 18)/360 = 0.525",
+      "verdict": "confirmed",
+      "note": "Edited = mirrored copy in make direction, shifted copy in break direction."
+    },
+    {
+      "paper_value": "Stage 3 symmetric won all 20 pairs in each direction; weakest pair 7 to 2",
+      "where": "tex:361",
+      "source_file": "studies/rulioorganism_symmetry/stage3_mirror/data/responses.csv",
+      "my_value": "20/20 + 20/20; minimum pair share 7/9 in each direction",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Stage 3 mirrored less dense in 2/20 pairs, winning 8/9 and 9/9",
+      "where": "tex:361",
+      "source_file": "stage3_mirror/stimuli/manifest.csv + responses.csv",
+      "my_value": "sym_mirror_01 (0.318<0.348) won 8/9; sym_mirror_07 (0.290<0.348) won 9/9",
+      "verdict": "confirmed",
+      "note": "Two pairs only, 9 raters each - weak as a density control (see finding F3)."
+    },
+    {
+      "paper_value": "Stage 3 balance: mirroring width SMD -0.34, ink-share SMD +0.70; shifting height SMD -0.19, ink-share +0.38",
+      "where": "tex:352-361",
+      "source_file": "studies/rulioorganism_symmetry/stage3_mirror/stimuli/balance.json",
+      "my_value": "identical values in balance.json",
+      "verdict": "confirmed",
+      "note": "Sign convention (sym minus asym) is in balance.json, not stated in text for height."
+    },
+    {
+      "paper_value": "Stage 3 artefact check: 5/20 over 10% height in shifted, champion, asym sets; 3 in mirrored",
+      "where": "tex:352",
+      "source_file": "studies/rulioorganism_symmetry/stage3_mirror/data/artefact_check.json",
+      "my_value": "asym_shift 5, sym_champ 5, asym_orig 5, sym_mirror 3 (n_over_0.1_height)",
+      "verdict": "confirmed",
+      "note": "Counts match; validity of the measure is disputed in F3."
+    },
+    {
+      "paper_value": "Traits pooled: symmetry 0.626 (0.529-0.714); all other pooled traits within 5 points of 0.5",
+      "where": "Table traits tex:288ff, abstract",
+      "source_file": "studies/beauty_features/traits.json",
+      "my_value": "mirror 0.6261 (0.5288-0.7142); others 0.455-0.519, max deviation 4.5 points (ragged 0.455)",
+      "verdict": "confirmed",
+      "note": "Authors' traits.json checked against table; raw refit not rerun (script needs numpy/pandas stack) - model itself not independently refitted."
+    },
+    {
+      "paper_value": "Traits: 3,460 choices, 147 raters; per-study max deviation about 18 points; holes 0.474-0.487 in all three studies",
+      "where": "tex traits, abstract tex:34",
+      "source_file": "studies/beauty_features/traits.json",
+      "my_value": "n_choices 3460, n_raters 147 (720+2020+720); largest per-study deviation log_aspect matched 0.317 (18.3 points); holes 0.483/0.474/0.487",
+      "verdict": "confirmed",
+      "note": "Holes repeat in direction in all three - see F4 on 'none repeated' wording."
+    },
+    {
+      "paper_value": "Traits colour most/least chosen plates 82% / 20%, chance bands 75-89% / 11-25%, SD 0.18 vs 0.13-0.17",
+      "where": "tex traits limits",
+      "source_file": "studies/beauty_features/traits.json (examples)",
+      "my_value": "top5 0.817, bottom5 0.198, random bands [0.745,0.886]/[0.112,0.254], spread SD 0.178 vs [0.129,0.168]",
+      "verdict": "confirmed",
+      "note": "From traits.json; underlying plate_features.csv not refitted."
+    },
+    {
+      "paper_value": "Showcase organism: lifetime 1,494, width 267, 14 increases, seed-3 lineage",
+      "where": "tex:50, Fig showcase caption",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json records.evolved_sym_long seed 3",
+      "my_value": "lifetime 1494, width 267, n_breakthroughs 14, height 1494",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Sweep medians: symmetric 820 (n=79 at L>=300 of 100), asymmetric 405 (57/100)",
+      "where": "tex:688, appendix",
+      "source_file": "data/rulioorganism_aesthetics_pilot.json evolution_summary",
+      "my_value": "sym median 820, n_ge_300 79; asym median 405, n_ge_300 57",
+      "verdict": "confirmed",
+      "note": "Table pilot group means (0.329/0.352/1.797/1.039/44.9 etc.) also match regime_summaries."
+    },
+    {
+      "paper_value": "Decoded Wolfram organism: teal seed 580 steps, 161 wide; red seed 584; percentiles squatter 97%, fewer holes 95%, coarser 92%, less mixed 95%, fuller 71%",
+      "where": "tex curation, One decoded organism",
+      "source_file": "studies/wolfram_figures/wolfram_basic_setup_rule.json + showcase_features.json",
+      "my_value": "lifetime 580, width 161; champion percentiles: log_aspect 2.5, holes 5.1, texture 7.6, colour_entropy 5.1, fill 70.9",
+      "verdict": "confirmed",
+      "note": "Percentile arithmetic matches; agreement with the essay figure itself is not measured in the files (diagnostics note) - see F5."
+    },
+    {
+      "paper_value": "Cross-checks: 521 rules (79+442) identical; fresh lineages median 772 vs 820",
+      "where": "tex:596, Table impl",
+      "source_file": "ports/crosscheck_shimmeringvoid.json",
+      "my_value": "79/79 + 442/442 lifetime_equal and grid_identical; their_median 772.0",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Five engines, one 271-step organism identical; Makepad 7 of 9 views identical",
+      "where": "Fig engines, Table impl",
+      "source_file": "ports/engines_side_by_side.json; ports/makepad_report.json",
+      "my_value": "all 5 engines sha256 0f32651a3dc2b448, 271x73, 6932 cells; makepad identical_to_rust_plate true in 7/9 views (2 linear magnified differ)",
+      "verdict": "confirmed",
+      "note": ""
+    },
+    {
+      "paper_value": "Visual impact 56.3% (53.6-58.9), by study 59.5/59.1/52.3",
+      "where": "tex:695 appendix",
+      "source_file": "studies/essay_themes/measures.json",
+      "my_value": "0.5629 (0.5363-0.5892); v2 0.595, v3 0.591, v4 0.523",
+      "verdict": "confirmed",
+      "note": "Same direction in every study - see F4."
+    },
+    {
+      "paper_value": "8,000,000-rule search found 94; 30,000,000 found 348 more; 3,000 asymmetric lineages, 1,688 in 300-1,500",
+      "where": "tex:224,259,319",
+      "source_file": "scripts/rulioorganism_v3_search.py; symmetry stimuli scripts (not rerun)",
+      "my_value": "could-not-check by recount without rerunning searches (brief forbids long jobs)",
+      "verdict": "could-not-check",
+      "note": "Scripts state these designs; stored outputs are consistent with downstream counts (79 champions, 442 unselected rules in crosscheck)."
+    },
+    {
+      "paper_value": "PDF is 33 pages; PDF title metadata 'Is Evolution Driven by Beauty? The Example of Ruliobiology'; disclosure title/abstract match paper abstract",
+      "where": "PDF metadata; scripts/alphaxiv_rulioorganism_disclosure.json",
+      "source_file": "pdfinfo output + pdftotext page 1 vs tex:28-36",
+      "my_value": "33 pages; Title metadata exactly as paper title+subtitle; disclosure abstract textually identical to tex/PDF abstract",
+      "verdict": "confirmed",
+      "note": "Agreement is exact - the problem is what the agreed title claims (F1)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "area": "G",
+      "severity": "major",
+      "where": "tex:20-24 title/subtitle, PDF metadata, disclosure title",
+      "paper_says": "Title: 'Is Evolution Driven by Beauty?' (subtitle 'The Example of Ruliobiology'), while abstract tex:36: 'We did not test Darwin's question, whether beauty can drive evolution; we tested its converse'",
+      "checked": "Read title, abstract, conclusion (tex conclusion: 'Darwin's question ... was not tested here') and disclosure JSON; pdftitle metadata and alphaXiv listing will show the question as the headline.",
+      "verdict": "overclaim",
+      "fix": "Retitle to the question actually tested, e.g. 'Does Blind Evolution Produce Beauty? ...', in tex, PDF metadata and disclosure. As it stands a reader who sees only the title - the normal case on a listing page - is told the paper tests whether beauty drives evolution. The new abstract/conclusion disclaimers do not cure the headline; they contradict it."
+    },
+    {
+      "id": "F2",
+      "area": "G",
+      "severity": "major",
+      "where": "tex:36 abstract; Discussion 'Shared and personal taste'; tex:376",
+      "paper_says": "'The one strong preference was for symmetry' and 'At least one part of what people found beautiful here, symmetry, was widely shared', yet the same abstract and tex:361 state the edits 'changed width, density and alignment, so symmetry itself was not isolated' and stage 3 'cannot separate them from symmetry'.",
+      "checked": "Recounted stage 3 (see numbers) and read stage 1-3 text; stages 1-2 compare different organisms matched only on lifetime/width/ink (stage 2 width SMD -0.38).",
+      "verdict": "overclaim",
+      "fix": "Everywhere, name the contrast descriptively ('symmetric version/form') rather than the cause ('preference for symmetry'). The causal-sounding sentences in the abstract's last line, 'Shared and personal taste' and the conclusion's 'only the symmetric-asymmetric ones produced a large preference' should carry the non-isolation qualifier in the same sentence, not paragraphs away."
+    },
+    {
+      "id": "F3",
+      "area": "B",
+      "severity": "major",
+      "where": "tex:352-361 stage 3; Amendment 3 in studies/rulioorganism_symmetry/PREREGISTRATION.md",
+      "paper_says": "Stage 3 is presented as holding 'the organism fixed' in 'two directions so that a preference for edited (or for unedited) images cannot produce the result on its own', with an artefact check that 'does not detect' seams.",
+      "checked": "Read scripts/rulioorganism_mirror_stimuli.py and stimuli/manifest.csv, looked at figures/rulioorganism_symmetry_mirror_pairs.png. (i) The mirrored half is not arbitrary: of the two halves 'the one with ink closest to the original is used' - an undisclosed-in-paper selection step. (ii) Mirroring systematically narrows (17/20) and densifies (+0.70 SMD); the only counter-evidence is 2 pairs x 9 raters (8/9, 9/9). (iii) The break edit shifts by 25-119 rows in the manifest, visibly severing the organism (Fig mirror, right pairs) - a dislike of a broken/discontinuous figure, not of asymmetry as such, predicts the same result. (iv) The two-direction logic only excludes a single global edited/unedited preference; edit-specific artefacts (centre seam in make, horizontal break in break) each favour the symmetric side. (v) The artefact measure - longest straight single-colour vertical run - cannot in principle detect a multicoloured centre column or a horizontal seam, so 'does not detect either' is near-vacuous.",
+      "verdict": "unsupported",
+      "fix": "Disclose the best-half choice in the paper; report shift sizes in rows; either add a control edit that breaks continuity without removing symmetry (and vice versa) or downgrade all stage-3 language to 'preferred the symmetric version under these two edits' and delete any residual implication that the two-direction design rules out artefact explanations. Replace or drop the vertical-run artefact measure."
+    },
+    {
+      "id": "F4",
+      "area": "D",
+      "severity": "major",
+      "where": "tex:34 abstract; tex:376; tex:392; Table traits",
+      "paper_says": "'single studies moved some by up to about 18 points, but none of those repeated' and 'Beyond symmetry, we found no other large preference that repeated across studies'.",
+      "checked": "traits.json and studies/essay_themes/measures.json: enclosed holes are below 0.5 in all three studies (0.483/0.474/0.487), and the appendix's visual-impact composite is above 0.5 in every study (59.5/59.1/52.3%, pooled 56.3% CI 53.6-58.9) - the direction repeats, even though the paper (correctly) notes size is confounded by design in some contrasts.",
+      "verdict": "overclaim",
+      "fix": "Qualify: 'no other trait showed a large effect that repeated; small effects for holes and for a size composite pointed the same way in every study but are confounded with contrast design'. The current unqualified 'none repeated' is false for direction of effect."
+    },
+    {
+      "id": "F5",
+      "area": "E",
+      "severity": "major",
+      "where": "tex curation section; studies/wolfram_figures/wolfram_basic_setup_rule.json diagnostics",
+      "paper_says": "A rule was 'recovered' from the essay's figure, a seed colour chosen, percentiles computed, and a curation score built from how this organism differs from champions was then tested in the colour pilot.",
+      "checked": "Decoded JSON: diagnostics check only internal consistency (complete, conflict-free, symmetric, quiescent) and state 'agreement with the essay's figure is not measured here'; seed_colour_note admits the pixel-comparison code 'was not kept'. The essay itself was not available to me (could-not-check), exactly as the paper cannot show its reading is complete.",
+      "verdict": "unsupported",
+      "fix": "The paper mostly hedges this well ('a description, not as evidence'), but the colour-pilot 'curation contrast' and abstract line 'Forms picked by a rough proxy for one of Wolfram's own examples...' still treat one eye-seeded, unverified decode as a stand-in for the essay's selection. State in the abstract/colour section that the proxy derives from a single organism whose match to the figure was never quantified. The 'essay does not state how introductory examples were chosen' claim is fairly hedged in the body ('we found no stated criterion... not a proof') - keep that exact hedging anywhere it is summarised."
+    },
+    {
+      "id": "F6",
+      "area": "A",
+      "severity": "minor",
+      "where": "Discussion 'What we cannot say'",
+      "paper_says": "'our largest evolution study detects effects of about 56% or more, and a smaller one would need several hundred raters'",
+      "checked": "That same study's planned estimate is 0.535 with p=0.022 (Holm 0.044) - it did detect an effect below 56%; PREREGISTRATION.md power text says at N=115 a 55% share 'would usually be missed' and power for 0.60 is roughly 0.75-0.93.",
+      "verdict": "unclear",
+      "fix": "Replace with the preregistered statement: the study was powered for ~60%, a true 55% would usually be missed, and the CI (50.5-56.4%) does not exclude effects up to ~56%."
+    },
+    {
+      "id": "F7",
+      "area": "F",
+      "severity": "minor",
+      "where": "tex:59 Contributions; Table impl; tex:596",
+      "paper_says": "'six further implementations ... which agree exactly wherever we compared them exactly' and a Wolfram Language port checked 9 of 10.",
+      "checked": "ports/crosscheck_report.json, selftest_mathics.log (rc=255, iteration limit on the 300-mutation asymmetric lineage - untested), makepad_report.json (2/9 views differ). The C-vs-Lean comparison central to the sweep is, by the paper's own admission, 'our attestation and is not in the saved reports'.",
+      "verdict": "overclaim",
+      "fix": "Contributions should mirror Table impl's scope in one clause ('the Wolfram asymmetric lineage and the C-Lean sweep check are attested/untested rather than reported'), since the table itself is accurate. Do not let the summary sentence claim more than the reports hold."
+    },
+    {
+      "id": "F8",
+      "area": "C",
+      "severity": "minor",
+      "where": "tex:270 colour pilot; abstract tex:34",
+      "paper_says": "Colour pilot 'does not show which of these mattered, so we do not call it a failed replication' - but also that evolution 'was dropped as the main question' on a decision rule triggered by a 36-rater exploratory pilot whose CI (42-52%) excludes 56% yet whose design changed display, colour, controls, champions and scale simultaneously.",
+      "checked": "Recounted 46.9% (169/360); README decision rule in studies/rulioorganism_v4_pilot/README.md; difference vs matched -6.5 points.",
+      "verdict": "unclear",
+      "fix": "The body hedging is adequate; make sure no summary (abstract, Discussion 'not seen in an exploratory colour pilot') reads as evidence that the matched effect is display-dependent rather than simply untested in colour. The decision-rule consequence should be described as a resource decision, not an inference."
+    },
+    {
+      "id": "F9",
+      "area": "H",
+      "severity": "minor",
+      "where": "Appendix tex:583ff; Fig showcase footer",
+      "paper_says": "Lean proves counting, one-step symmetry, width/extinction, neutral mutations and acceptance lemmas; 'nothing specific to this pattern is proved'.",
+      "checked": "Read morphoeval/lean/Ruliobiology.lean (494 lines; theorems triples_count, orbit_count, step_reverse/step_palindrome, lightcone_seed, step_void, develop_congr, ratchet_ge/telescopes, win_interior; no 'sorry' found by grep). I read Lean and did not compile it, per brief.",
+      "verdict": "could-not-check",
+      "fix": "English scope statements are accurate and unusually careful. Remaining risk is only presentational: the showcase figure's own footer says 'computed and proved', which a skimming reader will attach to the organism; the caption disclaims this, but the image will be reused without its caption. Change the footer text in the image itself."
+    },
+    {
+      "id": "F10",
+      "area": "B",
+      "severity": "minor",
+      "where": "tex symmetry Plan paragraph; PREREGISTRATION.md Amendment 2",
+      "paper_says": "Paper: stage 2 is 'a follow-up whose design was chosen after seeing stage 1' and the pooled row is descriptive. Amendment 2 itself says: 'if similar, mirror symmetry itself drives the preference'.",
+      "checked": "Read PREREGISTRATION.md Amendments 1-3 and LAUNCH.md files; dates are internally consistent (amendments 2026-12-14, stage-3 launch before stage-3 data per files). Commit timing itself: could-not-check (no git history in snapshot), as the paper itself discloses.",
+      "verdict": "unclear",
+      "fix": "No change needed to results reporting (the paper corrects the amendment's over-interpretation), but do not quote Amendment 2's 'symmetry itself' sentence anywhere without the paper's correction; ideally note the amendment's interpretation was superseded."
+    },
+    {
+      "id": "F11",
+      "area": "E",
+      "severity": "minor",
+      "where": "tex curation, 'Symmetry is also a human choice'",
+      "paper_says": "'Symmetry is also a human choice... Wolfram also evolves asymmetric rules, but the essay's showcase organisms, and ours, are symmetric.'",
+      "checked": "Essay not available in snapshot (could-not-check that all showcase organisms are symmetric, and why symmetry was imposed).",
+      "verdict": "unsupported",
+      "fix": "This is sound as a conditional (if galleries are symmetric and symmetry is preferred, design contributes to appeal) but 'human choice' implies a taste-guided selection that the paper elsewhere correctly says is unattested ('We have no statement that either was made for beauty'). Retitle to 'Symmetry is built in, not evolved' and keep the motive claim out."
+    },
+    {
+      "id": "F12",
+      "area": "I",
+      "severity": "minor",
+      "where": "Bibliography tex:170ff; LITERATURE.md",
+      "paper_says": "31 references, all cited; symmetry literature summarised at abstract level.",
+      "checked": "Internal consistency: every \\cite has a \\bibitem and vice versa (31/31, script-checked); no unresolved \\ref. LITERATURE.md states each symmetry reference was checked by web search, none read in full. I had no outside access in this snapshot, so existence/accuracy of the remaining references is could-not-check. weichselbaum2018 is cited without article number/DOI in the bibliography.",
+      "verdict": "could-not-check",
+      "fix": "Complete the weichselbaum2018 locator; before a permanent post, one full-text check of the six load-bearing symmetry citations (jacobsen2002, tinio2009, gartus2013, bertamini2019, leder2019, enquist1994) - the paper's Discussion leans on their direction. The 'no study compares evolved vs unselected CA' claim already carries 'our search was not systematic'; keep it."
+    },
+    {
+      "id": "F13",
+      "area": "J",
+      "severity": "minor",
+      "where": "Ethics and Consent section; disclosure JSON",
+      "paper_says": "No ethics review or exemption was sought for any study (author's decision); pilots had no study-specific consent form; AI disclosure lists model contributions including adversarial reviewers.",
+      "checked": "Ethics text in tex; studies/rulioorganism_2afc_v3/ETHICS.md and LAUNCH.md consent notes; disclosure stages (analysis ai, writing ai) match the paper's AI-use paragraph (language models 'did most of the analysis and writing').",
+      "verdict": "unclear",
+      "fix": "Disclosure is internally consistent and honest, which is what the AI Track requires; but a permanent public post will carry 'no ethics review was sought' - confirm the institution/Prolific terms position before posting, since this cannot be amended after posting. Pilots' lack of consent form is disclosed; keep it prominent."
+    }
+  ],
+  "references": [
+    {
+      "key": "darwin1859",
+      "verdict": "could-not-check",
+      "note": "Quotation and ch.4 attribution internally consistent (also delphi_darwin_ch04_07); no external copy in snapshot."
+    },
+    {
+      "key": "darwin1874",
+      "verdict": "could-not-check",
+      "note": "Figure numbers 47/52 and 1874 A.L. Burt scans could not be verified from files."
+    },
+    {
+      "key": "wolfram2024",
+      "verdict": "could-not-check",
+      "note": "URL given; essay not in snapshot, not fetched."
+    },
+    {
+      "key": "wolfram2026",
+      "verdict": "could-not-check",
+      "note": "Source essay deliberately not included; all essay claims judged on paper's hedging only."
+    },
+    {
+      "key": "jacobsen2002",
+      "verdict": "could-not-check",
+      "note": "LITERATURE.md records abstract-level web check (Leipzig biocog page); not read in full by authors or me."
+    },
+    {
+      "key": "tinio2009",
+      "verdict": "could-not-check",
+      "note": "As above; paper's use ('stable under familiarisation') matches LITERATURE.md summary."
+    },
+    {
+      "key": "gartus2013",
+      "verdict": "could-not-check",
+      "note": "As above."
+    },
+    {
+      "key": "bertamini2019",
+      "verdict": "could-not-check",
+      "note": "PeerJ 7:e7078 recorded in LITERATURE.md; paper's shapes/faces vs landscapes distinction matches it."
+    },
+    {
+      "key": "leder2019",
+      "verdict": "could-not-check",
+      "note": "Recorded; paper uses it only for expertise caveat."
+    },
+    {
+      "key": "enquist1994",
+      "verdict": "could-not-check",
+      "note": "Nature 372:169-172 recorded; used as simulation argument, correctly described as such."
+    },
+    {
+      "key": "weichselbaum2018",
+      "verdict": "differs",
+      "note": "Bibliography entry lacks article number/pages/DOI (i-Perception 9, 2018 only) though LITERATURE-adjacent records give doi 10.1177/2041669518761464 for the related record - entry should be completed."
+    },
+    {
+      "key": "all-31-internal",
+      "verdict": "resolves",
+      "note": "Script check: 31 bibitems, 31 cited keys, no missing or uncited entries; 38 labels, no duplicate or unresolved references after appendices move."
+    }
+  ],
+  "gates": [
+    {
+      "id": "is-a-paper",
+      "verdict": "pass",
+      "reason": "Complete 33-page paper: model, preregistered-style studies, appendices, references; PDF builds and matches tex."
+    },
+    {
+      "id": "not-a-duplicate",
+      "verdict": "unknown",
+      "reason": "Cannot check alphaXiv/arXiv from inside the snapshot (no outside search performed); authors must confirm before upload."
+    },
+    {
+      "id": "authors-named-and-agreed",
+      "verdict": "unknown",
+      "reason": "Single named author (Joel Dietz) in tex, PDF metadata and disclosure; agreement is a personal attestation not checkable from files."
+    },
+    {
+      "id": "right-to-publish",
+      "verdict": "unknown",
+      "reason": "Wolfram figures are stated not reproduced, Darwin images public domain; repository licence and any institutional position not in snapshot."
+    },
+    {
+      "id": "results-traceable",
+      "verdict": "pass",
+      "reason": "Every headline number I recounted from raw responses/raters matches (see numbers); known untraceable items (C-Lean attestation, Class III sweep values, essay figure agreement) are explicitly flagged in the paper itself. Title accuracy is the exception - see track/attestation concern in F1, scored under calibration rather than this gate."
+    },
+    {
+      "id": "track-declared",
+      "verdict": "pass",
+      "reason": "Disclosure declares AI Track stages (analysis ai, writing ai, others mixed) with models/harnesses; consistent with the paper's AI-use section. Paper is mostly AI-written/analysed, so AI Track is the honest track."
+    }
+  ],
+  "report": {
+    "summary": "The paper tests the converse of its title: whether blind selection for long life makes cellular-automaton forms people prefer, finding a small planned effect in grey crops (53.5%) not seen in a confounded colour pilot, no reliable curation-proxy or trait effects, and a large preference for symmetric over asymmetric versions that its own edits do not causally isolate. My recounts from raw responses confirm essentially every headline number, and the hedging is unusually thorough. What remains wrong is presentational and inferential at the margins: the title (and therefore the permanent listing and PDF metadata) asks Darwin's question the paper explicitly did not test, causal 'preference for symmetry' language survives alongside the non-isolation disclaimer, stage 3's artefact control cannot detect the artefacts it purports to check, and 'none repeated' for traits is false in direction for holes and the visual-impact composite.",
+    "strengths": [
+      "Numbers are real: 40+ recounts from raw CSVs match, including stage-3 per-direction and edited-image shares",
+      "Plans, amendments and their post-data timing are disclosed rather than hidden; exploratory vs planned status is labelled throughout",
+      "Limitations section and Data/Code section disclose untraceable items (attested C-Lean check, unstored Class III patterns, unkept seed-choice code) that most papers would omit"
+    ],
+    "weaknesses": [
+      "Title/disclosure/PDF-metadata headline misdescribes the tested question (F1)",
+      "Symmetry causality language exceeds what stages 1-3 license; stage-3 artefact check is insensitive by construction (F2, F3)",
+      "'None repeated' trait summary contradicted in direction by holes and visual impact (F4)",
+      "Small fixed pair sets (20-40 pairs, 9 raters per stage-3 pair) and rater-only tests limit generalisation to new organisms, which the text notes but summaries forget"
+    ],
+    "questions": [
+      "Will you retitle before posting, given posting is permanent and the title is the listing?",
+      "Which half was mirrored was chosen as ink-closest - why is this selection step not in the paper, and does the result survive using the other half?",
+      "Can you add an edit that preserves symmetry but breaks continuity (or vice versa) to separate seam/discontinuity aversion from symmetry preference?",
+      "Is the 'no ethics review sought' statement cleared for permanent public posting?"
+    ],
+    "score_1_to_10": 6,
+    "confidence_1_to_5": 4,
+    "top_three_changes": [
+      "Retitle the paper (tex, PDF metadata, disclosure) to the converse question actually tested",
+      "Purge causal 'preference for symmetry' phrasing wherever the non-isolation qualifier is not in the same sentence; disclose the ink-closest half choice and shift sizes in stage 3",
+      "Correct the trait summary: holes and the size/visual-impact composite did repeat in direction (small, confounded), so 'none repeated' must be qualified"
+    ],
+    "posting_verdict": "post-after-fixes"
+  },
+  "not_checked": [
+    "Git commit timing of all plans (no history in snapshot; files' internal dates are consistent) - could-not-check",
+    "Wolfram essay text and figures (deliberately not included); all essay claims judged on wording only",
+    "Lean compilation (read the file, did not compile, per brief; no sorry found by grep)",
+    "Evolution sweeps, 8M/30M searches and the 3,000-lineage asymmetric search (not rerun, per brief)",
+    "Trait and mixed-model refits from plate_features.csv (checked authors' traits.json arithmetic against tables; numpy/pandas refit not rerun)",
+    "Existence of references requiring web lookup; duplicate status on alphaXiv/arXiv; author agreement and right-to-publish attestations",
+    "Wilcoxon/sign-test p-values requiring scipy - counts and t-tests were recounted, rank tests taken from authors' reanalysis JSON where consistent"
+  ],
+  "part2": {
+    "closure": [
+      {
+        "finding": "Main finding (all three; Muse: fatal): the question title \"Is Evolution Driven by Beauty?\" and an abstract that answered it (\"mostly no\") imply a test of Darwin's beauty-drives-evolution question, which was not run; the studies test the converse. Action: the abstract and conclusion now say explicitly that Darwin's question was not tested and that the converse was. The title itself is the author's decision and is left open.",
+        "status": "partly-closed",
+        "evidence": "Verified in Part 1 (F1): abstract tex:36 and conclusion now state verbatim that Darwin's question was not tested and the converse was; but the title, PDF pdftitle metadata and disclosure title still pose Darwin's untested question as the headline, which is what a listing reader sees."
+      },
+      {
+        "finding": "Applied: symmetry wording (\"preferred the symmetric version under both edits; width, density and alignment also changed; symmetry itself not isolated\")",
+        "status": "partly-closed",
+        "evidence": "That wording landed in abstract tex:36 and stage-3 result tex:361 and my stage-3 recount confirms the underlying numbers; residual causal slips remain ('The one strong preference was for symmetry', 'Shared and personal taste') - Part 1 F2/F3."
+      },
+      {
+        "finding": "Applied: colour pilot reported as 47% (95% CI 42-52), not comparable as a replication",
+        "status": "closed",
+        "evidence": "Recounted from studies/rulioorganism_v4_pilot/data/raters.csv: 0.469, 36 raters, 169/360 trials; abstract and tex:270 carry the 47% (42-52) figure and the not-comparable-as-replication hedge."
+      },
+      {
+        "finding": "Applied: trait effects (pooled within ~5 points; single studies up to ~18, none repeated)",
+        "status": "partly-closed",
+        "evidence": "Numbers verified against studies/beauty_features/traits.json (pooled max deviation 4.5 points; largest single-study deviation 18.3); but 'none repeated' is too strong in direction: holes are <0.5 in all three studies and the visual-impact composite is >0.5 in all three - Part 1 F4."
+      },
+      {
+        "finding": "Applied: \"Shared and personal taste\" paragraph cut to what the data show",
+        "status": "partly-closed",
+        "evidence": "Paragraph is shorter and adds a no-universality disclaimer, but its first sentence still attributes the shared preference to 'symmetry' causally despite non-isolation - Part 1 F2."
+      },
+      {
+        "finding": "Applied: Delphi sentence demoted (no assessor rating)",
+        "status": "closed",
+        "evidence": "Discussion now only states the author's project knowledge graph 'records this sentence as a nanopublication' with a citation; no rating/assessor claim remains in the text I read."
+      },
+      {
+        "finding": "Applied: conclusion no longer says beauty came from a chooser",
+        "status": "closed",
+        "evidence": "Conclusion text attributes the large preference to symmetric forms / imposed symmetry and states Darwin's chooser question was not tested; no claim that beauty in these forms came from a chooser."
+      },
+      {
+        "finding": "Applied: Darwin figure scan source named",
+        "status": "closed",
+        "evidence": "Fig darwin caption names the 1874 A. L. Burt printing, figures 52 and 47, public domain, scans via Wikimedia Commons."
+      },
+      {
+        "finding": "Not done: crossed rater/item reliability analysis",
+        "status": "open",
+        "evidence": "Only the matched-study M1 robustness model uses crossed rater/champion intercepts; trait models cluster by rater only (paper admits not by plate/pair) and symmetry tests are rater-level with fixed pair sets - Part 1 report weaknesses."
+      },
+      {
+        "finding": "Not done: pair-level sensitivity as primary",
+        "status": "open",
+        "evidence": "Primary tests remain per-rater t-tests as planned in all stages; pair-level results are reported descriptively (pairs won, weakest pair) but no pair-level primary/sensitivity analysis was added."
+      },
+      {
+        "finding": "Not done: consent-screen archive for every launch",
+        "status": "open",
+        "evidence": "Paper's Ethics section itself states that for launches other than the matched study the consent screen 'rests on our attestation, not on a saved record'."
+      },
+      {
+        "finding": "Not done: C-Lean output",
+        "status": "open",
+        "evidence": "Paper Appendix states the C-Lean comparison 'is our attestation and is not in the saved reports'; ports/crosscheck_report.json records Lean checks for the Rust port, not saved C-Lean output."
+      },
+      {
+        "finding": "Not done: Lean kernel-check log",
+        "status": "open",
+        "evidence": "No kernel-check log file found in ports/ or the snapshot (grep found only 'by decide +kernel' in the .lean source); I read the Lean file and did not compile it."
+      },
+      {
+        "finding": "Not done: stage-3 control matched on density",
+        "status": "open",
+        "evidence": "Rechecked stage3_mirror/stimuli/balance.json: symmetric version denser on average in both directions (ink-share SMD +0.70 mirroring, +0.38 shifting); only 2/20 mirroring pairs run against density - Part 1 F3."
+      },
+      {
+        "finding": "Gates for the author: authors agreed, right to publish, duplicate check, results traceable",
+        "status": "open",
+        "evidence": "In my Part 1 gates, authors-named-and-agreed, right-to-publish and not-a-duplicate remain 'unknown' (not checkable from the snapshot); results-traceable I judged pass on 40+ raw recounts, with the paper's own flagged exceptions."
+      }
+    ],
+    "score_after": 6,
+    "why": "Round 12's textual fixes verifiably landed (colour-pilot framing, conclusion, Delphi demotion, Darwin scan source, most symmetry hedging) and no result changed on my recounts, so the paper is not worse than the round-12 score of 5 - I keep my Part 1 score of 6 rather than raising it, because the round's own main finding remains partly open by the author's choice (the permanent title still misdescribes the tested question) and every 'Not done' item (crossed reliability, density-matched stage-3 control, C-Lean output, kernel log, consent archive) is still open in the files."
+  }
+}

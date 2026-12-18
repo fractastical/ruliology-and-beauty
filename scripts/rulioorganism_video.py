@@ -169,9 +169,9 @@ def s_open(t, dur):
     c = canvas(); rows = int(HERO.height * (0.18 + 0.82 * ease(t / (dur * 0.85))))   # never an empty first frame
     top = max(0, rows - 960); view = HERO.crop((0, top, HERO.width, max(top + 1, rows)))
     paste(c, view, 1330, 60)
-    text(c, (170, 260), "Is evolution", 112, w="ultra")
-    text(c, (170, 385), "driven by", 112, w="ultra")
-    text(c, (170, 510), "beauty?", 112, w="ultra")
+    text(c, (170, 260), "Does blind", 112, w="ultra")
+    text(c, (170, 385), "evolution", 112, w="ultra")
+    text(c, (170, 510), "produce beauty?", 112, w="ultra")
     text(c, (176, 660), "the example of ruliobiology", 40, ACCENT)
     text(c, (176, 740), "What do people find beautiful", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
     text(c, (176, 792), "in evolved cellular automata?", 40, MUTED, alpha=ease((t - 1.8) / 1.0))
@@ -347,7 +347,7 @@ def s_end(t, dur):
     c.paste(STRIP.crop((off, 0, off + W, 640)), (0, 440))
     text(c, (W // 2, 120), "Symmetry is built into the rules from the start.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
     text(c, (W // 2, 210), "People's choices tracked it far more than evolution.", 52, ACCENT, "ultra", "ma", alpha=ease((t - 2.4) / 1.0))
-    text(c, (W // 2, 330), "Is Evolution Driven by Beauty?  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
+    text(c, (W // 2, 330), "Does Blind Evolution Produce Beauty?  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
     return c
 
 SCENES = [

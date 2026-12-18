@@ -46,4 +46,4 @@ ax.set_yticks(yt, yl, fontsize=9); ax.set_xlim(0.3, 1.0); ax.set_ylim(-y + 0.4, 
 ax.set_xlabel("Contrast rows: observed share of choices for the first-named form. Trait rows: modelled share per 1 SD (see caption)\n(dot = estimate, line = 95% CI; grey band = 40-60%)", fontsize=9)
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.tick_params(axis="y", length=0)
-fig.tight_layout(); out = R / "figures/rulioorganism_all_factors.png"; fig.savefig(out, dpi=200); print(out)
+fig.tight_layout(); out = R / "figures/rulioorganism_all_factors.png"; fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.15); print(out)

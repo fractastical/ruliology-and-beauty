@@ -295,7 +295,7 @@ def render_showcase(lineage: dict, cap: int, out: pathlib.Path, n_tiles: int = 4
     fig.text(X(margin), Y(y + caption_h), f"genome {lineage['genome']}", fontsize=7, color=INK_SOFT,
              family="monospace", ha="left", va="bottom")
     fig.text(X(margin + content_w), Y(y + caption_h),
-             "computed and proved in morphoeval/lean/Ruliobiology.lean", fontsize=7, color=INK_SOFT,
+             "computed with the model defined in morphoeval/lean/Ruliobiology.lean", fontsize=7, color=INK_SOFT,
              ha="right", va="bottom")
 
     fig.savefig(out, dpi=dpi, facecolor=PAPER)

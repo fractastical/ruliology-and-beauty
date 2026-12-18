@@ -305,20 +305,22 @@ def argus_mask(h):
         _ARGUS = ImageOps.invert(g.resize((int(g.width * h / g.height), h), Image.LANCZOS))
     return _ARGUS
 
+_DARWIN_ORGS = None
 def s_darwin(t, dur):
-    c = canvas(); ghost(c, t, 7)
-    m = argus_mask(660)
-    a = ease((t - 0.2) / 1.2) * 0.85
-    c.paste(Image.new("RGB", m.size, TXT), (W - m.width - 120, 230), m.point(lambda v: int(v * a)))
-    text(c, (W - 120, 905), "Argus pheasant, Darwin, Descent of Man, 1874", 22, MUTED, anchor="ra", alpha=a)
-    text(c, (170, 200), "Where evolution does make beauty", 64, w="ultra")
-    q = ["\u201cfemale birds, by selecting, during thousands of generations,",
-         "the most melodious or beautiful males, according to their",
-         "standard of beauty\u2026\u201d"]
-    for i, line in enumerate(q):
-        text(c, (176, 360 + i * 58), line, 40, TXT, alpha=ease((t - 0.5) / 0.8))
-    text(c, (176, 560), "Darwin, On the Origin of Species, 1859, ch. 4", 28, MUTED, alpha=ease((t - 0.9) / 0.8))
-    text(c, (176, 720), "Beauty builds up when something chooses it.", 46, ACCENT, "regular", alpha=ease((t - 2.2) / 0.8))
+    """Imagery first: Darwin's displaying pheasant on the left, raters' favourite organisms growing on the right."""
+    global _DARWIN_ORGS
+    if _DARWIN_ORGS is None:
+        _DARWIN_ORGS = [org(_G[k][:300], 3) for k in (2, 0, 4)]
+    c = canvas()
+    m = argus_mask(820)
+    a = ease((t - 0.1) / 1.0) * 0.9
+    c.paste(Image.new("RGB", m.size, TXT), (110, 150), m.point(lambda v: int(v * a)))
+    text(c, (110, 990), "Argus pheasant displaying, from Darwin's Descent of Man, 1874", 22, MUTED, alpha=a)
+    for k, (im, cx) in enumerate(zip(_DARWIN_ORGS, (1100, 1420, 1740))):
+        t0 = 1.5 + 1.5 * k
+        rows = int(im.height * ease((t - t0) / 5.0))
+        if rows > 0: paste(c, im, cx, 140, rows=rows)
+    text(c, (W // 2, 40), "Beauty can drive evolution, when something chooses it.", 40, ACCENT, "regular", "ma", alpha=ease((t - 6.5) / 1.0))
     return c
 
 def s_lit(t, dur):

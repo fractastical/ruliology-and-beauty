@@ -319,7 +319,7 @@ def s_darwin(t, dur):
         text(c, (176, 360 + i * 58), line, 40, TXT, alpha=ease((t - 0.5) / 0.8))
     text(c, (176, 560), "Darwin, On the Origin of Species, 1859, ch. 4", 28, MUTED, alpha=ease((t - 0.9) / 0.8))
     text(c, (176, 720), "Beauty builds up when something chooses it.", 46, ACCENT, "regular", alpha=ease((t - 2.2) / 0.8))
-    text(c, (176, 790), "Here nothing chose, except the modeller, who chose symmetry.", 36, TXT, alpha=ease((t - 3.2) / 0.8))
+    text(c, (176, 790), "Here nobody chose for looks; symmetry was built in.", 36, TXT, alpha=ease((t - 3.2) / 0.8))
     return c
 
 def s_lit(t, dur):
@@ -345,7 +345,7 @@ def s_end(t, dur):
         STRIP = Image.blend(Image.new("RGB", STRIP.size, tuple(BG)), STRIP, 0.8)
     c = canvas(); off = int(t * 55) % (STRIP.width // 2)
     c.paste(STRIP.crop((off, 0, off + W, 640)), (0, 440))
-    text(c, (W // 2, 120), "Symmetry is built into the rules by the modeller.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
+    text(c, (W // 2, 120), "Symmetry is built into the rules from the start.", 52, TXT, "ultra", "ma", alpha=ease(t / 1.0))
     text(c, (W // 2, 210), "People's choices tracked it far more than evolution.", 52, ACCENT, "ultra", "ma", alpha=ease((t - 2.4) / 1.0))
     text(c, (W // 2, 330), "Is Evolution Driven by Beauty?  ·  github.com/fractastical/ruliology-and-beauty", 28, MUTED, anchor="ma", alpha=ease((t - 3.5) / 1.0))
     return c
@@ -362,8 +362,8 @@ SCENES = [
     (s_sym, "But symmetric organisms won nine times in ten, even against asymmetric ones that stood upright.", 7),
     (s_same, "Even for the same organism, mirrored, or with its symmetry broken, ninety-two percent chose the symmetric version.", 8),
     (s_lit, "That fits decades of research: people tend to prefer symmetry, in patterns, shapes and faces. But not everyone, and not for every kind of image.", 8.5),
-    (s_darwin, "Darwin saw where evolution does make beauty: female birds choosing the most beautiful males, over thousands of generations. Beauty builds up when something chooses it. In our model, nothing chose, except the modeller, who chose symmetry.", 10),
-    (s_end, "Symmetry is built into these rules by the modeller. In our tests, people's choices tracked that design choice far more than evolution.", 9),
+    (s_darwin, "Darwin saw where evolution does make beauty: female birds choosing the most beautiful males, over thousands of generations. Beauty builds up when something chooses it. In our model, nobody chose for looks; symmetry was built in from the start.", 10),
+    (s_end, "Symmetry is built into these rules from the start. In our tests, people's choices tracked that design choice far more than evolution.", 9),
 ]
 
 def pad_music(seconds, path, sr=48000):

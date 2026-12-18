@@ -398,7 +398,7 @@ def main():
             fx = ""
             if rec: a = rec[0]; fx = "bass=g=6:f=140:w=0.7,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200,alimiter=limit=0.9,"   # warmer recorded voice
             elif not line:
-                a = td / f"a{i}.wav"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "0.5", str(a)], check=True)
+                a = td / f"silence{i}.wav"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "0.5", str(a)], check=True)
             else: a = td / f"a{i}.aiff"; subprocess.run(["say", "-v", VOICE, "-r", str(RATE), "-o", str(a), line], check=True)
             ad = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(a)],
                                       capture_output=True, text=True, check=True).stdout)

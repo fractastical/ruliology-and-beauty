@@ -366,19 +366,19 @@ def s_end(t, dur):
     text(c, (W // 2, 300), "Full paper on alphaXiv  \u00b7  github.com/fractastical/ruliology-and-beauty", 30, MUTED, anchor="ma", alpha=ease((t - 1.8) / 1.0))
     return c
 
-SCENES = [   # narration: videos/NARRATION.md; "" = music only
-    (s_open, "", 4.5),
-    (s_darwin, "Darwin suggested that evolution isn't only about survival. Beauty can drive it too: female birds choosing the most beautiful males, over thousands of generations.", 9),
-    (s_evolve, "Stephen Wolfram's new ruliobiology evolves organisms made of simple mathematical rules, and borrows Darwin's phrase, endless forms most beautiful.", 9),
-    (s_engines, "", 6.5),
-    (s_choice, "But his evolution only rewards living longer. Nothing in it aims at beauty. So we asked: what makes people find these forms beautiful?", 8),
-    (s_evidence, "We ran five studies with two hundred and twenty-five people. Evolution added very little.", 6),
-    (s_sym, "Only one thing had a large effect: symmetry. People chose the symmetric form about nine times in ten.", 7),
-    (s_same, "But symmetry isn't produced by the evolution. It's built into the rules from the start, and Wolfram hand-picks which forms to show.", 8),
-    (s_builtin, "So here, the one strong preference came from how the model was designed, not from evolution.", 6),
-    (s_traits, "", 6),
-    (s_question, "Nearly everyone agreed about symmetry, while nothing else people liked held up across studies. Could it be that beauty is something more fundamental than the eye of the beholder?", 9),
-    (s_end, "See the full paper on alphaXiv: Does Blind Evolution Produce Beauty? The Example of Ruliobiology.", 7),
+SCENES = [   # narration: videos/NARRATION.md (lines 2, 4 and 7 each span two slides); "" = music only
+    (s_open, "", 3.0),
+    (s_darwin, "Darwin suggested that evolution isn't only about survival. Beauty can drive it too: female birds choosing the most beautiful males, over thousands of generations.", 3),
+    (s_evolve, "Stephen Wolfram's new ruliobiology evolves organisms made of simple mathematical rules,", 3),
+    (s_engines, "and borrows Darwin's phrase, endless forms most beautiful.", 5),
+    (s_choice, "But his evolution only rewards living longer. Nothing in it aims at beauty. So we asked: what makes people find these forms beautiful?", 3),
+    (s_evidence, "We ran five studies with two hundred and twenty-five people. Evolution added very little.", 3),
+    (s_sym, "Only one thing had a large effect: symmetry. People chose the symmetric form about nine times in ten.", 3),
+    (s_same, "But symmetry isn't produced by the evolution. It's built into the rules from the start, and Wolfram hand-picks which forms to show.", 3),
+    (s_builtin, "So here, the one strong preference came from how the model was designed, not from evolution.", 3),
+    (s_traits, "Nearly everyone agreed about symmetry, while nothing else people liked held up across studies.", 5),
+    (s_question, "Could it be that beauty is something more fundamental than the eye of the beholder?", 3),
+    (s_end, "See the full paper on alphaXiv: Does Blind Evolution Produce Beauty? The Example of Ruliobiology.", 5),
 ]
 
 def pad_music(seconds, path, sr=48000):
@@ -404,8 +404,8 @@ def main():
             else: a = td / f"a{i}.aiff"; subprocess.run(["say", "-v", VOICE, "-r", str(RATE), "-o", str(a), line], check=True)
             ad = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(a)],
                                       capture_output=True, text=True, check=True).stdout)
-            dur = max(mn, ad + 0.6); durs.append(dur); w = td / f"a{i}.wav"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", f"{fx}adelay=300|300,apad,atrim=0:{dur:.3f}",
+            dur = max(mn, ad + 0.35); durs.append(dur); w = td / f"a{i}.wav"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", f"{fx}adelay=150|150,apad,atrim=0:{dur:.3f}",
                             "-ar", "48000", "-ac", "1", str(w)], check=True)
             parts.append(w); print(f"scene {i}: {dur:.1f}s (speech {ad:.1f}s)", flush=True)
         (td / "al.txt").write_text("".join(f"file '{p}'\n" for p in parts))

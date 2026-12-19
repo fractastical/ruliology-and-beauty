@@ -1,0 +1,337 @@
+{
+ "status": "robustness check written after the data; exploratory, not a planned test",
+ "models": {
+  "v2": {
+   "n_choices": 720,
+   "n_raters": 10,
+   "n_pairs": 72,
+   "max_abs_correlation_between_traits": 0.862,
+   "traits": {
+    "log_aspect": {
+     "label": "taller / narrower",
+     "pick_share": 0.5633,
+     "ci95": [
+      0.4755,
+      0.6474
+     ],
+     "p": 0.1570157481879065,
+     "p_holm": 0.4710472445637195
+    },
+    "fill": {
+     "label": "more filled in",
+     "pick_share": 0.4133,
+     "ci95": [
+      0.2091,
+      0.6524
+     ],
+     "p": 0.48337671277393934,
+     "p_holm": 0.9667534255478787
+    },
+    "colour_entropy": {
+     "label": "more mixed colours",
+     "pick_share": 0.5217,
+     "ci95": [
+      0.4599,
+      0.5828
+     ],
+     "p": 0.4914167322849473,
+     "p_holm": 0.9667534255478787
+    },
+    "complexity": {
+     "label": "more complex (less compressible)",
+     "pick_share": 0.3537,
+     "ci95": [
+      0.2634,
+      0.4557
+     ],
+     "p": 0.005453401488624138,
+     "p_holm": 0.038173810420368964
+    },
+    "texture_fineness": {
+     "label": "finer, busier texture",
+     "pick_share": 0.8701,
+     "ci95": [
+      0.6351,
+      0.9627
+     ],
+     "p": 0.005675533754348989,
+     "p_holm": 0.038173810420368964
+    },
+    "outline_jaggedness": {
+     "label": "more ragged outline",
+     "pick_share": 0.2511,
+     "ci95": [
+      0.183,
+      0.3342
+     ],
+     "p": 1.1046646759030765e-07,
+     "p_holm": 8.837317407224612e-07
+    },
+    "holes_per_1000": {
+     "label": "more holes / speckle",
+     "pick_share": 0.3638,
+     "ci95": [
+      0.2705,
+      0.4685
+     ],
+     "p": 0.01138421080721424,
+     "p_holm": 0.04553684322885696
+    },
+    "mirror_symmetry": {
+     "label": "more mirror-symmetric",
+     "pick_share": 0.7161,
+     "ci95": [
+      0.566,
+      0.8299
+     ],
+     "p": 0.005992517108512981,
+     "p_holm": 0.038173810420368964
+    }
+   }
+  },
+  "v3": {
+   "n_choices": 2020,
+   "n_raters": 101,
+   "n_pairs": 80,
+   "max_abs_correlation_between_traits": 0.769,
+   "traits": {
+    "log_aspect": {
+     "label": "taller / narrower",
+     "pick_share": 0.3071,
+     "ci95": [
+      0.2261,
+      0.4021
+     ],
+     "p": 0.00013060367810357456,
+     "p_holm": 0.0009142257467250219
+    },
+    "fill": {
+     "label": "more filled in",
+     "pick_share": 0.5513,
+     "ci95": [
+      0.3703,
+      0.7197
+     ],
+     "p": 0.5837090943512877,
+     "p_holm": 1.0
+    },
+    "colour_entropy": {
+     "label": "more mixed colours",
+     "pick_share": 0.4911,
+     "ci95": [
+      0.4371,
+      0.5452
+     ],
+     "p": 0.7474686479700003,
+     "p_holm": 1.0
+    },
+    "complexity": {
+     "label": "more complex (less compressible)",
+     "pick_share": 0.5092,
+     "ci95": [
+      0.4444,
+      0.5737
+     ],
+     "p": 0.7813154360818079,
+     "p_holm": 1.0
+    },
+    "texture_fineness": {
+     "label": "finer, busier texture",
+     "pick_share": 0.4954,
+     "ci95": [
+      0.3683,
+      0.6231
+     ],
+     "p": 0.9448763682423746,
+     "p_holm": 1.0
+    },
+    "outline_jaggedness": {
+     "label": "more ragged outline",
+     "pick_share": 0.5024,
+     "ci95": [
+      0.4624,
+      0.5424
+     ],
+     "p": 0.9066336180292619,
+     "p_holm": 1.0
+    },
+    "holes_per_1000": {
+     "label": "more holes / speckle",
+     "pick_share": 0.4705,
+     "ci95": [
+      0.4262,
+      0.5154
+     ],
+     "p": 0.19776693731545902,
+     "p_holm": 1.0
+    }
+   }
+  },
+  "v4": {
+   "n_choices": 720,
+   "n_raters": 36,
+   "n_pairs": 80,
+   "max_abs_correlation_between_traits": 0.904,
+   "traits": {
+    "log_aspect": {
+     "label": "taller / narrower",
+     "pick_share": 0.445,
+     "ci95": [
+      0.3846,
+      0.5071
+     ],
+     "p": 0.08236357767499326,
+     "p_holm": 0.4118178883749663
+    },
+    "fill": {
+     "label": "more filled in",
+     "pick_share": 0.4572,
+     "ci95": [
+      0.3834,
+      0.5328
+     ],
+     "p": 0.26704872552944214,
+     "p_holm": 0.7376307517087738
+    },
+    "colour_entropy": {
+     "label": "more mixed colours",
+     "pick_share": 0.5332,
+     "ci95": [
+      0.5005,
+      0.5656
+     ],
+     "p": 0.04654571130707446,
+     "p_holm": 0.29895566427183035
+    },
+    "complexity": {
+     "label": "more complex (less compressible)",
+     "pick_share": 0.5622,
+     "ci95": [
+      0.4781,
+      0.6429
+     ],
+     "p": 0.14653376327484427,
+     "p_holm": 0.5861350530993771
+    },
+    "texture_fineness": {
+     "label": "finer, busier texture",
+     "pick_share": 0.4716,
+     "ci95": [
+      0.3749,
+      0.5705
+     ],
+     "p": 0.5753471311471164,
+     "p_holm": 0.7376307517087738
+    },
+    "outline_jaggedness": {
+     "label": "more ragged outline",
+     "pick_share": 0.5464,
+     "ci95": [
+      0.5015,
+      0.5905
+     ],
+     "p": 0.04270795203883291,
+     "p_holm": 0.29895566427183035
+    },
+    "holes_per_1000": {
+     "label": "more holes / speckle",
+     "pick_share": 0.4746,
+     "ci95": [
+      0.4321,
+      0.5175
+     ],
+     "p": 0.24587691723625793,
+     "p_holm": 0.7376307517087738
+    }
+   }
+  },
+  "pooled": {
+   "n_choices": 3460,
+   "n_raters": 147,
+   "n_pairs": 232,
+   "max_abs_correlation_between_traits": 0.772,
+   "traits": {
+    "log_aspect": {
+     "label": "taller / narrower",
+     "pick_share": 0.4705,
+     "ci95": [
+      0.4266,
+      0.5148
+     ],
+     "p": 0.19169249223829032,
+     "p_holm": 0.38338498447658065
+    },
+    "fill": {
+     "label": "more filled in",
+     "pick_share": 0.5212,
+     "ci95": [
+      0.4546,
+      0.5871
+     ],
+     "p": 0.532970180120182,
+     "p_holm": 0.532970180120182
+    },
+    "colour_entropy": {
+     "label": "more mixed colours",
+     "pick_share": 0.5222,
+     "ci95": [
+      0.4941,
+      0.5501
+     ],
+     "p": 0.12100412130631297,
+     "p_holm": 0.3630123639189389
+    },
+    "complexity": {
+     "label": "more complex (less compressible)",
+     "pick_share": 0.4321,
+     "ci95": [
+      0.3687,
+      0.4979
+     ],
+     "p": 0.04301808748973688,
+     "p_holm": 0.2581085249384213
+    },
+    "texture_fineness": {
+     "label": "finer, busier texture",
+     "pick_share": 0.5954,
+     "ci95": [
+      0.4977,
+      0.6862
+     ],
+     "p": 0.05568645643337115,
+     "p_holm": 0.2784322821668557
+    },
+    "outline_jaggedness": {
+     "label": "more ragged outline",
+     "pick_share": 0.4441,
+     "ci95": [
+      0.4004,
+      0.4886
+     ],
+     "p": 0.013941604990308188,
+     "p_holm": 0.09759123493215731
+    },
+    "holes_per_1000": {
+     "label": "more holes / speckle",
+     "pick_share": 0.4641,
+     "ci95": [
+      0.4253,
+      0.5034
+     ],
+     "p": 0.07308167464458752,
+     "p_holm": 0.2923266985783501
+    },
+    "mirror_symmetry": {
+     "label": "more mirror-symmetric",
+     "pick_share": 0.6505,
+     "ci95": [
+      0.5456,
+      0.7425
+     ],
+     "p": 0.005450696284630665,
+     "p_holm": 0.04360557027704532
+    }
+   }
+  }
+ }
+}

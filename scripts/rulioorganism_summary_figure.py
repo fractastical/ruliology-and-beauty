@@ -29,7 +29,7 @@ rows += [("Symmetry", None, None, None),
          ("More mirror-symmetric, trait in the second pilot (n=10)", t["mirror_symmetry"]["pick_share"], *t["mirror_symmetry"]["ci95"]),
          ("Symmetric vs. asymmetric, stage 1 (n=8)", s1["mean"], s1["ci95"][0], min(1.0, s1["ci95"][1])),
          ("Symmetric vs. upright asymmetric, stage 2 (n=19)", s2["mean"], s2["ci95"][0], min(1.0, s2["ci95"][1])),
-         ("Same organism, symmetric vs. not, stage 3 (n=18)", s3["mean"], s3["ci95"][0], min(1.0, s3["ci95"][1]))]
+         ("Same organism, symmetric version under two edits, stage 3 (n=18)", s3["mean"], s3["ci95"][0], min(1.0, s3["ci95"][1]))]
 fig, ax = plt.subplots(figsize=(8.2, 6.4)); y = 0; yt, yl = [], []
 group = ""
 for lab, m, lo, hi in rows:

@@ -108,3 +108,12 @@ it. Stage 3 manipulates symmetry within one organism. Stages 1-2 are unchanged a
   image was chosen. If symmetry drives choice, both direction shares exceed 0.5 and the editing-bias
   estimate is near 0.5.
 * Exclusions: as above (catch, both retests inconsistent, median gap < 1 s, > 90% one side).
+
+## Note added 2026-12-19, after all data: Amendment 3's stimulus description
+
+Amendment 3 says that within each pair "the organism, its cells and colours are the same; height, width and ink
+count are equal or nearly so". That describes the intent, not the plates shown. Mirroring one half changes the
+grid's width and shape; shifting one half leaves a seam and changes height and display scale; the symmetric
+version was denser on average in both directions (see `stage3_mirror/stimuli/balance.json` and the paper).
+Amendment 2's reading that stages 1-2 test "symmetry itself" is likewise not licensed: those stages compare
+different organisms. The amendments are left as written; this note records the correction.

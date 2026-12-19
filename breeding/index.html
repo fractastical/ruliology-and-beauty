@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breed a pattern</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --accent: #7c4dfb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fafafa; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: #fff; }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  #progress { color: var(--muted); font-variant-numeric: tabular-nums; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
+  .prompt { margin: 0 0 16px; font-size: 17px; }
+  #grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tile { position: relative; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 8px; cursor: pointer;
+          display: flex; align-items: center; justify-content: center; height: 300px; transition: border-color .12s, transform .12s; }
+  .tile:hover, .tile:focus-visible { border-color: var(--accent); outline: none; transform: translateY(-2px); }
+  .tile canvas { max-width: 100%; max-height: 100%; image-rendering: auto; }
+  .tile .tag { position: absolute; top: 6px; left: 8px; font-size: 12px; color: var(--muted); }
+  .panel { max-width: 680px; margin: 40px auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; }
+  .panel h2 { margin-top: 0; }
+  button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  #final { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  #final canvas { border: 1px solid var(--line); border-radius: 8px; background: #fff; max-height: 520px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  @media (max-width: 800px) { #grid { grid-template-columns: repeat(2, 1fr); } .tile { height: 240px; } }
+</style>
+</head>
+<body>
+<header><h1>Breed a pattern</h1><span id="progress"></span></header>
+<main id="app"></main>
+<script src="engine.js"></script>
+<script>
+"use strict";
+// ---------------------------------------------------------------- study configuration (see README.md)
+// DATAPIPE_ID: the experiment ID from pipe.jspsych.org (saves each record to the researcher's OSF project).
+// COMPLETION_CODE: the code from the Prolific study's "completion paths". Empty values = test mode:
+// nothing is sent, and the record can be downloaded at the end instead.
+const DATAPIPE_ID = "";
+const COMPLETION_CODE = "";
+// ---------------------------------------------------------------- settings
+const GENERATIONS = 20, OPTIONS = 8, CAP = 1000, MIN_LIFE = 12;
+const PALETTE = [[255, 255, 255], [15, 206, 172], [124, 77, 251], [249, 202, 6], [238, 80, 7]];
+const params = new URLSearchParams(location.search);
+const seed = Number(params.get("seed")) || (Date.now() ^ (Math.random() * 1e9)) >>> 0;
+const rand = Rulio.rng(seed);
+const ri = n => Math.floor(rand() * n);
+const TEST = !DATAPIPE_ID || params.has("test");
+// Prolific adds these to the link; we keep the study and session codes, never the participant ID
+const STUDY = params.get("STUDY_ID") || "", SESSION = params.get("SESSION_ID") || "";
+const log = { app: "rulioorganism-breeding", version: "1.0", test: TEST, study_id: STUDY, session_id: SESSION, seed, cap: CAP, generations: GENERATIONS,
+              options: OPTIONS, started: new Date().toISOString(), screen: [innerWidth, innerHeight], steps: [] };
+
+// ---------------------------------------------------------------- organisms
+function finiteOrganism(lut) {
+  const o = Rulio.develop(lut, CAP);
+  return o.finite && o.lifetime >= MIN_LIFE && o.width >= 3 ? o : null;
+}
+// a starting form: as in Wolfram's evolution, start from the all-blank rule and keep random changes that let the
+// pattern live at least as long, stopping as soon as it lives 20 rows (most random rules die after one row)
+function randomStart() {
+  for (;;) {
+    let lut = new Uint8Array(125), life = 1;
+    for (let k = 0; k < 3000; k++) {
+      const c = lut.slice(), i = 1 + ri(124);
+      c[i] = (c[i] + 1 + ri(4)) % 5;
+      const o = Rulio.develop(c, CAP);
+      if (o.finite && o.lifetime >= life) {
+        lut = c; life = o.lifetime;
+        if (life >= 20 && o.width >= 3) return { lut, o, changed: null };
+      }
+    }
+  }
+}
+// a child: one entry of the parent's rule set to a different colour, keeping only changes that show
+function mutant(parent, seen) {
+  for (let tries = 0; tries < 4000; tries++) {
+    const lut = parent.lut.slice(), i = 1 + ri(124);
+    lut[i] = (lut[i] + 1 + ri(4)) % 5;
+    const k = Rulio.key(lut); if (seen.has(k)) continue;
+    const o = finiteOrganism(lut);
+    if (!o) continue;
+    if (o.lifetime === parent.o.lifetime && o.width === parent.o.width && sameCells(o, parent.o)) continue;
+    seen.add(k); return { lut, o, changed: i };
+  }
+  return null;
+}
+function sameCells(a, b) {
+  if (a.rows.length !== b.rows.length) return false;
+  for (let y = 0; y < a.rows.length; y++) {
+    const [oa, ca] = a.rows[y], [ob, cb] = b.rows[y];
+    if (oa - a.lo !== ob - b.lo || ca.length !== cb.length) return false;
+    for (let x = 0; x < ca.length; x++) if (ca[x] !== cb[x]) return false;
+  }
+  return true;
+}
+
+// ---------------------------------------------------------------- drawing: whole life, seed at the top
+function draw(o, maxW, maxH) {
+  const off = document.createElement("canvas"); off.width = o.width; off.height = o.lifetime;
+  const ctx = off.getContext("2d"), img = ctx.createImageData(o.width, o.lifetime), d = img.data;
+  d.fill(255);
+  o.rows.forEach(([x0, cells], y) => {
+    for (let x = 0; x < cells.length; x++) {
+      const p = (y * o.width + (x0 - o.lo + x)) * 4, c = PALETTE[cells[x]];
+      d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2];
+    }
+  });
+  ctx.putImageData(img, 0, 0);
+  const s = Math.min(maxW / o.width, maxH / o.lifetime, 8);
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(o.width * s)); cv.height = Math.max(1, Math.round(o.lifetime * s));
+  const c2 = cv.getContext("2d"); c2.imageSmoothingEnabled = s < 1; c2.imageSmoothingQuality = "high";
+  c2.drawImage(off, 0, 0, cv.width, cv.height);
+  return cv;
+}
+
+// ---------------------------------------------------------------- screens
+const app = document.getElementById("app"), progress = document.getElementById("progress");
+let generation = 0, parent = null, shownAt = 0;
+
+function consent() {
+  progress.textContent = "";
+  app.innerHTML = `<div class="panel"><h2>Breed a pattern: information and consent</h2>
+    <p>This study is run by Joel Dietz of Project Delphi. You will see abstract, computer-generated patterns and pick
+    the one you find most beautiful, ${GENERATIONS} times. There are no right or wrong answers. It takes about 4 minutes.</p>
+    <p><b>Your data.</b> We record your choices, the patterns shown, the time each choice took, your screen size, and the
+    Prolific study and session codes. We do not record your Prolific ID, name, age or any other personal details. The
+    records are stored in the researcher's project on the Open Science Framework and will be published openly with the
+    research so that others can check the results.</p>
+    <p><b>Taking part is voluntary.</b> You can stop at any time by closing this page or returning the study on Prolific,
+    without giving a reason; incomplete records are not used. If you want your data removed after finishing, message us
+    through Prolific within 30 days; we can find your record through Prolific's session code.</p>
+    <p><b>Questions or concerns:</b> message Joel Dietz through Prolific or email info@delphibio.org.</p>
+    <p>By clicking <b>I agree</b> you confirm that you are 18 or older, have read this information, and agree to take part.</p>
+    <div class="row"><button id="yes">I agree</button><button class="secondary" id="no">I do not agree</button></div></div>`;
+  document.getElementById("yes").onclick = () => { log.consented = new Date().toISOString(); intro(); };
+  document.getElementById("no").onclick = () => {
+    app.innerHTML = `<div class="panel"><h2>Thank you</h2><p>You chose not to take part. Nothing has been recorded.
+      Please close this page and return the study on Prolific.</p></div>`;
+  };
+}
+
+function intro() {
+  progress.textContent = "";
+  app.innerHTML = `<div class="panel"><h2>Breed a pattern</h2>
+    <p>Each screen shows ${OPTIONS} patterns. Each one grows from a single dot at the top, row by row, until it dies out at the bottom.</p>
+    <p><b>Click the one you find most beautiful.</b> It becomes the parent of the next screen, where you will see it again
+    alongside ${OPTIONS - 1} slightly changed offspring. There are ${GENERATIONS} screens; it takes about 3 minutes.</p>
+    ${TEST ? `<p class="muted">Test mode: nothing is sent anywhere. At the end you can download the record.</p>` : ""}
+    <div class="row"><button id="go">Start</button></div></div>`;
+  document.getElementById("go").onclick = () => { const opts = []; for (let k = 0; k < OPTIONS; k++) opts.push(randomStart()); show(opts); };
+}
+
+function show(opts) {
+  progress.textContent = `Screen ${generation + 1} of ${GENERATIONS}`;
+  app.innerHTML = `<p class="prompt">${generation === 0 ? "Pick the pattern you find most beautiful." :
+    "Pick the most beautiful. One of these is the pattern you chose last time; the others are its offspring."}</p><div id="grid"></div>`;
+  const grid = document.getElementById("grid");
+  const order = opts.map((_, i) => i); for (let i = order.length - 1; i > 0; i--) { const j = ri(i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+  order.forEach(i => {
+    const t = document.createElement("div"); t.className = "tile"; t.tabIndex = 0;
+    t.appendChild(draw(opts[i].o, 260, 280));
+    t.onclick = () => choose(opts, i, order);
+    t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") choose(opts, i, order); };
+    grid.appendChild(t);
+  });
+  shownAt = performance.now();
+}
+
+function choose(opts, i, order) {
+  log.steps.push({ generation, ms: Math.round(performance.now() - shownAt), chosen: i, position: order.indexOf(i),
+                   parent_kept: generation > 0 && i === 0,
+                   options: opts.map(x => ({ rule: Rulio.key(x.lut), lifetime: x.o.lifetime, width: x.o.width, changed: x.changed ?? null })) });
+  parent = opts[i]; generation++;
+  if (generation >= GENERATIONS) return finish();
+  const seen = new Set([Rulio.key(parent.lut)]), next = [{ lut: parent.lut, o: parent.o, changed: null }];
+  while (next.length < OPTIONS) { const m = mutant(parent, seen); if (!m) break; next.push(m); }
+  show(next);
+}
+
+function finish() {
+  log.finished = new Date().toISOString(); log.final_rule = Rulio.key(parent.lut);
+  progress.textContent = "Done";
+  app.innerHTML = `<div class="panel"><h2>Your pattern</h2><div id="final"></div>
+    <p>Lifetime ${parent.o.lifetime} rows, width ${parent.o.width} cells, after ${GENERATIONS} screens.</p>
+    <p id="status" class="muted"></p><div class="row" id="actions"></div></div>`;
+  document.getElementById("final").appendChild(draw(parent.o, 600, 520));
+  const status = document.getElementById("status"), actions = document.getElementById("actions");
+  if (TEST) {
+    status.textContent = "Test mode: nothing was sent.";
+    const dl = document.createElement("button"); dl.textContent = "Download record";
+    dl.onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(log, null, 1)], { type: "application/json" }));
+      a.download = `breeding_${seed}.json`; a.click();
+    };
+    const again = document.createElement("button"); again.className = "secondary"; again.textContent = "Breed another";
+    again.onclick = () => location.reload();
+    actions.append(dl, again);
+    return;
+  }
+  save(status, actions);
+}
+
+async function save(status, actions) {
+  status.textContent = "Saving your choices…";
+  const name = `breeding_${SESSION || "nosession"}_${seed}.json`;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const r = await fetch("https://pipe.jspsych.org/api/data/", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "*/*" },
+        body: JSON.stringify({ experimentID: DATAPIPE_ID, filename: name, data: JSON.stringify(log) }) });
+      if (r.ok) {
+        status.textContent = "Saved. Thank you! Returning you to Prolific…";
+        setTimeout(() => { location.href = "https://app.prolific.com/submissions/complete?cc=" + encodeURIComponent(COMPLETION_CODE); }, 2500);
+        return;
+      }
+    } catch (e) { /* retry */ }
+    await new Promise(res => setTimeout(res, 1500 * attempt));
+  }
+  status.textContent = "We could not save your choices. Please message the researcher through Prolific; you will still be paid. Your completion code is below.";
+  const code = document.createElement("p"); code.textContent = "Completion code: " + COMPLETION_CODE; actions.append(code);
+}
+
+consent();
+</script>
+</body>
+</html>

@@ -242,7 +242,7 @@ def s_evidence(t, dur):
 
 def s_traits(t, dur):
     c = canvas()
-    text(c, (170, 70), "Image traits", 54, w="ultra"); text(c, (176, 150), "share of choices going to the form with more of the trait", 28, MUTED)
+    text(c, (170, 70), "Image traits", 54, w="ultra"); text(c, (176, 150), "share of choices going to the form with more of the trait, pooled across studies", 28, MUTED)
     for i, (k, lab) in enumerate(TRAIT_SHOW):
         al = ease((t - 0.3 - i * 0.45) / 0.5); cx = 300 + i * 265; lo, hi = TRAIT_EX[k]
         paste(c, fit(lo, 520, 105), cx - 62, 250, al); paste(c, fit(hi, 520, 105), cx + 62, 250, al)
@@ -276,6 +276,7 @@ def s_same(t, dur):
     text(c, (1240, 360), f"{v*100:.1f}%", 190, ACCENT, "ultra", alpha=ease((t - 0.9) / 0.4))
     text(c, (1252, 640), "chose the symmetric version,", 36, TXT, alpha=ease((t - 1.6) / 0.6))
     text(c, (1252, 688), "whether it was added or removed", 36, TXT, alpha=ease((t - 1.6) / 0.6))
+    text(c, (1252, 750), "(the edits also changed density and shape)", 28, MUTED, alpha=ease((t - 2.4) / 0.6))
     return c
 
 def s_conserve(t, dur):

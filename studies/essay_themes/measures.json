@@ -206,6 +206,22 @@
    "heteroplexy": -1.17
   }
  },
+ "evolved_vs_control_smd_shown_pairs": {
+  "v3: champion - unselected (40 pairs)": {
+   "visual_impact": -0.002,
+   "log_width": -0.009,
+   "log_compressed": 0.006,
+   "boundary_fd": 0.141,
+   "heteroplexy": -0.232
+  },
+  "v4: champion - unselected (40 pairs)": {
+   "visual_impact": 0.014,
+   "log_width": 0.001,
+   "log_compressed": 0.026,
+   "boundary_fd": -0.238,
+   "heteroplexy": -0.182
+  }
+ },
  "boundary_fd_by_study": {
   "v2": {
    "median": 1.111,

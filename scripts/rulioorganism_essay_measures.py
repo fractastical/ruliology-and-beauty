@@ -158,6 +158,16 @@ for st, (a, c) in grp.items():
     q = P[P.study == st]; A, B = q[q.type == a], q[q.type == c]
     res["evolved_vs_control_smd"][f"{st}: {a} - {c}"] = {
         t: round(float((A[t].mean() - B[t].mean()) / np.sqrt((A[t].var() + B[t].var()) / 2)), 2) for t in M}
+# the same, restricted to the evolution pairs raters actually saw (v3 primary, v4 evolution trials)
+res["evolved_vs_control_smd_shown_pairs"] = {}
+for st, study, kind in (("v3", "rulioorganism_2afc_v3", "primary"), ("v4", "rulioorganism_v4_pilot", "evolution")):
+    Rr = pd.read_csv(S / study / "data/responses.csv"); Rr = Rr[Rr.kind == kind]
+    pairs = {tuple(sorted(x)) for x in zip(Rr.left, Rr.right)}
+    q = P[P.study == st].set_index("plate")
+    A = q.loc[[x for pr in pairs for x in pr if x.startswith("champion")]]
+    B = q.loc[[x for pr in pairs for x in pr if x.startswith("unselected")]]
+    res["evolved_vs_control_smd_shown_pairs"][f"{st}: champion - unselected ({len(pairs)} pairs)"] = {
+        t: round(float((A[t].mean() - B[t].mean()) / np.sqrt((A[t].var() + B[t].var()) / 2)), 3) for t in M}
 res["boundary_fd_by_study"] = {st: {"median": round(float(q.boundary_fd.median()), 3),
                                     "iqr": [round(float(q.boundary_fd.quantile(.25)), 3), round(float(q.boundary_fd.quantile(.75)), 3)]}
                                for st, q in P.groupby("study")}

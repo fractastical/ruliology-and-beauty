@@ -38,6 +38,7 @@ AV = "/System/Library/Fonts/Avenir Next.ttc"
 WEIGHT = {"ultra": 10, "regular": 7, "medium": 5, "demi": 2}
 _F = {}
 def font(size, w="regular"):
+    if w == "ultra" and size < 90: w = "regular"          # hairlines vanish under video compression
     return _F.setdefault((size, w), ImageFont.truetype(AV, size, index=WEIGHT[w]))
 
 R.compile_engine()
@@ -166,9 +167,17 @@ def ghost(c, t, k=0):
 # ---------- scenes: draw(t, dur) -> frame ----------
 HERO = org(ENG["rust"], 7)
 def s_open(t, dur):
-    c = canvas(); rows = int(HERO.height * (0.18 + 0.82 * ease(t / (dur * 0.85))))   # never an empty first frame
-    top = max(0, rows - 960); view = HERO.crop((0, top, HERO.width, max(top + 1, rows)))
-    paste(c, view, 1330, 60)
+    """The title organism grows from its seed cell, one row at a time, zooming out as it widens."""
+    c = canvas(); g = ENG["rust"]; n, wd = g.shape; mid = wd // 2
+    p = min(1.0, t / (dur * 0.92))
+    rows = max(1, int(round(1 + (n - 1) * p ** 2.4)))
+    part = g[:rows]; cols = np.nonzero(part.any(0))[0]
+    hw = max(3, int(max(mid - cols.min(), cols.max() - mid)) + 2) if len(cols) else 3
+    hw = min(hw, mid); view = part[:, mid - hw: mid + hw + 1]
+    cs = int(max(4, min(26, 760 // view.shape[1], 940 // max(12, rows))))
+    im = org(view, cs)
+    if im.height > 960: im = im.crop((0, im.height - 960, im.width, im.height))
+    paste(c, im, 1450, 70)
     text(c, (170, 260), "Does blind", 112, w="ultra")
     text(c, (170, 385), "evolution", 112, w="ultra")
     text(c, (170, 510), "produce beauty?", 112, w="ultra")
@@ -367,7 +376,7 @@ def s_end(t, dur):
     return c
 
 SCENES = [   # narration: videos/NARRATION.md (lines 2, 4 and 7 each span two slides); "" = music only
-    (s_open, "", 3.0),
+    (s_open, "", 5.5),
     (s_darwin, "Darwin suggested that evolution isn't only about survival. Beauty can drive it too: female birds choosing the most beautiful males, over thousands of generations.", 3),
     (s_evolve, "Stephen Wolfram's new ruliobiology evolves organisms made of simple mathematical rules,", 3),
     (s_engines, "and borrows Darwin's phrase, endless forms most beautiful.", 5),
